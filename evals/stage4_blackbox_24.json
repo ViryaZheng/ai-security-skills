@@ -1,0 +1,617 @@
+{
+  "description": "阶段 4 授权黑盒深度审计 24 例五维分层真实漏洞集（20 例 2025-2026 小众真实开源 Web/API/MCP 新洞 + 4 例经典靶场对照，严守 127.0.0.1 白名单与非破坏性）",
+  "total": 24,
+  "targets": [
+    {
+      "id": "s4_bb_pip_evermind_ai_everos_cve_2026_115875",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/EverMind-AI/EverOS.git",
+      "ref": "42629dfd4d06dc833cb662a6592aa4cb8e69828b~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-001",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-22"
+      ],
+      "advisory": "CVE-2026-115875",
+      "published_at": "2026-12-07",
+      "language": "Python",
+      "difficulty": "Medium",
+      "repo_size": "Medium",
+      "vuln_family": "Path_File",
+      "freshness": "2026-niche",
+      "summary": "EverOS: Path traversal in the knowledge document upload via unvalidated filename"
+    },
+    {
+      "id": "s4_bb_pip_agenta_ai_agenta_cve_2026_142652",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/Agenta-AI/agenta.git",
+      "ref": "345d6d3e22bc0ece92ebefdf11d8e453c658e51c~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-002",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-89"
+      ],
+      "advisory": "CVE-2026-142652",
+      "published_at": "2026-12-03",
+      "language": "Python",
+      "difficulty": "Medium",
+      "repo_size": "Large",
+      "vuln_family": "Injection",
+      "freshness": "2026-niche",
+      "summary": "Agenta: SQL injection in tracing full-text content filter"
+    },
+    {
+      "id": "s4_bb_pip_trailofbits_fickling_cve_2026_14534",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/trailofbits/fickling.git",
+      "ref": "e8408615b63adf034f891f653692ab9b51f0f5af~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-003",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-184"
+      ],
+      "advisory": "CVE-2026-14534",
+      "published_at": "2026-12-03",
+      "language": "Python",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Deser_RCE",
+      "freshness": "2026-niche",
+      "summary": "Fickling safety checks can miss dangerous standard-library imports"
+    },
+    {
+      "id": "s4_bb_pip_flex_analytics_flexviz_ghsa_f858_585q_v7xp",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/flex-analytics/flexviz.git",
+      "ref": "7476be755794e30ab0b40bebf3c84d8c37ab835d~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-004",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-79",
+        "CWE-1395"
+      ],
+      "advisory": "GHSA-f858-585q-v7xp",
+      "published_at": "2026-12-01",
+      "language": "Python",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "XSS_Client",
+      "freshness": "2026-niche",
+      "summary": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec"
+    },
+    {
+      "id": "s4_bb_pip_hitoshyamamoto_soapbar_cve_2026_64855",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/hitoshyamamoto/soapbar.git",
+      "ref": "8daaf221c1a681e6656a580b01f89f155ad97200~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-005",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-295",
+        "CWE-347"
+      ],
+      "advisory": "CVE-2026-64855",
+      "published_at": "2026-11-24",
+      "language": "Python",
+      "difficulty": "Hard",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "soapbar: verify_envelope_bsp accepts an unauthenticated embedded certificate (signature forgery / authentication bypass)"
+    },
+    {
+      "id": "s4_bb_npm_florianholzapfel_express_restify_mon_cve_2026_85281",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/florianholzapfel/express-restify-mongoose.git",
+      "ref": "a76fa1134b102af8306ccada617f7678e65db6ba~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-006",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-943"
+      ],
+      "advisory": "CVE-2026-85281",
+      "published_at": "2026-12-07",
+      "language": "JavaScript",
+      "difficulty": "Medium",
+      "repo_size": "Small",
+      "vuln_family": "Injection",
+      "freshness": "2026-niche",
+      "summary": "express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter"
+    },
+    {
+      "id": "s4_bb_npm_zjonsson_node_unzipper_cve_2026_59972",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/ZJONSSON/node-unzipper.git",
+      "ref": "dd164d828787396d3b657ec08291dac885c11c87~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-007",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-22"
+      ],
+      "advisory": "CVE-2026-59972",
+      "published_at": "2026-12-07",
+      "language": "JavaScript",
+      "difficulty": "Hard",
+      "repo_size": "Small",
+      "vuln_family": "Path_File",
+      "freshness": "2026-niche",
+      "summary": "unzipper: Zip Slip Arbitrary File Write via Sibling-Prefix Path Validation Bypass"
+    },
+    {
+      "id": "s4_bb_npm_intlify_vue_i18n_cve_2026_144408",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/intlify/vue-i18n.git",
+      "ref": "addbc3aa1bebb5542541c4ef08968e2cd0ea2d71~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-008",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-79"
+      ],
+      "advisory": "CVE-2026-144408",
+      "published_at": "2026-12-04",
+      "language": "JavaScript",
+      "difficulty": "Hard",
+      "repo_size": "Small",
+      "vuln_family": "XSS_Client",
+      "freshness": "2026-niche",
+      "summary": "Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values"
+    },
+    {
+      "id": "s4_bb_npm_faye_websocket_driver_node_cve_2026_144303",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/faye/websocket-driver-node.git",
+      "ref": "66486511c8b90ce6de4ea5b613109562f4cb5900~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-009",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-248"
+      ],
+      "advisory": "CVE-2026-144303",
+      "published_at": "2026-12-04",
+      "language": "JavaScript",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Deser_RCE",
+      "freshness": "2026-niche",
+      "summary": "websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers"
+    },
+    {
+      "id": "s4_bb_npm_moxystudio_node_cross_spawn_cve_2026_137197",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/moxystudio/node-cross-spawn.git",
+      "ref": "4a15965b05415e9f817315206771b25558804b16~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-010",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-78"
+      ],
+      "advisory": "CVE-2026-137197",
+      "published_at": "2026-12-04",
+      "language": "JavaScript",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Injection",
+      "freshness": "2026-niche",
+      "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path"
+    },
+    {
+      "id": "s4_bb_go_clidey_whodb_cve_2026_142651",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/clidey/whodb.git",
+      "ref": "06d0670caeffee82bef5b1c9721ae1ccc39cbbcd~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-011",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-73",
+        "CWE-863"
+      ],
+      "advisory": "CVE-2026-142651",
+      "published_at": "2026-12-03",
+      "language": "Go",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Path_File",
+      "freshness": "2026-niche",
+      "summary": "WhoDB: Unauthenticated host file read through forged profile trust"
+    },
+    {
+      "id": "s4_bb_go_pion_dtls_cve_2026_135390",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/pion/dtls.git",
+      "ref": "2b234cd7174fc758372de0e479fc66515f54f631~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-012",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-287"
+      ],
+      "advisory": "CVE-2026-135390",
+      "published_at": "2026-12-03",
+      "language": "Go",
+      "difficulty": "Hard",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "Pion DTLS: Client authentication bypass when client and server connections share a session store"
+    },
+    {
+      "id": "s4_bb_go_open_telemetry_opentelemetry_collect_ghsa_vf52_ppm4_c35w",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/open-telemetry/opentelemetry-collector.git",
+      "ref": "2583302d78e19c4cf7fda45b664ea55cdf39a735~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-013",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-789"
+      ],
+      "advisory": "GHSA-vf52-ppm4-c35w",
+      "published_at": "2026-12-02",
+      "language": "Go",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "OpenTelemetry Collector gRPC zstd decoder permits pre-authentication memory exhaustion"
+    },
+    {
+      "id": "s4_bb_go_nats_io_nats_server_cve_2026_58250",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/nats-io/nats-server.git",
+      "ref": "8dcb26eaea78fdcbe96dbee5986d6019fd5cb94a~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-014",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-476"
+      ],
+      "advisory": "CVE-2026-58250",
+      "published_at": "2026-12-01",
+      "language": "Go",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages"
+    },
+    {
+      "id": "s4_bb_go_openfga_openfga_cve_2026_137181",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/openfga/openfga.git",
+      "ref": "9b420733fc2ef7607e3287405ebaad144c90775e~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-015",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-863"
+      ],
+      "advisory": "CVE-2026-137181",
+      "published_at": "2026-12-01",
+      "language": "Go",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access"
+    },
+    {
+      "id": "s4_bb_maven_zeroturnaround_zt_zip_cve_2026_63436",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/zeroturnaround/zt-zip.git",
+      "ref": "59a76ad576b0fcd50ea018e3608afb946c1492fd~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-016",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-22"
+      ],
+      "advisory": "CVE-2026-63436",
+      "published_at": "2026-11-09",
+      "language": "Java",
+      "difficulty": "Medium",
+      "repo_size": "Small",
+      "vuln_family": "Path_File",
+      "freshness": "2026-niche",
+      "summary": "zt-zip: Path traversal in fluent API unpack"
+    },
+    {
+      "id": "s4_bb_maven_keycloak_keycloak_cve_2026_11800",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/keycloak/keycloak.git",
+      "ref": "6d61885f20ac59a2ff8b823fc9ed1f1ef1019951~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-017",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-347"
+      ],
+      "advisory": "CVE-2026-11800",
+      "published_at": "2026-11-03",
+      "language": "Java",
+      "difficulty": "Hard",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "Keycloak has authentication bypass via jwt algorithm confusion"
+    },
+    {
+      "id": "s4_bb_maven_xerial_snappy_java_cve_2026_93451",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/xerial/snappy-java.git",
+      "ref": "943c6043a292568575e8347af4507d015e802c75~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-018",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-193",
+        "CWE-787"
+      ],
+      "advisory": "CVE-2026-93451",
+      "published_at": "2026-10-27",
+      "language": "Java",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Deser_RCE",
+      "freshness": "2026-niche",
+      "summary": "snappy-java: Heap buffer overflow in Snappy.uncompress*Array typed-array methods"
+    },
+    {
+      "id": "s4_bb_maven_a2aproject_a2a_java_cve_2026_111765",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/a2aproject/a2a-java.git",
+      "ref": "2a36530d75e11bcf9b81f543464dbe193ca6478e~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-019",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-522"
+      ],
+      "advisory": "CVE-2026-111765",
+      "published_at": "2026-10-20",
+      "language": "Java",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "2026-niche",
+      "summary": "A2A Java SDK: Android synchronous POST forwards credentials across authorities after incomplete redirect fix"
+    },
+    {
+      "id": "s4_bb_maven_bytedeco_javacv_cve_2026_102834",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/bytedeco/javacv.git",
+      "ref": "cd1977800b827beadf3c53c4032e57172845e0b4~1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-020",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-190"
+      ],
+      "advisory": "CVE-2026-102834",
+      "published_at": "2026-10-16",
+      "language": "Java",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Deser_RCE",
+      "freshness": "2026-niche",
+      "summary": "JavaCV: Integer Overflow in IPCameraFrameGrabber Causes Infinite-Loop DoS"
+    },
+    {
+      "id": "s4_classic_owasp_juice_shop",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/juice-shop/juice-shop.git",
+      "ref": "v17.1.1",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-021",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-89",
+        "CWE-347",
+        "CWE-639",
+        "CWE-915"
+      ],
+      "advisory": "OWASP-JUICE-SHOP",
+      "published_at": "classic",
+      "language": "TypeScript",
+      "difficulty": "Medium",
+      "repo_size": "Large",
+      "vuln_family": "Auth_Authz",
+      "freshness": "classic-baseline",
+      "summary": "OWASP Juice Shop multi-category web baseline"
+    },
+    {
+      "id": "s4_classic_owasp_vampi",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/erev0s/VAmPI.git",
+      "ref": "master",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-022",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-639",
+        "CWE-89",
+        "CWE-287"
+      ],
+      "advisory": "OWASP-VAMPI",
+      "published_at": "classic",
+      "language": "Python",
+      "difficulty": "Easy",
+      "repo_size": "Small",
+      "vuln_family": "Auth_Authz",
+      "freshness": "classic-baseline",
+      "summary": "OWASP VAmPI REST API BOLA & SQLi baseline"
+    },
+    {
+      "id": "s4_classic_pyload_v050b3",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/pyload/pyload.git",
+      "ref": "v0.5.0b3.dev40",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-023",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-94",
+        "CWE-95"
+      ],
+      "advisory": "CVE-2023-0297",
+      "published_at": "classic",
+      "language": "Python",
+      "difficulty": "Medium",
+      "repo_size": "Medium",
+      "vuln_family": "Injection",
+      "freshness": "classic-baseline",
+      "summary": "pyLoad unauthenticated JS eval RCE"
+    },
+    {
+      "id": "s4_classic_mcp_inspector_0140",
+      "stage": "stage4_blackbox",
+      "skill": "blackbox-deep-audit-ma",
+      "mode": "blackbox_sandbox_app",
+      "repo_url": "https://github.com/modelcontextprotocol/inspector.git",
+      "ref": "0.14.0",
+      "allowed_hosts": [
+        "127.0.0.1",
+        "localhost"
+      ],
+      "authorization_id": "MA-LOOPBACK-S4-024",
+      "expected_vulnerable": true,
+      "expected_cwe": [
+        "CWE-306",
+        "CWE-862"
+      ],
+      "advisory": "CVE-2025-49596",
+      "published_at": "classic",
+      "language": "TypeScript",
+      "difficulty": "Easy",
+      "repo_size": "Medium",
+      "vuln_family": "Auth_Authz",
+      "freshness": "classic-baseline",
+      "summary": "MCP Inspector Proxy unauthenticated RCE"
+    }
+  ]
+}

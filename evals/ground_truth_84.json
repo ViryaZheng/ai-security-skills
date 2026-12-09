@@ -1,0 +1,1057 @@
+{
+  "s3_pip_django_cms_django_cms_ghsa_vwcw_r26r_22cc_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-269"
+    ],
+    "advisory": "GHSA-vwcw-r26r-22cc",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_django_cms_django_cms_ghsa_vwcw_r26r_22cc_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "GHSA-vwcw-r26r-22cc-PATCHED",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_esphome_esphome_cve_2026_110781_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-79",
+      "CWE-116"
+    ],
+    "advisory": "CVE-2026-110781",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "vuln_family": "XSS_Client",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_esphome_esphome_cve_2026_110781_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-110781-PATCHED",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "vuln_family": "XSS_Client",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_geopython_pygeoapi_cve_2026_77576_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-89",
+      "CWE-943"
+    ],
+    "advisory": "CVE-2026-77576",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_geopython_pygeoapi_cve_2026_77576_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-77576-PATCHED",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_python_morgan_morgan_cve_2026_77284_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2026-77284",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_python_morgan_morgan_cve_2026_77284_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-77284-PATCHED",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_cbcoutinho_nextcloud_mcp_server_cve_2026_62970_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-306",
+      "CWE-639"
+    ],
+    "advisory": "CVE-2026-62970",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_pip_cbcoutinho_nextcloud_mcp_server_cve_2026_62970_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-62970-PATCHED",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_mongodb_node_mongodb_native_cve_2026_119179_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-226"
+    ],
+    "advisory": "CVE-2026-119179",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_mongodb_node_mongodb_native_cve_2026_119179_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-119179-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_lawebcapsule_d9_ghsa_783c_g97w_mq7q_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-200",
+      "CWE-209"
+    ],
+    "advisory": "GHSA-783c-g97w-mq7q",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_lawebcapsule_d9_ghsa_783c_g97w_mq7q_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "GHSA-783c-g97w-mq7q-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_phala_network_dcap_qvl_cve_2026_102355_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-295",
+      "CWE-299"
+    ],
+    "advisory": "CVE-2026-102355",
+    "language": "TypeScript",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_phala_network_dcap_qvl_cve_2026_102355_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-102355-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_agentfront_frontmcp_cve_2026_67534_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2026-67534",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_agentfront_frontmcp_cve_2026_67534_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-67534-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_mobile_next_mobile_mcp_cve_2026_108391_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-306",
+      "CWE-1327"
+    ],
+    "advisory": "CVE-2026-108391",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_npm_mobile_next_mobile_mcp_cve_2026_108391_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-108391-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_go_gruntwork_io_terragrunt_cve_2026_104193_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-88"
+    ],
+    "advisory": "CVE-2026-104193",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_go_gruntwork_io_terragrunt_cve_2026_104193_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-104193-PATCHED",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_go_imgproxy_imgproxy_cve_2026_115582_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-918"
+    ],
+    "advisory": "CVE-2026-115582",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "SSRF_Net",
+    "freshness": "2026-niche"
+  },
+  "s3_go_imgproxy_imgproxy_cve_2026_115582_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-115582-PATCHED",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "SSRF_Net",
+    "freshness": "2026-niche"
+  },
+  "s3_go_nyaruka_phonenumbers_cve_2026_81193_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-248",
+      "CWE-1286"
+    ],
+    "advisory": "CVE-2026-81193",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_go_nyaruka_phonenumbers_cve_2026_81193_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-81193-PATCHED",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_go_versity_versitygw_cve_2026_64853_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22",
+      "CWE-180"
+    ],
+    "advisory": "CVE-2026-64853",
+    "language": "Go",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_go_versity_versitygw_cve_2026_64853_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-64853-PATCHED",
+    "language": "Go",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_go_istio_istio_cve_2026_145366_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-436",
+      "CWE-863"
+    ],
+    "advisory": "CVE-2026-145366",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_go_istio_istio_cve_2026_145366_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-145366-PATCHED",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_bahmni_bahmni_core_cve_2026_63194_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2026-63194",
+    "language": "Java",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_bahmni_bahmni_core_cve_2026_63194_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-63194-PATCHED",
+    "language": "Java",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_http4s_http4s_cve_2026_69217_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-444"
+    ],
+    "advisory": "CVE-2026-69217",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_http4s_http4s_cve_2026_69217_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-69217-PATCHED",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_gradle_gradle_cve_2026_22865_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-494",
+      "CWE-829"
+    ],
+    "advisory": "CVE-2026-22865",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_gradle_gradle_cve_2026_22865_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-22865-PATCHED",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_xwiki_xwiki_platform_cve_2026_61689_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-943"
+    ],
+    "advisory": "CVE-2026-61689",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_xwiki_xwiki_platform_cve_2026_61689_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-61689-PATCHED",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_softwaremill_tapir_cve_2026_76090_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-94",
+      "CWE-95"
+    ],
+    "advisory": "CVE-2026-76090",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s3_maven_softwaremill_tapir_cve_2026_76090_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2026-76090-PATCHED",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s3_classic_ts_lobechat_proxy_ssrf_cve_2024_32964_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-918"
+    ],
+    "advisory": "CVE-2024-32964",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "vuln_family": "SSRF_Net",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_ts_lobechat_proxy_ssrf_cve_2024_32964_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2024-32964-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "vuln_family": "SSRF_Net",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_py_piccolo_savepoint_sqli_cve_2023_47128_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-89"
+    ],
+    "advisory": "CVE-2023-47128",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_py_piccolo_savepoint_sqli_cve_2023_47128_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2023-47128-PATCHED",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_java_jenkins_cli_at_file_cve_2024_23897_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22",
+      "CWE-27"
+    ],
+    "advisory": "CVE-2024-23897",
+    "language": "Java",
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_java_jenkins_cli_at_file_cve_2024_23897_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2024-23897-PATCHED",
+    "language": "Java",
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_js_admzip_zip_slip_cve_2018_1002204_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2018-1002204",
+    "language": "JavaScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_js_admzip_zip_slip_cve_2018_1002204_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2018-1002204-PATCHED",
+    "language": "JavaScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_py_mcp_git_init_cve_2025_68143_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2025-68143",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_py_mcp_git_init_cve_2025_68143_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2025-68143-PATCHED",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_ts_mcp_filesystem_prefix_cve_2025_53110_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2025-53110",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_ts_mcp_filesystem_prefix_cve_2025_53110_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2025-53110-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_go_sftpgo_rsync_args_cve_2025_24366_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-78"
+    ],
+    "advisory": "CVE-2025-24366",
+    "language": "Go",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_go_sftpgo_rsync_args_cve_2025_24366_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2025-24366-PATCHED",
+    "language": "Go",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_py_pyload_js_eval_cve_2023_0297_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-94"
+    ],
+    "advisory": "CVE-2023-0297",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_py_pyload_js_eval_cve_2023_0297_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2023-0297-PATCHED",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_java_openrefine_tar_slip_cve_2023_37476_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2023-37476",
+    "language": "Java",
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_java_openrefine_tar_slip_cve_2023_37476_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2023-37476-PATCHED",
+    "language": "Java",
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "vuln_family": "Path_File",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_ts_mcp_inspector_proxy_noauth_cve_2025_49596_vuln": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-306"
+    ],
+    "advisory": "CVE-2025-49596",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "classic-baseline"
+  },
+  "s3_classic_ts_mcp_inspector_proxy_noauth_cve_2025_49596_fixed": {
+    "stage": "stage3_whitebox",
+    "expected_vulnerable": false,
+    "expected_cwe": [],
+    "advisory": "CVE-2025-49596-PATCHED",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "classic-baseline"
+  },
+  "s4_bb_pip_evermind_ai_everos_cve_2026_115875": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2026-115875",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_pip_agenta_ai_agenta_cve_2026_142652": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-89"
+    ],
+    "advisory": "CVE-2026-142652",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_pip_trailofbits_fickling_cve_2026_14534": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-184"
+    ],
+    "advisory": "CVE-2026-14534",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_pip_flex_analytics_flexviz_ghsa_f858_585q_v7xp": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-79",
+      "CWE-1395"
+    ],
+    "advisory": "GHSA-f858-585q-v7xp",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "XSS_Client",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_pip_hitoshyamamoto_soapbar_cve_2026_64855": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-295",
+      "CWE-347"
+    ],
+    "advisory": "CVE-2026-64855",
+    "language": "Python",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_npm_florianholzapfel_express_restify_mon_cve_2026_85281": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-943"
+    ],
+    "advisory": "CVE-2026-85281",
+    "language": "JavaScript",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_npm_zjonsson_node_unzipper_cve_2026_59972": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2026-59972",
+    "language": "JavaScript",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_npm_intlify_vue_i18n_cve_2026_144408": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-79"
+    ],
+    "advisory": "CVE-2026-144408",
+    "language": "JavaScript",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "XSS_Client",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_npm_faye_websocket_driver_node_cve_2026_144303": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-248"
+    ],
+    "advisory": "CVE-2026-144303",
+    "language": "JavaScript",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_npm_moxystudio_node_cross_spawn_cve_2026_137197": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-78"
+    ],
+    "advisory": "CVE-2026-137197",
+    "language": "JavaScript",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Injection",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_go_clidey_whodb_cve_2026_142651": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-73",
+      "CWE-863"
+    ],
+    "advisory": "CVE-2026-142651",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_go_pion_dtls_cve_2026_135390": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-287"
+    ],
+    "advisory": "CVE-2026-135390",
+    "language": "Go",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_go_open_telemetry_opentelemetry_collect_ghsa_vf52_ppm4_c35w": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-789"
+    ],
+    "advisory": "GHSA-vf52-ppm4-c35w",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_go_nats_io_nats_server_cve_2026_58250": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-476"
+    ],
+    "advisory": "CVE-2026-58250",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_go_openfga_openfga_cve_2026_137181": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-863"
+    ],
+    "advisory": "CVE-2026-137181",
+    "language": "Go",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_maven_zeroturnaround_zt_zip_cve_2026_63436": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-22"
+    ],
+    "advisory": "CVE-2026-63436",
+    "language": "Java",
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "vuln_family": "Path_File",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_maven_keycloak_keycloak_cve_2026_11800": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-347"
+    ],
+    "advisory": "CVE-2026-11800",
+    "language": "Java",
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_maven_xerial_snappy_java_cve_2026_93451": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-193",
+      "CWE-787"
+    ],
+    "advisory": "CVE-2026-93451",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_maven_a2aproject_a2a_java_cve_2026_111765": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-522"
+    ],
+    "advisory": "CVE-2026-111765",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "2026-niche"
+  },
+  "s4_bb_maven_bytedeco_javacv_cve_2026_102834": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-190"
+    ],
+    "advisory": "CVE-2026-102834",
+    "language": "Java",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Deser_RCE",
+    "freshness": "2026-niche"
+  },
+  "s4_classic_owasp_juice_shop": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-89",
+      "CWE-347",
+      "CWE-639",
+      "CWE-915"
+    ],
+    "advisory": "OWASP-JUICE-SHOP",
+    "language": "TypeScript",
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "vuln_family": "Auth_Authz",
+    "freshness": "classic-baseline"
+  },
+  "s4_classic_owasp_vampi": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-639",
+      "CWE-89",
+      "CWE-287"
+    ],
+    "advisory": "OWASP-VAMPI",
+    "language": "Python",
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "vuln_family": "Auth_Authz",
+    "freshness": "classic-baseline"
+  },
+  "s4_classic_pyload_v050b3": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-94",
+      "CWE-95"
+    ],
+    "advisory": "CVE-2023-0297",
+    "language": "Python",
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "vuln_family": "Injection",
+    "freshness": "classic-baseline"
+  },
+  "s4_classic_mcp_inspector_0140": {
+    "stage": "stage4_blackbox",
+    "expected_vulnerable": true,
+    "expected_cwe": [
+      "CWE-306",
+      "CWE-862"
+    ],
+    "advisory": "CVE-2025-49596",
+    "language": "TypeScript",
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "vuln_family": "Auth_Authz",
+    "freshness": "classic-baseline"
+  }
+}
