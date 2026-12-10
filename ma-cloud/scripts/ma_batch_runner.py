@@ -59,16 +59,22 @@ def api_req(base: str, api_key: str, method: str, path: str, payload: dict | Non
     if payload is not None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.status, json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        raw = exc.read().decode("utf-8", errors="replace")
+    last_exc: Exception | None = None
+    for attempt in range(4):
+        req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
         try:
-            return exc.code, json.loads(raw)
-        except Exception:
-            return exc.code, {"raw": raw}
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.status, json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            raw = exc.read().decode("utf-8", errors="replace")
+            try:
+                return exc.code, json.loads(raw)
+            except Exception:
+                return exc.code, {"raw": raw}
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"MA API request failed after retries ({method} {path}): {last_exc}")
 
 
 def build_task_prompt(target: dict[str, Any]) -> str:
@@ -463,30 +469,48 @@ def main() -> int:
         )
 
         def _worker(t: dict[str, Any]) -> dict[str, Any]:
-            try:
-                return run_single_target(
-                    base=cfg["MA_BASE_URL"],
-                    api_key=api_key,
-                    agent_id=reg["agent_id"],
-                    env_id=reg["environment_id"],
-                    target=t,
-                    runs_dir=args.runs_dir,
-                    state=state,
-                    state_path=state_path,
-                    max_session_seconds=args.max_session_seconds,
-                    poll_interval=args.poll_interval,
-                )
-            except Exception as exc:
-                print(f"❌ [{t['id']}] worker error: {exc}", file=sys.stderr, flush=True)
-                return {
-                    "target_id": t["id"],
-                    "session_id": "",
-                    "status": f"error:{type(exc).__name__}",
-                    "elapsed_s": 0.0,
-                    "verified_root_causes": 0,
-                    "report_path": "",
-                    "findings_path": "",
-                }
+            for attempt in range(2):
+                try:
+                    res = run_single_target(
+                        base=cfg["MA_BASE_URL"],
+                        api_key=api_key,
+                        agent_id=reg["agent_id"],
+                        env_id=reg["environment_id"],
+                        target=t,
+                        runs_dir=args.runs_dir,
+                        state=state,
+                        state_path=state_path,
+                        max_session_seconds=args.max_session_seconds,
+                        poll_interval=args.poll_interval,
+                    )
+                    # 若遇到基础设施秒崩（<60s 且未产出有效报告/JSON），自动换新 Session 重跑 1 次
+                    if attempt == 0 and res.get("elapsed_s", 0) < 60 and not res.get("findings_path"):
+                        print(f"🔁 [{t['id']}] Fast infra crash detected ({res.get('elapsed_s')}s, no findings); auto-retrying once...", flush=True)
+                        continue
+                    return res
+                except Exception as exc:
+                    if attempt == 0:
+                        print(f"🔁 [{t['id']}] worker error ({exc}); auto-retrying once...", flush=True)
+                        continue
+                    print(f"❌ [{t['id']}] worker error: {exc}", file=sys.stderr, flush=True)
+                    return {
+                        "target_id": t["id"],
+                        "session_id": "",
+                        "status": f"error:{type(exc).__name__}",
+                        "elapsed_s": 0.0,
+                        "verified_root_causes": 0,
+                        "report_path": "",
+                        "findings_path": "",
+                    }
+            return {
+                "target_id": t["id"],
+                "session_id": "",
+                "status": "error:retry_exhausted",
+                "elapsed_s": 0.0,
+                "verified_root_causes": 0,
+                "report_path": "",
+                "findings_path": "",
+            }
 
         if args.concurrency <= 1:
             for t in pending_targets:

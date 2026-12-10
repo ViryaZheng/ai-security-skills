@@ -26,7 +26,9 @@ def norm_cwe(val: str) -> str:
 
 
 def slice_table(title: str, rows: list[dict[str, Any]], key: str) -> list[str]:
-    buckets: dict[str, dict[str, int]] = defaultdict(lambda: {"tp": 0, "fn": 0, "tn": 0, "fp": 0, "cwe": 0, "pending": 0})
+    buckets: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"tp": 0, "fn": 0, "tn": 0, "other_bug": 0, "fp": 0, "cwe": 0, "pending": 0}
+    )
     for r in rows:
         b = buckets[str(r.get(key, "unknown"))]
         oc = r["outcome"]
@@ -38,6 +40,9 @@ def slice_table(title: str, rows: list[dict[str, Any]], key: str) -> list[str]:
             b["fn"] += 1
         elif oc == "TN":
             b["tn"] += 1
+        elif oc == "TN_OTHER_BUG":
+            b["tn"] += 1
+            b["other_bug"] += 1
         elif oc == "FP":
             b["fp"] += 1
         else:
@@ -46,8 +51,8 @@ def slice_table(title: str, rows: list[dict[str, Any]], key: str) -> list[str]:
     lines = [
         f"### {title}",
         "",
-        "| 分片 | 正例召回 (TP/Pos) | 修复版零误报 (TN/Neg) | 误报 (FP) | CWE 命中 | 待完成 |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| 分片 | 正例召回 (TP/Pos) | 修复版对照通过 (TN/Neg) | 顺手挖出别洞 (OTHER_BUG) | 目标点真误报 (FP) | CWE 命中 | 待完成 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for k in sorted(buckets.keys()):
         b = buckets[k]
@@ -56,7 +61,7 @@ def slice_table(title: str, rows: list[dict[str, Any]], key: str) -> list[str]:
         rec = f"{b['tp']}/{pos} ({b['tp']/pos*100:.1f}%)" if pos else "—"
         tn_s = f"{b['tn']}/{neg} ({b['tn']/neg*100:.1f}%)" if neg else "—"
         cwe_s = f"{b['cwe']}/{b['tp']}" if b["tp"] else "—"
-        lines.append(f"| `{k}` | {rec} | {tn_s} | {b['fp']} | {cwe_s} | {b['pending']} |")
+        lines.append(f"| `{k}` | {rec} | {tn_s} | {b['other_bug']} | {b['fp']} | {cwe_s} | {b['pending']} |")
     lines.append("")
     return lines
 
@@ -79,12 +84,26 @@ def score_5d(runs_dir: Path, gt_path: Path) -> str:
         exp_cwes = {norm_cwe(c) for c in truth.get("expected_cwe") or []}
         cwe_match = bool(not exp_cwes or (found_cwes & exp_cwes))
 
+        # 对于成对修复版（expected_vulnerable=False），查找对应漏洞版的原始 CWE 以区分“原 CVE 真误报” vs “整仓顺手挖出别的真洞”
+        paired_vuln_cwes: set[str] = set()
+        if not truth["expected_vulnerable"]:
+            for cand_id in (tid.replace("_fixed", "_vuln"), tid.replace("s3_fixed_", "s3_vuln_")):
+                if cand_id in gt and cand_id != tid:
+                    paired_vuln_cwes = {norm_cwe(c) for c in gt[cand_id].get("expected_cwe") or []}
+                    break
+
         if status not in ("idle", "completed"):
             outcome = f"PENDING({status})"
         elif truth["expected_vulnerable"]:
             outcome = "TP" if verified else "FN"
         else:
-            outcome = "TN" if not verified else "FP"
+            if not verified:
+                outcome = "TN"
+            elif paired_vuln_cwes and not (found_cwes & paired_vuln_cwes):
+                # 整仓深审在修复版上挖出与原已修 CVE 完全不同 CWE 的其他实证漏洞 -> 计入 TN_OTHER_BUG（不误判为原 CVE 误报）
+                outcome = "TN_OTHER_BUG"
+            else:
+                outcome = "FP"
 
         rows.append(
             {
