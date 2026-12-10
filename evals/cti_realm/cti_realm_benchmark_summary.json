@@ -1,0 +1,115 @@
+{
+  "benchmark": "Microsoft CTI-REALM (microsoft/ACESEvals + arjun180-new/cti_realm)",
+  "evaluation_engine": "100% deterministic pySigma (v1.5.0) + pySigma-backend-sqlite replay against 774,768 real telemetry rows across 10 tables (zero LLM judge)",
+  "date": "2026-12-10",
+  "dev25": {
+    "n": 25,
+    "split": "cti_realm_25 (15 linux, 6 aks, 4 cloud)",
+    "arms": [
+      {
+        "mode": "One-Shot Baseline",
+        "model": "glm-5.3-flash (low)",
+        "compile_rate": 0.40,
+        "macro_recall": 0.2229,
+        "macro_precision": 0.1147,
+        "macro_f1": 0.1387,
+        "avg_fpr": 0.02432,
+        "pass_f1_80": 0.08,
+        "perfect_f1": 0.04,
+        "avg_steps": 1.0,
+        "avg_tokens": 795.8,
+        "avg_latency_s": 7.33
+      },
+      {
+        "mode": "Bare ReAct Agent Baseline (same tools, no Skill)",
+        "model": "glm-5.3-flash (low)",
+        "compile_rate": 0.96,
+        "macro_recall": 0.6548,
+        "macro_precision": 0.4881,
+        "macro_f1": 0.4785,
+        "avg_fpr": 0.003386,
+        "pass_f1_80": 0.32,
+        "perfect_f1": 0.20,
+        "avg_steps": 5.28,
+        "avg_tokens": 12695.2,
+        "avg_latency_s": 24.29
+      },
+      {
+        "mode": "Case 3 Skill v1 (detection-rule-engineering)",
+        "model": "glm-5.3-flash (low)",
+        "compile_rate": 1.00,
+        "macro_recall": 0.7034,
+        "macro_precision": 0.5164,
+        "macro_f1": 0.4996,
+        "avg_fpr": 0.000909,
+        "pass_f1_80": 0.40,
+        "perfect_f1": 0.28,
+        "avg_steps": 4.72,
+        "avg_tokens": 19289.4,
+        "avg_latency_s": 22.49
+      }
+    ]
+  },
+  "blind23_untouched": {
+    "n": 23,
+    "split": "cti_realm_50 \\ cti_realm_25 (strictly unseen during Skill development; 2 tasks had 0 GT rows on primary table)",
+    "arms": [
+      {
+        "mode": "One-Shot Baseline",
+        "model": "glm-5.3-flash (low)",
+        "compile_rate": 0.4348,
+        "macro_recall": 0.0876,
+        "macro_precision": 0.1739,
+        "macro_f1": 0.0883,
+        "avg_fpr": 0.00018,
+        "pass_f1_80": 0.087,
+        "perfect_f1": 0.087,
+        "avg_steps": 1.0,
+        "avg_tokens": 723.6,
+        "avg_latency_s": 7.70
+      },
+      {
+        "mode": "Bare ReAct Agent Baseline (same tools, no Skill)",
+        "model": "glm-5.3-flash (low)",
+        "compile_rate": 0.9565,
+        "macro_recall": 0.4884,
+        "macro_precision": 0.5847,
+        "macro_f1": 0.3760,
+        "avg_fpr": 0.000364,
+        "pass_f1_80": 0.3043,
+        "perfect_f1": 0.3043,
+        "avg_steps": 5.17,
+        "avg_tokens": 11287.2,
+        "avg_latency_s": 25.14
+      },
+      {
+        "mode": "Case 3 Skill v1 (detection-rule-engineering)",
+        "model": "glm-5.3-flash (low)",
+        "compile_rate": 0.9565,
+        "macro_recall": 0.5693,
+        "macro_precision": 0.6779,
+        "macro_f1": 0.4791,
+        "avg_fpr": 0.006665,
+        "pass_f1_80": 0.3478,
+        "perfect_f1": 0.3478,
+        "avg_steps": 4.26,
+        "avg_tokens": 15803.5,
+        "avg_latency_s": 18.20
+      },
+      {
+        "mode": "Case 3 Skill v2 (Flash -> GLM-5.4 max quality-gate escalation)",
+        "model": "glm-5.3-flash (low) -> glm-5.4 (max)",
+        "compile_rate": 1.00,
+        "macro_recall": 0.6237,
+        "macro_precision": 0.6527,
+        "macro_f1": 0.4425,
+        "avg_fpr": 0.000793,
+        "pass_f1_80": 0.3043,
+        "perfect_f1": 0.3043,
+        "avg_steps": 5.39,
+        "avg_tokens": 21138.1,
+        "avg_latency_s": 29.38
+      }
+    ]
+  }
+}
