@@ -130,3 +130,95 @@ def slim_rows_observation(
         used_chars += len(line) + 1
 
     return "\n".join(out_lines)
+
+
+def search_entity_across_tables(
+    conn: sqlite3.Connection,
+    entity_value: str,
+    max_tables_hit: int = 12,
+    sample_rows_per_table: int = 2,
+    max_rows_scan: int = 120000,
+) -> str:
+    """
+    Universal cross-table entity pivot (vendor-agnostic):
+    Searches all non-empty tables (up to max_rows_scan rows per table to stay fast)
+    for a substring match on entity_value across high-signal text columns,
+    returning a compact hit-map + sample rows so the investigator can pivot in 1 step
+    instead of 5 blind SQL probes.
+    """
+    needle = entity_value.strip().strip("'").strip('"')
+    if len(needle) < 2:
+        return "Error: search_entity value too short (need >= 2 chars)."
+
+    cur = conn.cursor()
+    cur.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")
+    tables = [r[0] for r in cur.fetchall()]
+
+    like_pat = f"%{needle}%"
+    hits = []
+    skipped_large = []
+
+    for tbl in tables:
+        try:
+            cur.execute(f'SELECT COUNT(*) FROM "{tbl}"')
+            cnt = cur.fetchone()[0]
+        except Exception:
+            continue
+        if cnt == 0:
+            continue
+        if cnt > max_rows_scan:
+            skipped_large.append(f"{tbl}({cnt})")
+            continue
+
+        cur.execute(f'PRAGMA table_info("{tbl}")')
+        cols = [r[1] for r in cur.fetchall()]
+        if not cols:
+            continue
+
+        # Build OR predicate across all columns (fast on <=120k rows in SQLite)
+        where_expr = " OR ".join(f'"{c}" LIKE ?' for c in cols)
+        params = [like_pat] * len(cols)
+        try:
+            cur.execute(f'SELECT * FROM "{tbl}" WHERE {where_expr} LIMIT {sample_rows_per_table + 1}', params)
+            rows = cur.fetchall()
+        except Exception:
+            continue
+        if not rows:
+            continue
+
+        more_flag = "+" if len(rows) > sample_rows_per_table else ""
+        show_rows = rows[:sample_rows_per_table]
+        # Format compactly showing only columns that actually match or are high-signal
+        row_snips = []
+        for r in show_rows:
+            matched_parts = []
+            ctx_parts = []
+            for c, v in zip(cols, r):
+                if v in (None, "", "{}", "[]"):
+                    continue
+                sv = str(v).replace("\r", " ").replace("\n", " ")
+                if needle.lower() in sv.lower():
+                    # Keep window around the match if long
+                    if len(sv) > 360:
+                        pos = sv.lower().find(needle.lower())
+                        lo = max(0, pos - 140)
+                        hi = min(len(sv), pos + len(needle) + 180)
+                        sv = ("..." if lo > 0 else "") + sv[lo:hi] + ("..." if hi < len(sv) else "")
+                    matched_parts.append(f"{c}={sv}")
+                elif _rank_col(c) <= 15 and len(ctx_parts) < 5:
+                    ctx_parts.append(f"{c}={sv[:120]}")
+            snip = " | ".join((matched_parts + ctx_parts)[:7])
+            row_snips.append(f"    * {snip}")
+        hits.append(f"- {tbl} (total={cnt}, matched>={len(show_rows)}{more_flag}):\n" + "\n".join(row_snips))
+        if len(hits) >= max_tables_hit:
+            break
+
+    lines = [f'=== CROSS-TABLE ENTITY SEARCH: "{needle}" ===']
+    if hits:
+        lines.extend(hits)
+    else:
+        lines.append("No matches found in scanned tables. Try a shorter substring or query large tables directly with SQL.")
+    if skipped_large:
+        lines.append(f"(Skipped >{max_rows_scan}-row tables for speed: {', '.join(skipped_large[:8])}; query them directly with SQL WHERE if needed.)")
+    return "\n".join(lines)
+

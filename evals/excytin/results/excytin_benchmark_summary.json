@@ -64,6 +64,22 @@
     "avg_tokens_per_q": 23821.1,
     "total_wall_sec": 152.9
   },
+  "dev16_skill_v2_auto": {
+    "split": "train",
+    "mode": "skill_v2",
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "escalate_model": "glm-5.4",
+    "reflexion": true,
+    "max_steps": 25,
+    "count": 16,
+    "avg_reward": 0.875,
+    "avg_steps": 8.12,
+    "sql_success_rate": 0.9524,
+    "escalation_rate": 0.5,
+    "avg_tokens_per_q": 77211.1,
+    "total_wall_sec": 514.1
+  },
   "test64_baseline_flash_low": {
     "split": "test",
     "mode": "baseline",
@@ -102,5 +118,21 @@
     "sql_success_rate": 0.9288,
     "avg_tokens_per_q": 33140.8,
     "total_wall_sec": 503.1
+  },
+  "test64_skill_v2_auto": {
+    "split": "test",
+    "mode": "skill_v2",
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "escalate_model": "glm-5.4",
+    "reflexion": true,
+    "max_steps": 25,
+    "count": 64,
+    "avg_reward": 0.7969,
+    "avg_steps": 8.3,
+    "sql_success_rate": 0.9204,
+    "escalation_rate": 0.625,
+    "avg_tokens_per_q": 65071.1,
+    "total_wall_sec": 1556.2
   }
 }

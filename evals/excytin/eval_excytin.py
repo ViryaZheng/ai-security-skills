@@ -20,7 +20,46 @@ from pathlib import Path
 SKILL_SCRIPTS_DIR = str(Path(__file__).resolve().parents[2] / "skills" / "incident-investigation" / "scripts")
 if SKILL_SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SKILL_SCRIPTS_DIR)
-from schema_digest import build_schema_digest, slim_rows_observation
+from schema_digest import build_schema_digest, slim_rows_observation, search_entity_across_tables
+
+SKILL_V2_INVESTIGATION_PROMPT = """You are a senior Blue-Team SOC Threat Investigator conducting a multi-hop read-only investigation.
+You have THREE tools (issue strictly ONE action per turn):
+(1) search_entity[<exact IP, host, user/email, filename, or keyword>] — Scans non-empty log tables in ONE step to show which tables mention this entity and sample matching rows. Use this FIRST when pivoting on a new entity!
+(2) execute[<read-only SQL SELECT query>] — Runs targeted SQL on specific tables/columns (avoid `SELECT *` on wide tables; always use narrow `WHERE` and `LIMIT 20`).
+(3) submit[<precise final answer>] — Submits your verified final answer.
+
+Follow this universal 4-step blue-team investigation methodology:
+1. ANCHOR & CROSS-TABLE PIVOT: Extract anchor entities (host, user/email, IP, filename, alert title, timestamp). Use `search_entity[...]` or query high-signal alert/summary tables FIRST to locate the exact incident timeline and linked entities.
+2. MULTI-HOP EVIDENCE CHAIN: Follow entities step-by-step across tables along the causal chain. If a query returns 0 rows, immediately pivot via `search_entity[...]` or a broader `LIKE '%...%'` or alternate entity—never repeat dead queries.
+3. ANTI-TUNNEL-VISION VERIFICATION: Before calling `submit[...]`, verify every constraint in the question:
+   - Did you distinguish start/initial vs end/subsequent alerts or events?
+   - Did you extract the EXACT requested artifact (e.g., specific script/file/command/SID/email/IP rather than a generic tool family)?
+   - Is your answer directly observed in the logs?
+4. BUDGET-AWARE CONVERGENCE: Watch `[Step k/N]`. Always converge and call `submit[...]` before the step budget expires.
+
+Output format (strictly ONE thought-action pair per turn):
+Thought: <concise reasoning & pivot plan>
+Action: search_entity[<value>]   OR   execute[<sql>]   OR   submit[<precise answer>]
+"""
+
+PRE_SUBMIT_VERIFIER_PROMPT = """You are a strict Blue-Team SOC Lead Reviewer verifying a junior investigator's draft answer BEFORE final submission.
+Given:
+- The original investigation question & context
+- The evidence observed from database queries so far
+- The investigator's draft answer
+
+Check ONLY these 3 universal blue-team criteria (be concise and strict):
+1. ENTITY TYPE & SPECIFICITY: Does the draft answer provide the exact type of artifact requested (e.g., specific script/executable name vs generic malware family, exact SID/email/IP/timestamp/command line)?
+2. CONSTRAINT COMPLETENESS: Does it satisfy ALL constraints in the question (e.g., start vs end event, specific host/user, exact time window, whether there is a later/more-specific linked alert not yet checked)?
+3. EVIDENCE GROUNDING: Is the draft answer unambiguously supported by the observed log rows (not guessed from a single ambiguous match)?
+
+Reply in EXACTLY one of two formats:
+- If the draft answer is solid and well-supported:
+VERDICT: APPROVE
+- If there is a concrete gap, ambiguity, or likely wrong entity that 1-3 more queries could resolve:
+VERDICT: REVISE
+FEEDBACK: <1-2 crisp sentences stating the exact gap to verify next>
+"""
 
 SKILL_INVESTIGATION_PROMPT = """You are a senior Blue-Team SOC Threat Investigator conducting a multi-hop read-only investigation.
 You will receive:
@@ -264,22 +303,24 @@ class ReadOnlySQLiteEnv:
 
 
 def parse_action(response_text: str):
-    """Parse execute[...] or submit[...] from model output."""
+    """Parse search_entity[...], execute[...], or submit[...] from model output."""
     text = response_text.strip()
-    # Look for Action: line or direct execute[...] / submit[...]
-    # Prefer the LAST execute[...] or submit[...] if multiple appear
-    submit_matches = list(re.finditer(r"submit\s*\[(.*?)\]", text, re.DOTALL | re.IGNORECASE))
-    exec_matches = list(re.finditer(r"execute\s*\[(.*?)\]", text, re.DOTALL | re.IGNORECASE))
-
-    if submit_matches and (not exec_matches or submit_matches[-1].start() > exec_matches[-1].start()):
-        return "submit", submit_matches[-1].group(1).strip()
-    if exec_matches:
-        sql = exec_matches[-1].group(1).strip()
-        # Strip accidental markdown code fences
-        sql = re.sub(r"^```(?:sql)?\s*", "", sql, flags=re.IGNORECASE)
-        sql = re.sub(r"\s*```$", "", sql)
-        return "execute", sql.strip()
-    return None, text
+    candidates = []
+    for kind, pat in [
+        ("submit", r"submit\s*\[(.*?)\]"),
+        ("search_entity", r"search_entity\s*\[(.*?)\]"),
+        ("execute", r"execute\s*\[(.*?)\]"),
+    ]:
+        for m in re.finditer(pat, text, re.DOTALL | re.IGNORECASE):
+            candidates.append((m.start(), kind, m.group(1).strip()))
+    if not candidates:
+        return None, text
+    candidates.sort(key=lambda x: x[0])
+    _, kind, val = candidates[-1]
+    if kind == "execute":
+        val = re.sub(r"^```(?:sql)?\s*", "", val, flags=re.IGNORECASE)
+        val = re.sub(r"\s*```$", "", val).strip()
+    return kind, val
 
 
 def evaluate_answer(api_key: str, api_base: str, judge_model: str, question: str, golden: str, submitted: str):
@@ -319,8 +360,17 @@ def run_single_question(item: dict, args, api_key: str, api_base: str):
     env = ReadOnlySQLiteEnv(sqlite_path)
 
     full_q = f"{q_obj.get('context', '')} {q_obj['question']}".strip()
-    is_skill = (args.mode == "skill")
-    if is_skill:
+    is_skill = args.mode in ("skill", "skill_v2")
+    is_v2 = (args.mode == "skill_v2")
+    if is_v2:
+        sys_prompt = SKILL_V2_INVESTIGATION_PROMPT
+        schema_digest = build_schema_digest(env.conn)
+        first_user_msg = (
+            f"{schema_digest}\n\n"
+            f"=== INVESTIGATION TASK [Step 1/{args.max_steps}] ===\n"
+            f"{full_q}"
+        )
+    elif is_skill:
         sys_prompt = SKILL_INVESTIGATION_PROMPT
         schema_digest = build_schema_digest(env.conn)
         first_user_msg = (
@@ -344,16 +394,28 @@ def run_single_question(item: dict, args, api_key: str, api_base: str):
     total_completion_tokens = 0
     sql_total = 0
     sql_ok = 0
+    reflexion_used = False
+    escalated = False
+    active_model = args.model
+    active_effort = args.reasoning_effort
+    active_max_tokens = args.max_tokens
 
     try:
         for step in range(args.max_steps):
+            # Smart escalation: if v2 + escalate_model configured and still unconverged at step >= escalate_step
+            if is_v2 and args.escalate_model and not escalated and step >= args.escalate_step:
+                escalated = True
+                active_model = args.escalate_model
+                active_effort = args.escalate_effort
+                active_max_tokens = max(args.max_tokens, 4096)
+
             resp, usage = call_chat_api(
                 api_key=api_key,
                 api_base=api_base,
-                model=args.model,
+                model=active_model,
                 messages=messages,
-                reasoning_effort=args.reasoning_effort,
-                max_tokens=args.max_tokens,
+                reasoning_effort=active_effort,
+                max_tokens=active_max_tokens,
                 temperature=0.0,
             )
             total_prompt_tokens += usage.get("prompt_tokens", 0)
@@ -362,9 +424,76 @@ def run_single_question(item: dict, args, api_key: str, api_base: str):
 
             act_type, act_val = parse_action(resp)
             if act_type == "submit":
+                # Pre-Submit Reflexion Gate (once per episode in v2, if >=3 steps remain)
+                rem = args.max_steps - (step + 1)
+                if is_v2 and args.reflexion and not reflexion_used and rem >= 3:
+                    reflexion_used = True
+                    # Build compact evidence summary from recent observations
+                    ev_snips = []
+                    for t in trajectory[-6:]:
+                        if t.get("action") in ("execute", "search_entity"):
+                            ev_snips.append(f"Step {t['step']} ({t['action']}): {t.get('sql','')}\n-> {t.get('obs_preview','')[:500]}")
+                    ver_user = (
+                        f"Question & Context:\n{full_q}\n\n"
+                        f"Recent Query Evidence:\n" + ("\n\n".join(ev_snips) or "(none)") + "\n\n"
+                        f"Draft Answer:\n{act_val}"
+                    )
+                    ver_model = args.escalate_model or args.model
+                    ver_effort = "low" if ver_model != "glm-5.4" else args.escalate_effort
+                    ver_resp, ver_usage = call_chat_api(
+                        api_key=api_key,
+                        api_base=api_base,
+                        model=ver_model,
+                        messages=[
+                            {"role": "system", "content": PRE_SUBMIT_VERIFIER_PROMPT},
+                            {"role": "user", "content": ver_user},
+                        ],
+                        reasoning_effort=ver_effort,
+                        max_tokens=1024 if ver_effort == "low" else 2048,
+                        temperature=0.0,
+                    )
+                    total_prompt_tokens += ver_usage.get("prompt_tokens", 0)
+                    total_completion_tokens += ver_usage.get("completion_tokens", 0)
+                    if "VERDICT: REVISE" in ver_resp.upper():
+                        fb = ver_resp.split("FEEDBACK:", 1)[-1].strip() if "FEEDBACK:" in ver_resp else ver_resp.strip()
+                        trajectory.append({"step": step + 1, "action": "reflexion_revise", "draft": act_val, "feedback": fb[:300]})
+                        # Escalate to strong model after verifier rejection if configured
+                        if args.escalate_model and not escalated:
+                            escalated = True
+                            active_model = args.escalate_model
+                            active_effort = args.escalate_effort
+                            active_max_tokens = max(args.max_tokens, 4096)
+                        messages.append({
+                            "role": "user",
+                            "content": f"[LEAD REVIEWER CHECK — REVISE BEFORE SUBMIT]\n{fb}\nPlease run 1-3 targeted queries to verify and then submit your final answer. [Step {step + 2}/{args.max_steps}]",
+                        })
+                        continue
+                    else:
+                        trajectory.append({"step": step + 1, "action": "submit_verified", "value": act_val})
+                        submitted_answer = act_val
+                        break
                 submitted_answer = act_val
                 trajectory.append({"step": step + 1, "action": "submit", "value": act_val})
                 break
+            elif act_type == "search_entity" and is_v2:
+                sql_total += 1
+                obs = search_entity_across_tables(env.conn, act_val)
+                ok = not obs.startswith("Error:")
+                if ok:
+                    sql_ok += 1
+                trajectory.append({
+                    "step": step + 1,
+                    "action": "search_entity",
+                    "sql": act_val,
+                    "ok": ok,
+                    "obs_preview": obs[:500],
+                })
+                rem = args.max_steps - (step + 1)
+                if rem <= 2:
+                    obs += f"\n\n[BUDGET WARNING: Only {rem} step(s) left! Synthesize your best evidence-backed answer and call submit[...] NOW.]"
+                else:
+                    obs += f"\n\n[Step {step + 2}/{args.max_steps}]"
+                messages.append({"role": "user", "content": obs})
             elif act_type == "execute":
                 sql_total += 1
                 obs, ok = env.execute_query(act_val, slim=is_skill)
@@ -375,7 +504,7 @@ def run_single_question(item: dict, args, api_key: str, api_base: str):
                     "action": "execute",
                     "sql": act_val,
                     "ok": ok,
-                    "obs_preview": obs[:300],
+                    "obs_preview": obs[:500],
                 })
                 if is_skill:
                     rem = args.max_steps - (step + 1)
@@ -388,7 +517,7 @@ def run_single_question(item: dict, args, api_key: str, api_base: str):
                 trajectory.append({"step": step + 1, "action": "format_error", "raw": resp[:300]})
                 messages.append({
                     "role": "user",
-                    "content": "Invalid format. Please respond strictly with:\nThought: <your reasoning>\nAction: execute[<sql>] or submit[<answer>]",
+                    "content": "Invalid format. Please respond strictly with:\nThought: <your reasoning>\nAction: search_entity[<value>] or execute[<sql>] or submit[<answer>]" if is_v2 else "Invalid format. Please respond strictly with:\nThought: <your reasoning>\nAction: execute[<sql>] or submit[<answer>]",
                 })
     except Exception as e:
         trajectory.append({"step": len(trajectory) + 1, "action": "exception", "error": str(e)})
@@ -416,6 +545,7 @@ def run_single_question(item: dict, args, api_key: str, api_base: str):
         "steps": len(trajectory),
         "sql_total": sql_total,
         "sql_ok": sql_ok,
+        "escalated": escalated,
         "prompt_tokens": total_prompt_tokens,
         "completion_tokens": total_completion_tokens,
         "elapsed_sec": elapsed,
@@ -464,9 +594,13 @@ def main():
     parser.add_argument("--incidents", nargs="*", default=INCIDENTS)
     parser.add_argument("--limit", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--mode", choices=["baseline", "skill"], default="baseline")
+    parser.add_argument("--mode", choices=["baseline", "skill", "skill_v2"], default="baseline")
     parser.add_argument("--model", default="glm-5.3")
     parser.add_argument("--reasoning-effort", default="low")
+    parser.add_argument("--escalate-model", default="", help="Optional L3 model for hard/rejected cases in skill_v2 (e.g. glm-5.4)")
+    parser.add_argument("--escalate-effort", default="max")
+    parser.add_argument("--escalate-step", type=int, default=8)
+    parser.add_argument("--reflexion", action="store_true", help="Enable 1-shot pre-submit verification gate in skill_v2")
     parser.add_argument("--judge-model", default="glm-5.3")
     parser.add_argument("--max-steps", type=int, default=25)
     parser.add_argument("--max-tokens", type=int, default=2048)
@@ -506,11 +640,14 @@ def main():
         "mode": args.mode,
         "model": args.model,
         "reasoning_effort": args.reasoning_effort,
+        "escalate_model": args.escalate_model or None,
+        "reflexion": bool(args.reflexion),
         "max_steps": args.max_steps,
         "count": n,
         "avg_reward": round(avg_reward, 4),
         "avg_steps": round(avg_steps, 2),
         "sql_success_rate": round(ok_sql / total_sql, 4) if total_sql else 0.0,
+        "escalation_rate": round(sum(1 for x in results if x.get("escalated")) / n, 4) if n else 0.0,
         "avg_tokens_per_q": round(avg_tokens, 1),
         "total_wall_sec": round(time.time() - t_start, 1),
     }

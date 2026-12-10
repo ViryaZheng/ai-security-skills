@@ -45,8 +45,8 @@ curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/
 - **Case 1｜16 例真实上游多源脏日志套件**（`splunk/attack_data` + `logpai/loghub`）：v2 跳级路由实现 **9/9 真实攻击 0 漏报、Precision 81.8%**，详见 [`evals/soc/ROUND1-REAL-TRAJECTORY-AUDIT.md`](evals/soc/ROUND1-REAL-TRAJECTORY-AUDIT.md)。
 - **Case 2｜微软 ICML 2026 `ExCyTIn-Bench` 64 题未见过盲测**（官方 `o1/v1/test` 全 8 起企业事件分层抽样，`seed=2026`，同裁判严格 A/B）：
   - **裸 `GLM-5.3-Flash (low)` Baseline**（原版微软 `O1_PROMPT`）：`65.62%`（42/64），均 `7.89 步`，单题均耗 `79,040 tokens`；
-  - **`GLM-5.3-Flash (low)` + `incident-investigation` Skill**：**`70.31%`（45/64，+4.69 pts）**，均 **`6.05 步`（-23.3%）**，单题均耗 **`33,141 tokens`（直省 58.1%）**，耗时更快；
-  - **`GLM-5.3 (low)` + `incident-investigation` Skill**：**`70.31%`（45/64，+4.69 pts）**，单题均耗 `45,813 tokens`（-42.0%）。详见 [`evals/excytin/results/excytin_benchmark_summary.json`](evals/excytin/results/excytin_benchmark_summary.json)。
+  - **`GLM-5.3-Flash (low)` + `incident-investigation` Skill v1**：`70.31%`（45/64，+4.69 pts），均 **`6.05 步`（-23.3%）**，单题均耗 **`33,141 tokens`（直省 58.1%）**；
+  - **`GLM-5.3-Flash (low) → GLM-5.4 (max)` + `incident-investigation` Skill v2**（跨表一键反查 `search_entity` + 提交前反思门禁 + 疑难上报 `5.4 max`）：**`79.69%`（51/64，较裸 Baseline 暴涨 +14.07 pts！）**，单题均耗 **`65,071 tokens`（仍比裸 Flash 省 17.7%）**。详见 [`evals/excytin/results/excytin_benchmark_summary.json`](evals/excytin/results/excytin_benchmark_summary.json)。
 
 ```bash
 # 一键复现 Case 1 真实评测环境与跑分
