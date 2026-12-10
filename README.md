@@ -1,6 +1,6 @@
 # 全生命周期中文 AI 安全 Skills 总仓（`ai-security-skills`）
 
-一个仓库收齐 **「1 个公共环境配置底座 + 场景 1（AI 漏扫 5 阶段）+ 场景 2（AI 安全运营：告警降噪与日志分析）+ 全真实上游评估集」**。每个 Skill 独立成目录，支持一行装全套或按需单装。
+一个仓库收齐 **「1 个公共环境配置底座 + 场景 1（AI 漏扫 5 阶段）+ 场景 2（AI 安全运营：Case 1 告警降噪 + Case 2 事件溯源与处置闭环）+ 全真实上游评估集」**。每个 Skill 独立成目录，支持一行装全套或按需单装。
 
 ---
 
@@ -10,14 +10,15 @@
 # 1) 一行安装全套中文安全 Skills（自动注册到 ~/.agents/skills/ 与 ~/.zcode/skills/）
 curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash
 
-# 2) 按需只装「场景 2｜AI 安全运营」（环境底座 + 告警降噪与日志分析）
-curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only glm-env-setup,alert-log-analysis
+# 2) 按需只装「场景 2｜AI 安全运营」（环境底座 + Case 1 告警降噪 + Case 2 威胁溯源）
+curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only glm-env-setup,alert-log-analysis,incident-investigation
 ```
 
 安装完成后，在 ZCode / Claude Code / Antigravity 中：
 1. 首次使用先跑一次 **`/glm-env-setup`**（公有云 ZDR / 企业 VPC / 国企纯内网三档任选，后续全部 Skill 自动复用 `~/.config/sec-audit/env`）；
 2. **代码/应用漏扫**：输入 `/security-review`、`/whitebox-deep-audit` 或 `/blackbox-deep-audit`；
-3. **告警降噪与日志分析**：直接输入 **`/alert-log-analysis <日志文件或目录>`**（支持 SIEM/WAF/EDR/NDR/CloudTrail/Syslog 的 JSONL/JSON/CSV/文本）。
+3. **告警降噪与日志分析（Case 1）**：直接输入 **`/alert-log-analysis <日志文件或目录>`**（支持 SIEM/WAF/EDR/NDR/CloudTrail/Syslog 的 JSONL/JSON/CSV/文本）；
+4. **事件调查与跨源溯源（Case 2）**：输入 **`/incident-investigation <只读日志库或线索>`**（支持离线 SQLite/MySQL 多表日志与在线 Wazuh/Elastic MCP）。
 
 ---
 
@@ -30,22 +31,30 @@ curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/
 | [`skills/security-review/`](skills/security-review/SKILL.md) | **场景 1｜阶段 1/2 门禁** | 本地编码上线前自检 + PR 增量门禁（最小修复 + 0 干净误报） |
 | [`skills/whitebox-deep-audit/`](skills/whitebox-deep-audit/SKILL.md) | **场景 1｜阶段 3 白盒** | 本地 Docker + MA 云原生版；强制沙盒实证 + CWE 抓本质归并，直出中文修复建议 |
 | [`skills/blackbox-deep-audit/`](skills/blackbox-deep-audit/SKILL.md) | **场景 1｜阶段 4 黑盒** | 本地 Docker + MA 云原生版；强制授权白名单硬拦截 + 硬预算 + 沙盒实证 |
-| [`skills/alert-log-analysis/`](skills/alert-log-analysis/SKILL.md) | **场景 2｜AI 安全运营** | **告警降噪、日志分析与攻击链溯源**：L0 规则瘦身 + `GLM-5.3-Flash(low)` 极速扛海量单条告警 + 跨主机复杂链路上报 `GLM-5.4(max)` 终审；强制 `file:line` 证据门禁 + 抗日志 Prompt Injection + HITL 人工止血建议 |
+| [`skills/alert-log-analysis/`](skills/alert-log-analysis/SKILL.md) | **场景 2｜Case 1 告警降噪** | **L1 海量告警挡洪与日志分析**：L0 规则瘦身 + `GLM-5.3-Flash(low)` 极速扛单条告警 + 跨主机复杂链路上报 `GLM-5.4(max)` 终审；强制 `file:line` 证据门禁 + 抗日志 Prompt Injection + HITL 止血建议 |
+| [`skills/incident-investigation/`](skills/incident-investigation/SKILL.md) | **场景 2｜Case 2 威胁溯源** | **L2 跨源多跳事件调查与 HITL 处置闭环**：动态 L0 表结构导航 + 自适应字段瘦身 + 四步蓝队多跳查数 SOP + 步数预算收敛；支持离线 SQLite/MySQL 与在线 SIEM MCP 只读接入 |
 
 ---
 
 ## 三、真实评估集与实测成绩（`evals/`）
 
-### 3.1 场景 2｜AI 安全运营（`evals/soc/`）
-- **权威公开榜 `SecAlertBench` 官方标准 2,000 条盲测**（3 家中国大企业真实 SOC 告警，`1,000 Attack + 1,000 Non-Attack`，盲测种子 `seed=2026`，零失败）：
+### 3.1 场景 2｜AI 安全运营（`evals/soc/` & `evals/excytin/`）
+- **Case 1｜权威公开榜 `SecAlertBench` 官方标准 2,000 条盲测**（3 家中国大企业真实 SOC 告警，`1,000 Attack + 1,000 Non-Attack`，盲测种子 `seed=2026`，零失败）：
   - **`GLM-5.3-Flash (low) + 本 Skill v2`**：**`F1 = 91.43%`** ｜ **`召回率 TPR = 98.1%`（漏报率 FNR `1.9% < 2%` 红线）** ｜ **`误报率 FPR = 16.5%`（降噪率 `83.5%`）** ｜ 平均 **`1.86 秒/条`**、**`963 tokens/条`**；
   - 领先官方榜第 1 名 `Gemini-3-Flash (87.1%)` **+4.33%**、领先 `GPT-5.1 (79.4%)` **+12.03%**、领先上一代 `GLM-4.7 (76.4%)` **+15.03%**、领先 `Claude Sonnet 4.5 (73.4%)` **+18.03%**。
-- **16 例真实上游多源脏日志套件**（`splunk/attack_data` AWS CloudTrail / Linux Auditd / Windows 4688 / Confluence & CrushFTP CVE + `logpai/loghub`）：v2 跳级路由实现 **9/9 真实攻击 0 漏报、Precision 81.8%**，详见 [`evals/soc/ROUND1-REAL-TRAJECTORY-AUDIT.md`](evals/soc/ROUND1-REAL-TRAJECTORY-AUDIT.md)。
+- **Case 1｜16 例真实上游多源脏日志套件**（`splunk/attack_data` + `logpai/loghub`）：v2 跳级路由实现 **9/9 真实攻击 0 漏报、Precision 81.8%**，详见 [`evals/soc/ROUND1-REAL-TRAJECTORY-AUDIT.md`](evals/soc/ROUND1-REAL-TRAJECTORY-AUDIT.md)。
+- **Case 2｜微软 ICML 2026 `ExCyTIn-Bench` 64 题未见过盲测**（官方 `o1/v1/test` 全 8 起企业事件分层抽样，`seed=2026`，同裁判严格 A/B）：
+  - **裸 `GLM-5.3-Flash (low)` Baseline**（原版微软 `O1_PROMPT`）：`65.62%`（42/64），均 `7.89 步`，单题均耗 `79,040 tokens`；
+  - **`GLM-5.3-Flash (low)` + `incident-investigation` Skill**：**`70.31%`（45/64，+4.69 pts）**，均 **`6.05 步`（-23.3%）**，单题均耗 **`33,141 tokens`（直省 58.1%）**，耗时更快；
+  - **`GLM-5.3 (low)` + `incident-investigation` Skill**：**`70.31%`（45/64，+4.69 pts）**，单题均耗 `45,813 tokens`（-42.0%）。详见 [`evals/excytin/results/excytin_benchmark_summary.json`](evals/excytin/results/excytin_benchmark_summary.json)。
 
 ```bash
-# 一键复现场景 2 真实评测环境与跑分
+# 一键复现 Case 1 真实评测环境与跑分
 bash evals/soc/setup_eval_env.sh
 python3 evals/soc/run_real_eval.py --modes flash,5.3,auto --workers 2
+
+# 一键复现 Case 2 微软 ExCyTIn-Bench（零 Docker，68 秒建 8 个只读 SQLite 库）
+bash evals/excytin/setup_excytin_env.sh
 ```
 
 ### 3.2 场景 1｜AI 漏扫（`evals/`）
