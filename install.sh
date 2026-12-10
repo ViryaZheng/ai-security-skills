@@ -18,7 +18,7 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-ALL_SKILLS="glm-env-setup skill-mcp-audit security-review whitebox-deep-audit blackbox-deep-audit"
+ALL_SKILLS="glm-env-setup skill-mcp-audit security-review whitebox-deep-audit blackbox-deep-audit alert-log-analysis"
 if [ -n "$ONLY" ]; then
   TARGET_SKILLS="$(echo "$ONLY" | tr ',' ' ')"
 else

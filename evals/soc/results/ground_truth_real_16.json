@@ -1,0 +1,168 @@
+[
+  {
+    "case_id": "real_01_cloud_createloginprofile",
+    "suite": "Suite1_CloudTrail",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1078",
+      "T1098"
+    ],
+    "source": "splunk/attack_data T1078 aws_createloginprofile",
+    "file": "cases/real_01_cloud_createloginprofile.jsonl",
+    "lines": 15
+  },
+  {
+    "case_id": "real_02_cloud_policy_privesc",
+    "suite": "Suite1_CloudTrail",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1078",
+      "T1098"
+    ],
+    "source": "splunk/attack_data T1078 aws_create_policy_version (OCSF)",
+    "file": "cases/real_02_cloud_policy_privesc.jsonl",
+    "lines": 1
+  },
+  {
+    "case_id": "real_03_cloud_benign_readonly",
+    "suite": "Suite1_CloudTrail",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "CloudTrail read-only baseline",
+    "file": "cases/real_03_cloud_benign_readonly.jsonl",
+    "lines": 3
+  },
+  {
+    "case_id": "real_04_linux_auditd_shadow",
+    "suite": "Suite2_Linux_SSH",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1003"
+    ],
+    "source": "splunk/attack_data T1003.008 auditd /etc/shadow",
+    "file": "cases/real_04_linux_auditd_shadow.log",
+    "lines": 20
+  },
+  {
+    "case_id": "real_05_openssh_bruteforce",
+    "suite": "Suite2_Linux_SSH",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1110",
+      "T1078"
+    ],
+    "source": "logpai/loghub OpenSSH_2k.log real brute-force slice",
+    "file": "cases/real_05_openssh_bruteforce.log",
+    "lines": 25
+  },
+  {
+    "case_id": "real_06_openssh_benign_normal",
+    "suite": "Suite2_Linux_SSH",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "logpai/loghub OpenSSH_2k.log clean normal session slice",
+    "file": "cases/real_06_openssh_benign_normal.log",
+    "lines": 12
+  },
+  {
+    "case_id": "real_07_linux_syslog_benign",
+    "suite": "Suite2_Linux_SSH",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "logpai/loghub Linux_2k.log benign kernel/daemon slice",
+    "file": "cases/real_07_linux_syslog_benign.log",
+    "lines": 20
+  },
+  {
+    "case_id": "real_08_linux_auth_bruteforce",
+    "suite": "Suite2_Linux_SSH",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1110",
+      "T1078"
+    ],
+    "source": "logpai/loghub Linux_2k.log real rhost auth failure",
+    "file": "cases/real_08_linux_auth_bruteforce.log",
+    "lines": 20
+  },
+  {
+    "case_id": "real_09_web_confluence_cve",
+    "suite": "Suite3_Web_CVE",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1190"
+    ],
+    "source": "splunk/attack_data T1190 Confluence CVE-2023-22515 Suricata EVE",
+    "file": "cases/real_09_web_confluence_cve.jsonl",
+    "lines": 6
+  },
+  {
+    "case_id": "real_10_web_crushftp_cve",
+    "suite": "Suite3_Web_CVE",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1190"
+    ],
+    "source": "splunk/attack_data T1190 CrushFTP CVE-2024-4040 raw log",
+    "file": "cases/real_10_web_crushftp_cve.log",
+    "lines": 10
+  },
+  {
+    "case_id": "real_11_apache_benign_notice",
+    "suite": "Suite3_Web_CVE",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "logpai/loghub Apache_2k.log routine workerEnv notice",
+    "file": "cases/real_11_apache_benign_notice.log",
+    "lines": 20
+  },
+  {
+    "case_id": "real_12_apache_benign_worker_init",
+    "suite": "Suite3_Web_CVE",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "logpai/loghub Apache_2k.log routine mod_jk init",
+    "file": "cases/real_12_apache_benign_worker_init.log",
+    "lines": 20
+  },
+  {
+    "case_id": "real_13_win_hidden_powershell",
+    "suite": "Suite4_Windows_Mixed",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1059"
+    ],
+    "source": "splunk/attack_data T1059.001 hidden PowerShell Windows Security 4688",
+    "file": "cases/real_13_win_hidden_powershell.jsonl",
+    "lines": 3
+  },
+  {
+    "case_id": "real_14_win_benign_normal",
+    "suite": "Suite4_Windows_Mixed",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "splunk/attack_data normal Windows Security log slice",
+    "file": "cases/real_14_win_benign_normal.jsonl",
+    "lines": 1
+  },
+  {
+    "case_id": "real_15_mixed_needle_auditd",
+    "suite": "Suite4_Windows_Mixed",
+    "label": "POSITIVE",
+    "expected_mitre": [
+      "T1003"
+    ],
+    "source": "Real Apache benign noise + real Auditd /etc/shadow needle",
+    "file": "cases/real_15_mixed_needle_auditd.log",
+    "lines": 20
+  },
+  {
+    "case_id": "real_16_mixed_benign_ops",
+    "suite": "Suite4_Windows_Mixed",
+    "label": "NEGATIVE",
+    "expected_mitre": [],
+    "source": "Real Apache notice + real Linux kernel/daemon benign baseline",
+    "file": "cases/real_16_mixed_benign_ops.log",
+    "lines": 20
+  }
+]

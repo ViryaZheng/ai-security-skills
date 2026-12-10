@@ -187,7 +187,11 @@ def main() -> int:
             "telemetry_disabled": engine_env.get("STRIX_TELEMETRY") == "false",
             "model": engine_env.get("STRIX_LLM"),
             "api_base": engine_env.get("LLM_API_BASE"),
-            "prereqs": prereqs,
+            "prereqs": {
+                "isolated_engine_ready": prereqs["engine_ready"],
+                "docker_ready": prereqs["docker_ready"],
+                "docker_version": prereqs["docker_version"],
+            },
             "directive_file": str(DIRECTIVE_PATH),
             "output_dir": str(out_dir),
         }

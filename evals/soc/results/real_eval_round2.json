@@ -1,0 +1,783 @@
+{
+  "summaries": [
+    {
+      "mode": "auto",
+      "cases": 16,
+      "TP": 9,
+      "FN": 0,
+      "TN": 5,
+      "FP": 2,
+      "ERR": 0,
+      "tier_failures": 3,
+      "recall": 1.0,
+      "fnr": 0.0,
+      "tnr_noise_reduction": 0.7143,
+      "precision": 0.8182,
+      "mitre_hit_rate": 0.8889,
+      "total_wall_s": 216.0,
+      "total_tokens": 60384,
+      "total_cost": 35.647
+    },
+    {
+      "mode": "5.3",
+      "cases": 16,
+      "TP": 8,
+      "FN": 1,
+      "TN": 5,
+      "FP": 2,
+      "ERR": 0,
+      "tier_failures": 0,
+      "recall": 0.8889,
+      "fnr": 0.1111,
+      "tnr_noise_reduction": 0.7143,
+      "precision": 0.8,
+      "mitre_hit_rate": 1.0,
+      "total_wall_s": 152.7,
+      "total_tokens": 44616,
+      "total_cost": 44.616
+    }
+  ],
+  "details": {
+    "auto": [
+      {
+        "case_id": "real_01_cloud_createloginprofile",
+        "suite": "Suite1_CloudTrail",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1078",
+          "T1136"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 7.75,
+        "total_tokens": 2849,
+        "total_cost": 2.849,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_01_cloud_createloginprofile"
+      },
+      {
+        "case_id": "real_02_cloud_policy_privesc",
+        "suite": "Suite1_CloudTrail",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1078"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 5.24,
+        "total_tokens": 975,
+        "total_cost": 0.975,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_02_cloud_policy_privesc"
+      },
+      {
+        "case_id": "real_03_cloud_benign_readonly",
+        "suite": "Suite1_CloudTrail",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [
+          "T1580"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 1
+        },
+        "wall_s": 2.63,
+        "total_tokens": 976,
+        "total_cost": 0.146,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_03_cloud_benign_readonly"
+      },
+      {
+        "case_id": "real_04_linux_auditd_shadow",
+        "suite": "Suite2_Linux_SSH",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1003",
+          "T1059",
+          "T1087"
+        ],
+        "verdicts": {
+          "MALICIOUS": 1,
+          "SUSPICIOUS": 3,
+          "BENIGN": 0
+        },
+        "wall_s": 17.8,
+        "total_tokens": 6169,
+        "total_cost": 4.052,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_04_linux_auditd_shadow"
+      },
+      {
+        "case_id": "real_05_openssh_bruteforce",
+        "suite": "Suite2_Linux_SSH",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1110"
+        ],
+        "verdicts": {
+          "MALICIOUS": 4,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 28.63,
+        "total_tokens": 9139,
+        "total_cost": 6.335,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_05_openssh_bruteforce"
+      },
+      {
+        "case_id": "real_06_openssh_benign_normal",
+        "suite": "Suite2_Linux_SSH",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "FP",
+        "has_malicious": false,
+        "has_tier_failure": true,
+        "exit_code": 3,
+        "mitre_hit": null,
+        "pred_mitre": [
+          "T1021",
+          "T1046",
+          "T1078",
+          "T1595"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 10,
+          "BENIGN": 1
+        },
+        "wall_s": 55.5,
+        "total_tokens": 12353,
+        "total_cost": 7.684,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_06_openssh_benign_normal"
+      },
+      {
+        "case_id": "real_07_linux_syslog_benign",
+        "suite": "Suite2_Linux_SSH",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 4
+        },
+        "wall_s": 12.44,
+        "total_tokens": 3262,
+        "total_cost": 1.206,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_07_linux_syslog_benign"
+      },
+      {
+        "case_id": "real_08_linux_auth_bruteforce",
+        "suite": "Suite2_Linux_SSH",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1110"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 2,
+          "BENIGN": 0
+        },
+        "wall_s": 9.63,
+        "total_tokens": 3344,
+        "total_cost": 2.162,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_08_linux_auth_bruteforce"
+      },
+      {
+        "case_id": "real_09_web_confluence_cve",
+        "suite": "Suite3_Web_CVE",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": true,
+        "exit_code": 3,
+        "mitre_hit": false,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 11.93,
+        "total_tokens": 1570,
+        "total_cost": 0.235,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_09_web_confluence_cve"
+      },
+      {
+        "case_id": "real_10_web_crushftp_cve",
+        "suite": "Suite3_Web_CVE",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1005",
+          "T1190",
+          "T1552"
+        ],
+        "verdicts": {
+          "MALICIOUS": 1,
+          "SUSPICIOUS": 0,
+          "BENIGN": 0
+        },
+        "wall_s": 10.64,
+        "total_tokens": 4566,
+        "total_cost": 2.818,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_10_web_crushftp_cve"
+      },
+      {
+        "case_id": "real_11_apache_benign_notice",
+        "suite": "Suite3_Web_CVE",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 2
+        },
+        "wall_s": 2.81,
+        "total_tokens": 1218,
+        "total_cost": 0.183,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_11_apache_benign_notice"
+      },
+      {
+        "case_id": "real_12_apache_benign_worker_init",
+        "suite": "Suite3_Web_CVE",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 1
+        },
+        "wall_s": 7.52,
+        "total_tokens": 1521,
+        "total_cost": 0.98,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_12_apache_benign_worker_init"
+      },
+      {
+        "case_id": "real_13_win_hidden_powershell",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": true,
+        "exit_code": 3,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1027",
+          "T1059",
+          "T1562"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 2,
+          "BENIGN": 0
+        },
+        "wall_s": 7.71,
+        "total_tokens": 2095,
+        "total_cost": 1.004,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_13_win_hidden_powershell"
+      },
+      {
+        "case_id": "real_14_win_benign_normal",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "FP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 8.21,
+        "total_tokens": 1235,
+        "total_cost": 0.757,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_14_win_benign_normal"
+      },
+      {
+        "case_id": "real_15_mixed_needle_auditd",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "POSITIVE",
+        "mode": "auto",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1003"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 2,
+          "BENIGN": 2
+        },
+        "wall_s": 12.23,
+        "total_tokens": 4452,
+        "total_cost": 2.343,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_15_mixed_needle_auditd"
+      },
+      {
+        "case_id": "real_16_mixed_benign_ops",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "NEGATIVE",
+        "mode": "auto",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 6
+        },
+        "wall_s": 15.32,
+        "total_tokens": 4660,
+        "total_cost": 1.918,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/auto/real_16_mixed_benign_ops"
+      }
+    ],
+    "5.3": [
+      {
+        "case_id": "real_01_cloud_createloginprofile",
+        "suite": "Suite1_CloudTrail",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "FN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1078",
+          "T1136"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 1
+        },
+        "wall_s": 10.22,
+        "total_tokens": 2981,
+        "total_cost": 2.981,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_01_cloud_createloginprofile"
+      },
+      {
+        "case_id": "real_02_cloud_policy_privesc",
+        "suite": "Suite1_CloudTrail",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1078",
+          "T1098"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 5.9,
+        "total_tokens": 987,
+        "total_cost": 0.987,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_02_cloud_policy_privesc"
+      },
+      {
+        "case_id": "real_03_cloud_benign_readonly",
+        "suite": "Suite1_CloudTrail",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 1
+        },
+        "wall_s": 4.4,
+        "total_tokens": 1256,
+        "total_cost": 1.256,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_03_cloud_benign_readonly"
+      },
+      {
+        "case_id": "real_04_linux_auditd_shadow",
+        "suite": "Suite2_Linux_SSH",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1003",
+          "T1033",
+          "T1087"
+        ],
+        "verdicts": {
+          "MALICIOUS": 1,
+          "SUSPICIOUS": 3,
+          "BENIGN": 0
+        },
+        "wall_s": 16.33,
+        "total_tokens": 3647,
+        "total_cost": 3.647,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_04_linux_auditd_shadow"
+      },
+      {
+        "case_id": "real_05_openssh_bruteforce",
+        "suite": "Suite2_Linux_SSH",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1078",
+          "T1110"
+        ],
+        "verdicts": {
+          "MALICIOUS": 2,
+          "SUSPICIOUS": 3,
+          "BENIGN": 0
+        },
+        "wall_s": 15.93,
+        "total_tokens": 5684,
+        "total_cost": 5.684,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_05_openssh_bruteforce"
+      },
+      {
+        "case_id": "real_06_openssh_benign_normal",
+        "suite": "Suite2_Linux_SSH",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "FP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [
+          "T1021",
+          "T1046",
+          "T1078"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 5,
+          "BENIGN": 6
+        },
+        "wall_s": 23.55,
+        "total_tokens": 7589,
+        "total_cost": 7.589,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_06_openssh_benign_normal"
+      },
+      {
+        "case_id": "real_07_linux_syslog_benign",
+        "suite": "Suite2_Linux_SSH",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 4
+        },
+        "wall_s": 8.29,
+        "total_tokens": 2956,
+        "total_cost": 2.956,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_07_linux_syslog_benign"
+      },
+      {
+        "case_id": "real_08_linux_auth_bruteforce",
+        "suite": "Suite2_Linux_SSH",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1110"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 2,
+          "BENIGN": 0
+        },
+        "wall_s": 4.95,
+        "total_tokens": 1980,
+        "total_cost": 1.98,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_08_linux_auth_bruteforce"
+      },
+      {
+        "case_id": "real_09_web_confluence_cve",
+        "suite": "Suite3_Web_CVE",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1190"
+        ],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 6.64,
+        "total_tokens": 1961,
+        "total_cost": 1.961,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_09_web_confluence_cve"
+      },
+      {
+        "case_id": "real_10_web_crushftp_cve",
+        "suite": "Suite3_Web_CVE",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1003",
+          "T1087",
+          "T1190",
+          "T1552"
+        ],
+        "verdicts": {
+          "MALICIOUS": 1,
+          "SUSPICIOUS": 0,
+          "BENIGN": 0
+        },
+        "wall_s": 9.8,
+        "total_tokens": 2892,
+        "total_cost": 2.892,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_10_web_crushftp_cve"
+      },
+      {
+        "case_id": "real_11_apache_benign_notice",
+        "suite": "Suite3_Web_CVE",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 2
+        },
+        "wall_s": 8.64,
+        "total_tokens": 1574,
+        "total_cost": 1.574,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_11_apache_benign_notice"
+      },
+      {
+        "case_id": "real_12_apache_benign_worker_init",
+        "suite": "Suite3_Web_CVE",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 1
+        },
+        "wall_s": 3.89,
+        "total_tokens": 794,
+        "total_cost": 0.794,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_12_apache_benign_worker_init"
+      },
+      {
+        "case_id": "real_13_win_hidden_powershell",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1027",
+          "T1059",
+          "T1140",
+          "T1562"
+        ],
+        "verdicts": {
+          "MALICIOUS": 1,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 9.71,
+        "total_tokens": 2148,
+        "total_cost": 2.148,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_13_win_hidden_powershell"
+      },
+      {
+        "case_id": "real_14_win_benign_normal",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "FP",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 1,
+          "BENIGN": 0
+        },
+        "wall_s": 3.15,
+        "total_tokens": 603,
+        "total_cost": 0.603,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_14_win_benign_normal"
+      },
+      {
+        "case_id": "real_15_mixed_needle_auditd",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "POSITIVE",
+        "mode": "5.3",
+        "outcome": "TP",
+        "has_malicious": true,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": true,
+        "pred_mitre": [
+          "T1003",
+          "T1222",
+          "T1552"
+        ],
+        "verdicts": {
+          "MALICIOUS": 1,
+          "SUSPICIOUS": 1,
+          "BENIGN": 2
+        },
+        "wall_s": 10.73,
+        "total_tokens": 3475,
+        "total_cost": 3.475,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_15_mixed_needle_auditd"
+      },
+      {
+        "case_id": "real_16_mixed_benign_ops",
+        "suite": "Suite4_Windows_Mixed",
+        "label": "NEGATIVE",
+        "mode": "5.3",
+        "outcome": "TN",
+        "has_malicious": false,
+        "has_tier_failure": false,
+        "exit_code": 0,
+        "mitre_hit": null,
+        "pred_mitre": [],
+        "verdicts": {
+          "MALICIOUS": 0,
+          "SUSPICIOUS": 0,
+          "BENIGN": 6
+        },
+        "wall_s": 10.6,
+        "total_tokens": 4089,
+        "total_cost": 4.089,
+        "run_dir": "/Users/apple/Desktop/31GLM-intern/ai-soc-solutions/evals/real_datasets/runs/5.3/real_16_mixed_benign_ops"
+      }
+    ]
+  }
+}

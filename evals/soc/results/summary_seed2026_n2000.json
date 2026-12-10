@@ -1,0 +1,25 @@
+[
+  {
+    "mode": "skill_flash_v2",
+    "total": 2000,
+    "valid": 2000,
+    "invalid": 0,
+    "TP": 981,
+    "FN": 19,
+    "TN": 835,
+    "FP": 165,
+    "TPR_recall": 0.981,
+    "FPR": 0.165,
+    "TNR_denoise": 0.835,
+    "Precision": 0.856,
+    "F1": 0.9143,
+    "Accuracy": 0.908,
+    "wall_s": 931.5,
+    "avg_ms": 1859.9,
+    "total_tokens": 1926317,
+    "relative_cost": 288.925,
+    "route_dist": {
+      "skill_flash_v2": 2000
+    }
+  }
+]
