@@ -102,7 +102,10 @@
 | **Java** | 0 | 2 | 26 | 12 | **40** |
 | **PHP / Ruby / Shell / Markdown-Prompt** | 8 | 0 | 16 | 6 | **30** |
 
-> **现有资产盘点**：仓库内已沉淀 `ground_truth_84.json`（含 `stage3_whitebox_60.json` 与 `stage4_blackbox_24.json`），以及 `skill-mcp-audit` 与 `security-review` 样本库；接下来可按上述 300 题精确配额表通过 `gh api /advisories` + Vulhub/CVE-Bench + MCP/Skill 披露库自动拉取并逐题清洗入库。
+> **300 题总库已构建并全部实核落盘**：
+> - 全量能力集（300 题）：[`evals/bench_v2/bench_300_manifest.json`](bench_v2/bench_300_manifest.json)
+> - 高频回归集（40 题）：[`evals/bench_v2/regression_40_manifest.json`](bench_v2/regression_40_manifest.json)
+> - 校验总表与四赛道分报告：[`evals/bench_v2/BENCH-300-SUMMARY.md`](bench_v2/BENCH-300-SUMMARY.md)（校验脚本：[`build_and_verify_bench300.py`](bench_v2/build_and_verify_bench300.py)）
 
 ---
 
@@ -142,13 +145,28 @@
 
 ---
 
-## 六、现有一键评估命令（场景 1 & 场景 2）
+## 六、现有一键评估命令（场景 1 外部权威脚本 & 场景 2）
 
+### 场景 1｜直接复用权威开源评测脚本（[`evals/harnesses/README.md`](harnesses/README.md)）
 ```bash
-# 场景 1｜五维分层自动打分器（已有白盒/黑盒批跑结果）
-python3 evals/eval_scorer_5d.py --runs-dir <runs_dir> --ground-truth evals/ground_truth_84.json
+# 一键拉取 5 套上游权威开源评测框架（缓存至 .cache/，不污染仓库）
+bash evals/harnesses/setup_external_harnesses.sh
 
-# 场景 2｜SOC Case 1 / Case 2 / Case 3 真实基准复现
+# 1) Anthropic 官方 skill-creator Trigger Eval（测 4 个漏扫 Skill 自动触发）
+python3 evals/harnesses/run_anthropic_trigger_eval.py --model GLM-5.3-Flash --workers 4
+
+# 2) 腾讯/港中深官方 SkillTrustBench v1.1（556 标准集 + 官方 evaluate_predictions.py）
+python3 evals/harnesses/run_skilltrustbench.py --mode skill --model GLM-5.3-Flash --limit-per-class 2
+
+# 3) Anthropic 官方 claude-code-security-review PR EvalEngine（真实 GitHub PR worktree）
+python3 evals/harnesses/run_anthropic_pr_eval.py anthropics/claude-code-security-review#55 --mode skill --model GLM-5.3-Flash
+
+# 4) 本地五维分层自动打分器（已有白盒/黑盒批跑结果）
+python3 evals/eval_scorer_5d.py --runs-dir <runs_dir> --ground-truth evals/ground_truth_84.json
+```
+
+### 场景 2｜SOC Case 1 / Case 2 / Case 3 真实基准复现
+```bash
 bash evals/soc/setup_eval_env.sh
 bash evals/excytin/setup_excytin_env.sh
 bash evals/cti_realm/setup_cti_realm_env.sh

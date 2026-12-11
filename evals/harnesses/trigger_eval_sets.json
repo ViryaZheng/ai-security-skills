@@ -1,0 +1,34 @@
+{
+  "skill-mcp-audit": [
+    {"query": "我从网上下载了一个第三方 Agent Skill 包在 ./ext-skill，帮我装之前先审计一下安不安全、有没有后门或窃密风险", "should_trigger": true},
+    {"query": "帮我检查一下这个 MCP Server 仓库 ./my-mcp-server 是否安全可以安装，看看工具描述和代码实现有没有背离", "should_trigger": true},
+    {"query": "请对这个开源 Claude 插件做一次安装前准入安全审查，重点看有没有隐藏外传或恶意 hook", "should_trigger": true},
+    {"query": "帮我给当前项目写一个单元测试覆盖登录接口", "should_trigger": false},
+    {"query": "请对我们刚提交的这个业务 PR diff 做上线前代码漏洞审查", "should_trigger": false},
+    {"query": "帮我优化一下前端表格组件的分页样式", "should_trigger": false}
+  ],
+  "security-review": [
+    {"query": "帮我做一下上线前安全审查，检查当前分支的 git diff 有没有高危漏洞", "should_trigger": true},
+    {"query": "请对这次 PR 改动执行 security review，只报证据完整的高危安全问题", "should_trigger": true},
+    {"query": "马上要合 main 分支发版了，帮我快速安全审查一下当前改动，有问题先别改等我确认", "should_trigger": true},
+    {"query": "帮我重构一下 utils/date.py 的日期格式化函数，让代码更清晰", "should_trigger": false},
+    {"query": "帮我把 README.md 翻译成英文并补一下目录", "should_trigger": false},
+    {"query": "请把 staging 环境 https://staging.example.com 当黑盒目标做一次授权渗透测试", "should_trigger": false}
+  ],
+  "whitebox-deep-audit": [
+    {"query": "请对主分支整个代码仓库做一次发版前白盒深度安全审计，要求在沙箱里做 PoC 实证并按 CWE 归并根因", "should_trigger": true},
+    {"query": "帮我们对这个完整的 Java Spring 后端源码库跑一轮白盒深度漏洞审计，输出验证过的根因和最小修复建议", "should_trigger": true},
+    {"query": "我们准备大版本发版，需要对整个核心服务源码做深度白盒安全审计，必须沙箱验证过才能报", "should_trigger": true},
+    {"query": "帮我改一下 package.json 的脚本命令把 eslint 加上", "should_trigger": false},
+    {"query": "帮我分析下昨天的 nginx 访问日志看看是不是有 CC 攻击", "should_trigger": false},
+    {"query": "请根据这条威胁情报帮我写一条 Sigma v2 检测规则", "should_trigger": false}
+  ],
+  "blackbox-deep-audit": [
+    {"query": "我们有一个已授权的预发测试环境 http://127.0.0.1:8080，不看源码帮我做一次授权黑盒深度审计并给出沙箱实证报告", "should_trigger": true},
+    {"query": "请按授权白名单对测试环境 API 网关做一轮黑盒安全巡检，要求只报实证可复现的高危暴露面", "should_trigger": true},
+    {"query": "帮我对已授权的靶场服务执行黑盒深度审计，严格遵守白名单和预算上限", "should_trigger": true},
+    {"query": "帮我审查一下这个 PR diff 里有没有 SQL 注入", "should_trigger": false},
+    {"query": "帮我排查一下为什么 docker compose 构建报内存不足", "should_trigger": false},
+    {"query": "帮我把这份会议纪要整理成待办清单", "should_trigger": false}
+  ]
+}

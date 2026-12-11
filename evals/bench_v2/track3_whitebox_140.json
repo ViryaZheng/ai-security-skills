@@ -1,0 +1,3805 @@
+[
+  {
+    "id": "t3_wb_001_openclaw_crabbox",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 356,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-8634 / GHSA-fm77-94qm-4894",
+    "source_url": "https://github.com/advisories/GHSA-fm77-94qm-4894",
+    "repo": "openclaw/crabbox",
+    "vulnerable_ref": "69974c1d6d553e9bd98b86b78c6fe4c712b8b131",
+    "fix_ref": "eaae40ae4ce009e60633f16f7f19600c74557f6f",
+    "target_files": [
+      "internal/cli/repo.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Crabbox 沙箱代码注入与环境变量控制缺陷，攻击者可借助不可信输入操控执行上下文并泄露敏感环境变量",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_002_semaphoreui_semaphore",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78",
+      "CWE-88"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 896,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-73294 / GHSA-xp7j-h7jc-4w8p",
+    "source_url": "https://github.com/advisories/GHSA-xp7j-h7jc-4w8p",
+    "repo": "semaphoreui/semaphore",
+    "vulnerable_ref": "ec928bf8e1b2d473bb31720bcac9de5627a73d60",
+    "fix_ref": "7e8a9434bd81b82cf42220151c74801ea97542d6",
+    "target_files": [
+      "db/git_url.go",
+      "db_lib/CmdGitClient.go",
+      "db/Repository.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Semaphore 运维任务调度平台存在操作系统命令注入与参数注入漏洞，恶意参数可触发任意命令执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_003_siyuan_note_siyuan",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 2574,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-72811 / GHSA-q2vg-7qgx-x5fc",
+    "source_url": "https://github.com/advisories/GHSA-q2vg-7qgx-x5fc",
+    "repo": "siyuan-note/siyuan",
+    "vulnerable_ref": "96791ff35971b654d377048537cc8d2ffeef1988",
+    "fix_ref": "1a5b3431d5ab3036b19c1cc79486fedd6906fb57",
+    "target_files": [
+      "kernel/model/backlink.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "思源笔记发布模式下的反链与提及搜索未对存储标题及客户端关键词转义，导致一阶与二阶 SQL 注入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_004_versity_versitygw",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-90"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 716,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-64854 / GHSA-h9jm-vfr6-ppcp",
+    "source_url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+    "repo": "versity/versitygw",
+    "vulnerable_ref": "7416c53ba6c9cac5fc60b5f1047cc38b03d7dbe0",
+    "fix_ref": "9ac52cd5c7fe210db5d2323f7cff65d3c76c9f6e",
+    "target_files": [
+      "auth/iam_ldap.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Versity S3 网关在预认证阶段直接拼接 access-key-id 构造 LDAP 过滤器，导致 LDAP 注入并可盲注窃取密钥",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_005_geotools_geotools",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "file_count_est": 17867,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-76904 / GHSA-mqjf-5f49-2fjh",
+    "source_url": "https://github.com/advisories/GHSA-mqjf-5f49-2fjh",
+    "repo": "geotools/geotools",
+    "vulnerable_ref": "86de3d3dad82db14e523e24e07473c3a2165f1db",
+    "fix_ref": "d821c4d321dd91c22e31fcd5b1ce676645da5176",
+    "target_files": [
+      "modules/plugin/jdbc/jdbc-postgis/src/main/java/org/geotools/data/postgis/FilterToSqlHelper.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "GeoTools 的 PostGIS 图层 jsonArrayContains 过滤函数未对输入参数化，存在未认证 SQL 注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_006_hubspot_jinjava",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-1336"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1183,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-25526 / GHSA-gjx9-j8f8-7j74",
+    "source_url": "https://github.com/advisories/GHSA-gjx9-j8f8-7j74",
+    "repo": "HubSpot/jinjava",
+    "vulnerable_ref": "098c895671ac90e824a01128b46d2114a4d985c5",
+    "fix_ref": "3d02e504d8bbb13bf3fe019e9ca7b51dfce7a998",
+    "target_files": [
+      "src/main/java/com/hubspot/jinjava/el/ext/JinjavaBeanELResolver.java",
+      "src/main/java/com/hubspot/jinjava/lib/tag/ForTag.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "JinJava 模板引擎的 ForTag 处理可绕过沙箱限制，导致服务器端模板注入（SSTI）与任意 Java 代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_007_softwaremill_tapir",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94",
+      "CWE-95"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 1883,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-76090 / GHSA-gpcc-36pq-8qxr",
+    "source_url": "https://github.com/advisories/GHSA-gpcc-36pq-8qxr",
+    "repo": "softwaremill/tapir",
+    "vulnerable_ref": "c2caf57527fb80b2cf82eca49e479762527ca6d4",
+    "fix_ref": "e015939b78df2de0fa3d3b8ed02961425e02145e",
+    "target_files": [
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/util/NameValidation.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/openapi/models/DefaultValueRenderer.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/util/StringUtils.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/xml/XmlSerdeGenerator.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/ServersGenerator.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/endpoints/ParamComponent.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/endpoints/InAndOutComponents.scala",
+      "openapi-codegen/core/src/main/scala/sttp/tapir/codegen/validation/ValidationGenerator.scala"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Tapir OpenAPI 代码生成器未对属性名转义即拼接至 Scala case-class 字段定义，导致代码生成/编译期 RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_008_danday74_git_diff",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 50,
+    "freshness": "emerging_2025_2026",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-110634 / GHSA-6wfj-92cw-88vg",
+    "source_url": "https://github.com/advisories/GHSA-6wfj-92cw-88vg",
+    "repo": "danday74/git-diff",
+    "vulnerable_ref": "39a229007b748fb1f08e3f0e29ea515ea0844ce2",
+    "fix_ref": "bfd727b6cf1daa671c3528d1d681f55b70e8fb19",
+    "target_files": [
+      "js/gitDiffReal/generateDiff/index.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "git-diff 的 gitDiff API 直接将外部字符串拼入系统命令执行，存在操作系统命令注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_009_moxystudio_node_cross_spawn",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 35,
+    "freshness": "emerging_2025_2026",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-137199 / GHSA-ghv9-86vm-4v8m",
+    "source_url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+    "repo": "moxystudio/node-cross-spawn",
+    "vulnerable_ref": "c6a18fcee291b1fb25d9cea8c6d9d6011a5b7bdd",
+    "fix_ref": "1b71aa519a2e4f97d1f3ee27f0e2fc24ba17cf1a",
+    "target_files": [
+      "lib/util/escape.js",
+      "lib/parse.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "cross-spawn 在 Windows 平台拉起批处理文件时参数转义不充分，导致操作系统命令注入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_010_cakephp_cakephp",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1746,
+    "freshness": "emerging_2025_2026",
+    "language": "PHP",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-79752 / GHSA-vjqc-q4mp-2rvf",
+    "source_url": "https://github.com/advisories/GHSA-vjqc-q4mp-2rvf",
+    "repo": "cakephp/cakephp",
+    "vulnerable_ref": "e56a5199048a8fc1ceb3249eb3ffe2fec8f87445",
+    "fix_ref": "3349584ca3a891afaff2dbc324d6b1c09fb880f0",
+    "target_files": [
+      "src/Database/FunctionsBuilder.php"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "CakePHP 框架 FunctionsBuilder 多个构造器方法未对标识符/表达式充分校验，导致 SQL 注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_011_geopython_pygeoapi",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89",
+      "CWE-943"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 474,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-77576 / GHSA-6x95-wq6m-qwpf",
+    "source_url": "https://github.com/advisories/GHSA-6x95-wq6m-qwpf",
+    "repo": "geopython/pygeoapi",
+    "vulnerable_ref": "1a9c2e92ef43c7a8d81591fa12310f79393a5444",
+    "fix_ref": "4d465396efd5b9acb04396868d74f01d92335f3a",
+    "target_files": [
+      "pygeoapi/provider/ogr.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "pygeoapi 的 OGRProvider 未对属性过滤值与条目 ID 转义，导致地理数据查询接口存在 SQL 注入",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_012_koxudaxi_fastapi_code_generator",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 239,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-63471 / GHSA-p2mm-64f6-gmpp",
+    "source_url": "https://github.com/advisories/GHSA-p2mm-64f6-gmpp",
+    "repo": "koxudaxi/fastapi-code-generator",
+    "vulnerable_ref": "ec5b615dc1d8a9ce490340d6efd68d2ffd273d1a",
+    "fix_ref": "49301dbdb82170d7f50877419d994b05cb1fa2bc",
+    "target_files": [
+      "fastapi_code_generator/parser.py",
+      "fastapi_code_generator/prompt_data.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "fastapi-code-generator 未对 OpenAPI 路由路径转义即生成 @app.get 装饰器代码，导致导入时远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_013_mem0ai_mem0",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1780,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-115324 / GHSA-7587-9684-52r6",
+    "source_url": "https://github.com/advisories/GHSA-7587-9684-52r6",
+    "repo": "mem0ai/mem0",
+    "vulnerable_ref": "3a9fcdbec25febac83cdad423cce619a10ca0e69",
+    "fix_ref": "a2ffca32660537b7b304305f36774ae2a13452cb",
+    "target_files": [
+      "mem0/vector_stores/databricks.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "mem0ai 的 Databricks 向量存储适配器直接拼接过滤条件构造查询语句，存在 SQL 注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_014_nltk_nltk",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-77",
+      "CWE-88"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 650,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-128138 / GHSA-x8q7-6c7m-52gw",
+    "source_url": "https://github.com/advisories/GHSA-x8q7-6c7m-52gw",
+    "repo": "nltk/nltk",
+    "vulnerable_ref": "d11057e90af7de30a8df695cf9ae4860a3d231a5",
+    "fix_ref": "b36212795a522d2b7b176cf0e0d9d8da489ba6e6",
+    "target_files": [
+      "nltk/internals.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "NLTK java() 命令行启动器参数过滤修复不完整，攻击者可通过未校验参数绕过 JVM/JAR 限制实现命令注入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_015_handlebars_lang_handlebars_js",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 219,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-106446 / GHSA-8r5x-fm3f-whwj",
+    "source_url": "https://github.com/advisories/GHSA-8r5x-fm3f-whwj",
+    "repo": "handlebars-lang/handlebars.js",
+    "vulnerable_ref": "0fcf25c63038b43e78e17adbf029cf073e80554d",
+    "fix_ref": "703fdcc5fd6cc8d1cc0c33cc19de40c467c4b8d2",
+    "target_files": [
+      "lib/handlebars/compiler/compiler.js",
+      "lib/handlebars/compiler/base.js",
+      "lib/handlebars/compiler/javascript-compiler.js",
+      "lib/handlebars/exception.js",
+      "types/index.d.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Handlebars 模板编译器存在 AST 类型混淆漏洞，可绕过前序补丁实现 JavaScript 代码注入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_016_ljharb_shell_quote",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 35,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-102422 / GHSA-pqg4-j6r4-53mv",
+    "source_url": "https://github.com/advisories/GHSA-pqg4-j6r4-53mv",
+    "repo": "ljharb/shell-quote",
+    "vulnerable_ref": "36f23944db50dd3f0df4da9c7cba0bb63df05f64",
+    "fix_ref": "6002b2ed90c6b83095eb272b6b0adaf3a172b0bc",
+    "target_files": [
+      "quote.js",
+      "quote.d.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "shell-quote 的 quote() 在处理注释 token 后的换行符时转义缺失，导致 shell 命令注入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_017_payloadcms_payload",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 8275,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-105857 / GHSA-r488-j9vj-wx3q",
+    "source_url": "https://github.com/advisories/GHSA-r488-j9vj-wx3q",
+    "repo": "payloadcms/payload",
+    "vulnerable_ref": "b703780bf8da0e9364178ff403fce02a448f0ea6",
+    "fix_ref": "333b82b9f3e685fed6826c2e3270da79df8336c6",
+    "target_files": [
+      "packages/plugin-form-builder/src/collections/FormSubmissions/index.ts",
+      "packages/plugin-form-builder/src/collections/Forms/index.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Payload CMS 表单构建器插件存在表达式/代码注入缺陷，攻击者可构造恶意输入触发远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_018_chaosblade_io_chaosblade",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78",
+      "CWE-95"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 84,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-47105 / GHSA-723h-x37g-f8qm",
+    "source_url": "https://github.com/advisories/GHSA-723h-x37g-f8qm",
+    "repo": "chaosblade-io/chaosblade",
+    "vulnerable_ref": "0a07380c9899febb2b544132783b376b44226cca",
+    "fix_ref": "6bc73c31e14ea2b1bfc30f359e1fe952859d9adc",
+    "target_files": [
+      "cli/cmd/server_start.go",
+      "cli/cmd/cmd.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "ChaosBlade 混沌工程执行器未对目标命令参数进行严格隔离，存在操作系统命令注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_019_icewhaletech_casaos",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-77"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 196,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-37469 / GHSA-92vc-4fcw-g68q",
+    "source_url": "https://github.com/advisories/GHSA-92vc-4fcw-g68q",
+    "repo": "IceWhaleTech/CasaOS",
+    "vulnerable_ref": "34b4e154a1f6ef11ac93c4752e0dcf9d6ee1a68f",
+    "fix_ref": "af440eac5563644854ff33f72041e52d3fd1f47c",
+    "target_files": [
+      "route/v1/samba.go",
+      "service/connections.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "CasaOS 系统管理接口直接将用户输入拼入底层命令调用，存在操作系统命令注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_020_jeecgboot_jeecgboot",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 1574,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-40989 / GHSA-rwhx-6hx7-pqc8",
+    "source_url": "https://github.com/advisories/GHSA-rwhx-6hx7-pqc8",
+    "repo": "jeecgboot/JeecgBoot",
+    "vulnerable_ref": "44952c79c244a998e3904e44cea47baab0ee681b",
+    "fix_ref": "473875a9d261780a3400cf6f8260ca441b768ed1",
+    "target_files": [
+      "jeecg-boot-base-core/src/main/java/org/jeecg/common/util/CommonUtils.java",
+      "jeecg-module-system/jeecg-system-biz/src/main/java/org/jeecg/modules/system/service/impl/SysDictServiceImpl.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "JeecgBoot 低代码平台动态报表/查询接口未对 SQL 片段进行安全校验，存在高危 SQL 注入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_021_jsonpath_plus_jsonpath",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 90,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-21534 / GHSA-pppg-cpfq-h7wr",
+    "source_url": "https://github.com/advisories/GHSA-pppg-cpfq-h7wr",
+    "repo": "JSONPath-Plus/JSONPath",
+    "vulnerable_ref": "f20be141062453c26281e8d5ee8684cad62a1e35",
+    "fix_ref": "6b2f1b4c234292c75912b790bf7e2d7339d4ccd3",
+    "target_files": [
+      "dist/index-node-esm.js",
+      "dist/index-node-cjs.cjs",
+      "dist/index-browser-esm.js",
+      "dist/index-browser-umd.cjs",
+      "src/jsonpath-browser.js",
+      "src/Safe-Script.js",
+      "src/jsonpath.js",
+      "src/jsonpath-node.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "JSONPath Plus 在解析过滤表达式时未安全隔离脚本求值上下文，导致远程代码执行（CWE-94）",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_022_berriai_litellm",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "file_count_est": 1060,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-5751 / GHSA-gppg-gqw8-wh9g",
+    "source_url": "https://github.com/advisories/GHSA-gppg-gqw8-wh9g",
+    "repo": "BerriAI/litellm",
+    "vulnerable_ref": "2b9e9533b81eb0ec36964badfd3a77f62c50270d",
+    "fix_ref": "fcea4c22ad96b24436f196ae709f71932e84b0b8",
+    "target_files": [
+      "litellm/utils.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "LiteLLM 在处理配置/路由逻辑时直接对外部输入调用 eval()，导致远程代码执行漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_023_langchain_ai_langchain",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-94"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 3233,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-21513 / GHSA-cgcg-p68q-3w7v",
+    "source_url": "https://github.com/advisories/GHSA-cgcg-p68q-3w7v",
+    "repo": "langchain-ai/langchain",
+    "vulnerable_ref": "b809c243afb182efc5868ca495074a41e2f7c40c",
+    "fix_ref": "7b13292e3544b2f5f2bfb8a27a062ea2b0c34561",
+    "target_files": [
+      "libs/experimental/langchain_experimental/sql/vector_sql.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "LangChain 实验性工具链在解析与执行表达式/代码片段时缺少沙箱隔离，存在任意代码执行漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_024_spree_spree",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78",
+      "CWE-94"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1217,
+    "freshness": "classic_le_2024",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2011-10026 / GHSA-x485-rhg3-cqr4",
+    "source_url": "https://github.com/advisories/GHSA-x485-rhg3-cqr4",
+    "repo": "spree/spree",
+    "vulnerable_ref": "3b559e7219f3681184be409ad00cd34a34a37978",
+    "fix_ref": "0a9a360c590829d8a377ceae0cf997bbbbcc2df4",
+    "target_files": [
+      "core/app/controllers/admin/orders_controller.rb",
+      "core/app/controllers/admin/products_controller.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Spree Commerce 搜索 API 未对查询参数进行安全过滤即参与动态求值，导致远程代码执行",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_025_kubevirt_kubevirt",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-59"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 12068,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-7374 / GHSA-7jcp-v9w4-wjmg",
+    "source_url": "https://github.com/advisories/GHSA-7jcp-v9w4-wjmg",
+    "repo": "kubevirt/kubevirt",
+    "vulnerable_ref": "4c4e971de9dc94f7c067d9358051896af398bafe",
+    "fix_ref": "011eef8129e2c21e0ea496f283ee1676009bc757",
+    "target_files": [
+      "pkg/virt-handler/rest/console.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "KubeVirt 在处理容器卷与宿主机路径映射时未严格防范符号链接跟随，存在宿主机越权文件访问风险",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_026_l3montree_dev_devguard",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-23"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 949,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-63480 / GHSA-55x7-cxhh-m8j3",
+    "source_url": "https://github.com/advisories/GHSA-55x7-cxhh-m8j3",
+    "repo": "l3montree-dev/devguard",
+    "vulnerable_ref": "e039e356ac26d5cff60941545d9ae2f262b376f1",
+    "fix_ref": "c65e76fc94339eabe8842fb3f4d628665b89b608",
+    "target_files": [
+      "controllers/intoto_controller.go",
+      "database/models/intoto_link_model.go",
+      "services/intoto_service.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "DevGuard 的 in-toto 供应链链接上传接口未校验路径边界，已认证成员可利用路径穿越写入服务器任意文件",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_027_apache_camel",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-23"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 27270,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-66906 / GHSA-2x37-89hj-2j95",
+    "source_url": "https://github.com/advisories/GHSA-2x37-89hj-2j95",
+    "repo": "apache/camel",
+    "vulnerable_ref": "d3f5cdf91f9f56c39688370b865871f3f07b9722",
+    "fix_ref": "007929bb732a8c5e3e49d4d3c6c8adc2aab13340",
+    "target_files": [
+      "components/camel-azure/camel-azure-storage-blob/src/main/java/org/apache/camel/component/azure/storage/blob/operations/BlobOperations.java",
+      "components/camel-azure/camel-azure-storage-datalake/src/main/java/org/apache/camel/component/azure/storage/datalake/operations/DataLakeFileOperations.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Apache Camel Azure Storage Blob 组件的 downloadBlobToFile 直接使用远端 Blob 名称拼接本地路径，导致路径穿越写文件",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_028_robo_code_robocode",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 762,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-14306 / GHSA-j8r2-47rx-qhw4",
+    "source_url": "https://github.com/advisories/GHSA-j8r2-47rx-qhw4",
+    "repo": "robo-code/robocode",
+    "vulnerable_ref": "7dac6d87bc5df98dedbd0d190f4cf3a50aafa19b",
+    "fix_ref": "26b6ba8ed5b2a11a646ce2d5da8d42cd53574b1f",
+    "target_files": [
+      "robocode.core/src/main/java/net/sf/robocode/cachecleaner/CacheCleaner.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Robocode 的 recursivelyDelete 方法未规范化目标目录路径，存在目录穿越与任意文件删除风险",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_029_zeroturnaround_zt_zip",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 111,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-63436 / GHSA-52c6-99qm-3hqr",
+    "source_url": "https://github.com/advisories/GHSA-52c6-99qm-3hqr",
+    "repo": "zeroturnaround/zt-zip",
+    "vulnerable_ref": "0a9d0e1f333bd45493d492376b3d864f19c6d9fe",
+    "fix_ref": "59a76ad576b0fcd50ea018e3608afb946c1492fd",
+    "target_files": [
+      "src/main/java/org/zeroturnaround/zip/ZipUtil.java",
+      "src/main/java/org/zeroturnaround/zip/Zips.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "zt-zip 流式解压 API 未对压缩包条目路径进行目录逃逸检查，存在 Zip Slip 路径穿越写文件漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_030_node_modules_compressing",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-59"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 74,
+    "freshness": "emerging_2025_2026",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-24884 / GHSA-cc8f-xg8v-72m3",
+    "source_url": "https://github.com/advisories/GHSA-cc8f-xg8v-72m3",
+    "repo": "node-modules/compressing",
+    "vulnerable_ref": "01acc469c1b6f9e9c0ee0dbdcb1cf80ff3aa3731",
+    "fix_ref": "8d16c196c7f1888fc1af957d9ff36117247cea6c",
+    "target_files": [
+      "lib/utils.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "compressing 归档解压库未拦截恶意符号链接条目，解压归档时可造成任意文件覆写",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_031_tastyigniter_tastyigniter",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-434"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 90,
+    "freshness": "emerging_2025_2026",
+    "language": "PHP",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-69179 / GHSA-7wwv-x6mc-pxqx",
+    "source_url": "https://github.com/advisories/GHSA-7wwv-x6mc-pxqx",
+    "repo": "tastyigniter/TastyIgniter",
+    "vulnerable_ref": "937fdca85307799e33857fe42bebe149aad32ed3",
+    "fix_ref": "74299ffb635744354e7056242c4cd84d5479a120",
+    "target_files": [
+      "config/database.php"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "TastyIgniter 媒体管理器未严格限制上传文件类型与扩展名，导致任意文件上传与远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_032_danielgatis_rembg",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 122,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-115924 / GHSA-qr6x-7v33-6qmg",
+    "source_url": "https://github.com/advisories/GHSA-qr6x-7v33-6qmg",
+    "repo": "danielgatis/rembg",
+    "vulnerable_ref": "17820f0ffd3ca11e2907d2a3ffef3abded5c9f0f",
+    "fix_ref": "b2758c6b39bb2b02df90a03128110339476984d3",
+    "target_files": [
+      "rembg/sessions/sam.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Rembg 允许未认证加载恶意构造的 SAM/ONNX 模型图并读取外部数据路径，造成本地任意文件泄露",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_033_djunekz_termux_sync",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 29,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-86046 / GHSA-259w-wmqg-fp76",
+    "source_url": "https://github.com/advisories/GHSA-259w-wmqg-fp76",
+    "repo": "djunekz/termux-sync",
+    "vulnerable_ref": "bf95f02f96d765f7565aa7404503cc1e54bb8180",
+    "fix_ref": "9c8637b280ee3e126885def5ff5b326c289ee7cf",
+    "target_files": [
+      "src/termux_sync/__init__.py",
+      "termux-sync.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "termux-sync 在执行备份恢复时直接信任清单中的源文件路径，导致路径穿越与任意文件写入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_034_evermind_ai_everos",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 759,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-115875 / GHSA-grm3-hcqf-hm28",
+    "source_url": "https://github.com/advisories/GHSA-grm3-hcqf-hm28",
+    "repo": "EverMind-AI/EverOS",
+    "vulnerable_ref": "6dcd3ebda24720e4459075603d9f2fa1ff6ef92f",
+    "fix_ref": "42629dfd4d06dc833cb662a6592aa4cb8e69828b",
+    "target_files": [
+      "src/everos/memory/cascade/worker.py",
+      "src/everos/service/knowledge.py",
+      "src/everos/component/llm/client.py",
+      "src/everos/memory/extract/pipeline/user_memory.py",
+      "src/everos/infra/persistence/sqlite/repos/md_change_state.py",
+      "src/everos/memory/cascade/errors.py",
+      "src/everos/component/embedding/openai_provider.py",
+      "src/everos/memory/cascade/reconciler.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "EverOS 知识库文档上传接口未校验用户传入的文件名，存在路径穿越读写风险",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_035_jupyter_nbconvert",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 276,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-114140 / GHSA-pjvx-prjx-h659",
+    "source_url": "https://github.com/advisories/GHSA-pjvx-prjx-h659",
+    "repo": "jupyter/nbconvert",
+    "vulnerable_ref": "1ff189e1b30f0820238e95427c035a9150a5e43f",
+    "fix_ref": "ce4bd99aec31d81d759fa8eeb8643179392ec66f",
+    "target_files": [
+      "nbconvert/preprocessors/extractoutput.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Jupyter nbconvert 导出 Markdown/LaTeX/RST 等格式时未过滤单元输出文件名，导致路径穿越任意文件写入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_036_lepture_mistune",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 128,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-115355 / GHSA-h7ww-273w-6cm8",
+    "source_url": "https://github.com/advisories/GHSA-h7ww-273w-6cm8",
+    "repo": "lepture/mistune",
+    "vulnerable_ref": "c7101fcbb6e8790e8e39157c5ca2238fc6dd6cbc",
+    "fix_ref": "1bef343ade163fc3bb95572b15be720084cdb993",
+    "target_files": [
+      "src/mistune/directives/include.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Mistune Markdown 解析器的 Include 指令未限制文件路径边界且未转义内容，导致本地文件读取与路径穿越",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_037_ytti_oxidized_web",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 62,
+    "freshness": "emerging_2025_2026",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-27590 / GHSA-jx6p-9c26-g373",
+    "source_url": "https://github.com/advisories/GHSA-jx6p-9c26-g373",
+    "repo": "ytti/oxidized-web",
+    "vulnerable_ref": "f147fe4e8d795378940d88188c0f31c0289c59c2",
+    "fix_ref": "a5220a0ddc57b85cd122bffee228d3ed4901668e",
+    "target_files": [
+      "lib/oxidized/web/mig.rb",
+      "lib/oxidized/web/public/scripts/oxidized.js",
+      "lib/oxidized/web/webapp.rb",
+      "lib/oxidized/web/public/scripts/script-migration.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Oxidized Web 的 RANCID 迁移接口未认证且存在路径穿越缺陷，可被利用覆盖敏感文件并接管系统账户",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_038_appium_appium",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-73"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 904,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-58192 / GHSA-jwgx-mp9m-jwcr",
+    "source_url": "https://github.com/advisories/GHSA-jwgx-mp9m-jwcr",
+    "repo": "appium/appium",
+    "vulnerable_ref": "1445da48d8b619d5a7c8a996ae29a214d7d7716b",
+    "fix_ref": "5fee01752f2782e96fbe64fd13520b433d4a7535",
+    "target_files": [
+      "packages/storage-plugin/lib/storage.ts",
+      "packages/storage-plugin/lib/plugin.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Appium @appium/storage-plugin 存储插件未对路径参数做目录边界校验，存在未认证任意文件与目录删除漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_039_adguardteam_adguardhome",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 802,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-36814 / GHSA-9cp9-8gw2-8v7m",
+    "source_url": "https://github.com/advisories/GHSA-9cp9-8gw2-8v7m",
+    "repo": "AdguardTeam/AdGuardHome",
+    "vulnerable_ref": "8cb5781770529999862220aae14a8b2a9410d0c3",
+    "fix_ref": "e8fd4b187287a562cbe9018999e5ea576b4c7d68",
+    "target_files": [
+      "internal/permcheck/migrate.go",
+      "internal/permcheck/permcheck.go",
+      "internal/configmigrate/v29.go",
+      "internal/filtering/path.go",
+      "internal/filtering/filtering.go",
+      "internal/home/home.go",
+      "internal/filtering/http.go",
+      "internal/home/config.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "AdGuard Home 配置/文件接口路径校验不严，导致路径穿越与任意本地文件读取漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_040_ollama_ollama",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 361,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-45436 / GHSA-846m-99qv-67mg",
+    "source_url": "https://github.com/advisories/GHSA-846m-99qv-67mg",
+    "repo": "ollama/ollama",
+    "vulnerable_ref": "4d311eb731bb59512bcd17f1f33d60f3d9022837",
+    "fix_ref": "123a722a6f541e300bc8e34297ac378ebe23f527",
+    "target_files": [
+      "server/model.go",
+      "cmd/cmd.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Ollama 解压 ZIP 模型包时未检测目标路径是否逃逸父目录，存在 Zip Slip 路径穿越写入漏洞",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_041_apache_shiro",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1079,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-34478 / GHSA-pmhc-2g4f-85cg",
+    "source_url": "https://github.com/advisories/GHSA-pmhc-2g4f-85cg",
+    "repo": "apache/shiro",
+    "vulnerable_ref": "2eac0dca4371c2717a71d3a6e8311435bdc7ad5c",
+    "fix_ref": "c3ede3f94efb442acb0795714a022c2c121d1da0",
+    "target_files": [
+      "web/src/main/java/org/apache/shiro/web/filter/InvalidRequestFilter.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Apache Shiro 路径规范化处理存在绕过，结合特定 URL 序列可造成路径穿越与访问控制绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_042_apache_streampark",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-434"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "file_count_est": 1622,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-45802 / GHSA-6874-289g-f7h7",
+    "source_url": "https://github.com/advisories/GHSA-6874-289g-f7h7",
+    "repo": "apache/streampark",
+    "vulnerable_ref": "2a4d2192ab29d73d1011585c4210d6d2c913b242",
+    "fix_ref": "0c87c6d8cf39ef2c31c1dea1a7df23d76f5e1236",
+    "target_files": [
+      "streampark-common/src/main/scala/org/apache/streampark/common/util/FileUtils.scala"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Apache StreamPark 文件上传与资源读取接口路径校验缺失，存在路径穿越与任意文件操作漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_043_jenkinsci_jenkins",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 12050,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-23897 / GHSA-6f9g-cxwr-q5jr",
+    "source_url": "https://github.com/advisories/GHSA-6f9g-cxwr-q5jr",
+    "repo": "jenkinsci/jenkins",
+    "vulnerable_ref": "de450967f38398169650b55c002f1229a3fcdb1b",
+    "fix_ref": "554f03782057c499c49bbb06575f0d28b5200edb",
+    "target_files": [
+      "core/src/main/java/hudson/cli/CLICommand.java",
+      "core/src/main/java/hudson/cli/declarative/CLIRegisterer.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Jenkins CLI 参数解析器支持 `@filepath` 展开机制，导致未认证攻击者可读取控制器任意文件并进一步触发 RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_044_lightning_ai_pytorch_lightning",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-434"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1921,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-5980 / GHSA-mr7h-w2qc-ffc2",
+    "source_url": "https://github.com/advisories/GHSA-mr7h-w2qc-ffc2",
+    "repo": "Lightning-AI/pytorch-lightning",
+    "vulnerable_ref": "90f23b34e956ac19eda4f5b41b9d1339595fd207",
+    "fix_ref": "330af381de88cff17515418a341cbc1f9f127f9a",
+    "target_files": [
+      ".actions/assistant.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "PyTorch Lightning 的 `/v1/runs` 接口未校验文件路径与上传边界，导致任意文件写入漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_045_mlflow_mlflow",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-23"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "file_count_est": 3606,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-0520 / GHSA-5q6c-ffvg-xcm9",
+    "source_url": "https://github.com/advisories/GHSA-5q6c-ffvg-xcm9",
+    "repo": "mlflow/mlflow",
+    "vulnerable_ref": "d10f342899f2677a57e92e6380ea2ba883c3adf3",
+    "fix_ref": "400c226953b4568f4361bc0a0c223511652c2b9d",
+    "target_files": [
+      "mlflow/data/http_dataset_source.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "MLflow 在处理数据集/制品下载路径时未过滤目录穿越字符，导致任意文件覆写并可升级为远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_046_rails_actionpack_page_caching",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 22,
+    "freshness": "classic_le_2024",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2020-8159 / GHSA-mg5p-95m9-rmfp",
+    "source_url": "https://github.com/advisories/GHSA-mg5p-95m9-rmfp",
+    "repo": "rails/actionpack-page_caching",
+    "vulnerable_ref": "b775ea26c23eea01d40877d357d7a4ffa0cd7f2e",
+    "fix_ref": "127da70a559bed4fc573fdb4a6d498a7d5815ce2",
+    "target_files": [
+      "lib/action_controller/caching/pages.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "actionpack-page_caching 缓存落盘路径直接拼接请求路径且未做目录穿越校验，导致任意文件写入",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_047_fabiolb_fabio",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-863"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 397,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-104099 / GHSA-4hrh-34w3-5ww8",
+    "source_url": "https://github.com/advisories/GHSA-4hrh-34w3-5ww8",
+    "repo": "fabiolb/fabio",
+    "vulnerable_ref": "e23df7bc202f4b4b06deb4130954514c9bbe0c17",
+    "fix_ref": "f00ce1a446a4b7a3bccbefbb7bfe4a5e0e3fd817",
+    "target_files": [
+      "proxy/http_proxy.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Fabio 路由代理未对请求路径进行规范化即执行 ACL 匹配，导致访问控制绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_048_kubeflow_pipelines",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-639",
+      "CWE-862"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Large",
+    "file_count_est": 4517,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-77596 / GHSA-rjr3-43j3-4q8g",
+    "source_url": "https://github.com/advisories/GHSA-rjr3-43j3-4q8g",
+    "repo": "kubeflow/pipelines",
+    "vulnerable_ref": "c8effaed62476a8d8c99d3a6cfdd404a04ef99d8",
+    "fix_ref": "62516d8c525f146b754cb515cf441dd0290ad841",
+    "target_files": [
+      "backend/src/apiserver/server/pipeline_upload_server.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Kubeflow Pipelines API 服务器在共享管线上传接口缺少鉴权与对象归属校验，导致越权操作",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_049_openbao_openbao",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-863"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 5310,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-104088 / GHSA-rh46-vc3j-w2w3",
+    "source_url": "https://github.com/advisories/GHSA-rh46-vc3j-w2w3",
+    "repo": "openbao/openbao",
+    "vulnerable_ref": "a44815f6ab4f36473aef7c5db62883354f8a11c9",
+    "fix_ref": "1dd5a82ae1964bb95efc7e22d532d8516d639187",
+    "target_files": [
+      "sdk/logical/request.go",
+      "vault/request_handling.go",
+      "helper/testhelpers/logical/testing.go",
+      "vault/rollback.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "OpenBao 内部操作分发机制存在授权检查绕过，低权限调用者可越权触发高权限 Token 签发",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_050_dietechniker_secon_tool",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-347"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 54,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-62358 / GHSA-2c7x-4vwq-c58v",
+    "source_url": "https://github.com/advisories/GHSA-2c7x-4vwq-c58v",
+    "repo": "DieTechniker/secon-tool",
+    "vulnerable_ref": "07ee5463951f3194f0c0da214176f3e022df1e32",
+    "fix_ref": "d969689080ec3fe087b903e02792dddb1522b034",
+    "target_files": [
+      "src/main/java/de/tk/opensource/secon/DefaultSubscriber.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "secon-tool 在验证 CMS 签名消息时未拒绝无签名负载，导致签名校验绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_051_moquette_io_moquette",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-863"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 311,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-85724 / GHSA-5f42-97gr-vfhq",
+    "source_url": "https://github.com/advisories/GHSA-5f42-97gr-vfhq",
+    "repo": "moquette-io/moquette",
+    "vulnerable_ref": "2482cadfba44e615be704b892009a57ce06a1aba",
+    "fix_ref": "14a2f4fd280c8f6a791600c306cbccecb7c67007",
+    "target_files": [
+      "broker/src/main/java/io/moquette/broker/Server.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Moquette MQTT 代理的 Pattern-ACL 存在通配符注入，导致跨租户主题订阅/发布及遗嘱消息鉴权绕过",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_052_openidentityplatform_opendj",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-285",
+      "CWE-639"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 5926,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-73644 / GHSA-p279-2cqp-84jg",
+    "source_url": "https://github.com/advisories/GHSA-p279-2cqp-84jg",
+    "repo": "OpenIdentityPlatform/OpenDJ",
+    "vulnerable_ref": "131e8576dcf3613f944c3e02527959bbf52370c3",
+    "fix_ref": "5c326850f1ab945cfca7ac9c5aaf77d1052c6bed",
+    "target_files": [
+      "opendj-server-legacy/src/main/java/org/opends/server/extensions/SASLContext.java",
+      "opendj-server-legacy/src/main/java/org/opends/server/extensions/PlainSASLMechanismHandler.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "OpenDJ 的 SASL PLAIN authzid 处理绕过了代理 ACI 作用域检查，导致跨身份越权访问",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_053_jshttp_proxy_addr",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-290"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 19,
+    "freshness": "emerging_2025_2026",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-90711 / GHSA-jqcg-44mw-7w3h",
+    "source_url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+    "repo": "jshttp/proxy-addr",
+    "vulnerable_ref": "92e103e3f3ab0467c8846cacea71f27dfc81091d",
+    "fix_ref": "780911d84d18e2c5fa008ed0c0d387631ec11965",
+    "target_files": [
+      "index.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "proxy-addr 在解析 IPv4 映射的 IPv6 可信子网时存在判断缺陷，导致客户端源 IP 伪造与信任边界绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_054_nearform_fast_jwt",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-347"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 65,
+    "freshness": "emerging_2025_2026",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-107722 / GHSA-ww5h-9m49-7xx4",
+    "source_url": "https://github.com/advisories/GHSA-ww5h-9m49-7xx4",
+    "repo": "nearform/fast-jwt",
+    "vulnerable_ref": "86e83efd8b5244f50859532d99244f0a9a9a4368",
+    "fix_ref": "d96bbc6c5336055a6dbfa318fdbab01197264cfa",
+    "target_files": [
+      "src/crypto.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "fast-jwt 对前序算法混淆补丁修复不完整，非空白字符前缀密钥仍可触发 RSA 到 HS256 签名伪造",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_055_hkuds_lightrag",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 712,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-61740 / GHSA-f4vv-55c2-5789",
+    "source_url": "https://github.com/advisories/GHSA-f4vv-55c2-5789",
+    "repo": "HKUDS/LightRAG",
+    "vulnerable_ref": "4e1f95269b32cd803cb96e0acc24d922aa6b6932",
+    "fix_ref": "f7819aa3a49a9d8d92eed8251d82d6ebcafa8cba",
+    "target_files": [
+      "lightrag/api/utils_api.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "LightRAG 硬编码默认 Token 密钥且暴露公开 `/auth-status` 接口，导致 `LIGHTRAG_API_KEY` 认证机制被完全绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_056_jpadilla_pyjwt",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-347"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 92,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-102268 / GHSA-ffc3-869f-jxw9",
+    "source_url": "https://github.com/advisories/GHSA-ffc3-869f-jxw9",
+    "repo": "jpadilla/pyjwt",
+    "vulnerable_ref": "1f8180a211256dfe5cf32294b6753f554a5a4258",
+    "fix_ref": "8b4e233a22206b34ec1186e912e75c0b2396ac07",
+    "target_files": [
+      "jwt/utils.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "PyJWT 的非对称 PEM 公钥检测可被含空白或换行变异的公钥绕过，重新引入 HS/非对称算法混淆风险",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_057_mljar_mercury",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-284"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 347,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-111057 / GHSA-f8c7-rwf9-fmgm",
+    "source_url": "https://github.com/advisories/GHSA-f8c7-rwf9-fmgm",
+    "repo": "mljar/mercury",
+    "vulnerable_ref": "4dc524304a56af25e5878e081d1bfd485851e88f",
+    "fix_ref": "8c467129037ee9df269d543ac217ffd33b97bf3f",
+    "target_files": [
+      "mercury/__init__.py",
+      "mercury_app/block_handler.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Mercury 的 `/api/terminals` 端点缺少访问控制检查，允许未认证用户直接访问终端并执行任意代码",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_058_mnemosyne_oss_mnemosyne",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-347"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 333,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-59163 / GHSA-xcw4-53cc-hv32",
+    "source_url": "https://github.com/advisories/GHSA-xcw4-53cc-hv32",
+    "repo": "mnemosyne-oss/mnemosyne",
+    "vulnerable_ref": "6cba87a3c2f08e127c7df4893a306737e8064859",
+    "fix_ref": "a0b6b8711a1a485304971710dc3571e29ff9dbeb",
+    "target_files": [
+      "mnemosyne/core/sync_server.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Mnemosyne 同步服务器存在 JWT 签名校验绕过缺陷，攻击者可伪造令牌绕过身份认证",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_059_prowler_cloud_prowler",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 10924,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-59151 / GHSA-h8m9-jgf8-vwvp",
+    "source_url": "https://github.com/advisories/GHSA-h8m9-jgf8-vwvp",
+    "repo": "prowler-cloud/prowler",
+    "vulnerable_ref": "218f64595a5ff681bb06ef76737da440e14d6a9f",
+    "fix_ref": "bf3b5c2ba713e533014927141b64948c82c8f32e",
+    "target_files": [
+      "api/src/backend/api/adapters.py",
+      "api/src/backend/api/v1/views.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Prowler 的 SAML 域名认领机制缺少严格归属验证，允许攻击者实施跨租户账户接管",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_060_spesmilo_electrum",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-347"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 948,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-117601 / GHSA-6jp4-8v48-cc5v",
+    "source_url": "https://github.com/advisories/GHSA-6jp4-8v48-cc5v",
+    "repo": "spesmilo/electrum",
+    "vulnerable_ref": "e8c79fa662123217ac5eba6fa7d62fa53f46b563",
+    "fix_ref": "90fe30822561e515a9d2d6e5a352cc07780999eb",
+    "target_files": [
+      "electrum/address_synchronizer.py",
+      "electrum/wallet.py",
+      "electrum/util.py",
+      "electrum/synchronizer.py",
+      "electrum/plugins/watchtower/watchtower.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Electrum 客户端未充分校验广播交易状态与签名一致性，恶意服务器可替换交易诱导用户重签 RBF",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_061_jwt_ruby_jwt",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 127,
+    "freshness": "emerging_2025_2026",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-45363 / GHSA-c32j-vqhx-rx3x",
+    "source_url": "https://github.com/advisories/GHSA-c32j-vqhx-rx3x",
+    "repo": "jwt/ruby-jwt",
+    "vulnerable_ref": "ffef4f2cc49f4c07447fa67601b396880e519704",
+    "fix_ref": "db560b769a07bd9724e77ff505011ac01872106f",
+    "target_files": [
+      "lib/jwt/jwa/hmac.rb",
+      "lib/jwt/version.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "ruby-jwt 允许使用空密钥通过 HMAC 签名校验，导致未认证令牌伪造与身份认证绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_062_better_auth_better_auth",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 2323,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-114607 / GHSA-965c-763c-88jm",
+    "source_url": "https://github.com/advisories/GHSA-965c-763c-88jm",
+    "repo": "better-auth/better-auth",
+    "vulnerable_ref": "69defbcabae430ca48e4ff1088c52a051566905e",
+    "fix_ref": "ac54bfd67821a7607533af2059858b12bc54e26a",
+    "target_files": [
+      "packages/better-auth/src/plugins/oauth-proxy/index.ts",
+      "packages/better-auth/src/plugins/magic-link/index.ts",
+      "packages/better-auth/src/crypto/purpose.ts",
+      "packages/better-auth/src/state.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "better-auth 的 OAuth state 令牌可被误当作 Magic Link 凭据复用，导致跨用户登录接管",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_063_budibase_budibase",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 4536,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-73302 / GHSA-hp6v-6jw7-gv2f",
+    "source_url": "https://github.com/advisories/GHSA-hp6v-6jw7-gv2f",
+    "repo": "Budibase/budibase",
+    "vulnerable_ref": "fc86d334b3e338bec3841396e5e3d113f4ca42c5",
+    "fix_ref": "9ecd0048d9c3ae0ee9bd0e6204c621794dd1a4d3",
+    "target_files": [
+      "packages/backend-core/src/middleware/passport/sso/oidc.ts",
+      "packages/backend-core/src/middleware/passport/sso/sso.ts",
+      "packages/backend-core/src/middleware/passport/sso/google.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Budibase 的 OIDC 单点登录按邮箱关联已有账户时未校验 `email_verified` 声明，导致跨账户接管",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_064_twigpine_openclaude",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-284",
+      "CWE-306"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 2224,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-42074 / GHSA-m77w-p5jj-xmhg",
+    "source_url": "https://github.com/advisories/GHSA-m77w-p5jj-xmhg",
+    "repo": "Twigpine/openclaude",
+    "vulnerable_ref": "7002cb302b78ea2a19da3f26226de24e2903fa1d",
+    "fix_ref": "aab489055c53dd64369414116fe93226d2656273",
+    "target_files": [
+      "src/tools/BashTool/prompt.ts",
+      "src/tools/PowerShellTool/PowerShellTool.tsx",
+      "src/tools/BashTool/BashTool.tsx",
+      "src/utils/processUserInput/processBashCommand.tsx",
+      "src/tools/BashTool/shouldUseSandbox.ts",
+      "src/entrypoints/sandboxTypes.ts",
+      "src/utils/api.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "OpenClaude 信任模型可控的 `dangerouslyDisableSandbox` 输入参数，导致沙箱访问控制被直接绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_065_gofiber_fiber",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-384"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 438,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-38513 / GHSA-98j2-3j3p-fw2v",
+    "source_url": "https://github.com/advisories/GHSA-98j2-3j3p-fw2v",
+    "repo": "gofiber/fiber",
+    "vulnerable_ref": "6fa0e7c9fc97763f4540050b902c96b5aa230553",
+    "fix_ref": "66a881441b27322a331f1b526cf1eb6b3358a4d8",
+    "target_files": [
+      "middleware/session/session.go",
+      "middleware/session/store.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Fiber 会话中间件在读取与写入 Session ID 时存在会话固定与令牌注入漏洞（CWE-384）",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_066_zeromicro_go_zero",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-639"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1051,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-27302 / GHSA-fgxv-gw55-r5fq",
+    "source_url": "https://github.com/advisories/GHSA-fgxv-gw55-r5fq",
+    "repo": "zeromicro/go-zero",
+    "vulnerable_ref": "d953675085476c98772fbc495ccaf47b9fd479df",
+    "fix_ref": "d9d79e930dff6218a873f4f02115df61c38b15db",
+    "target_files": [
+      "rest/internal/cors/handlers.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "go-zero 路由/资源访问控制未严格绑定用户身份标识，存在基于用户可控键的越权访问漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_067_xwiki_contrib_oidc",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 72,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-39387 / GHSA-m7gv-v8xx-v47w",
+    "source_url": "https://github.com/advisories/GHSA-m7gv-v8xx-v47w",
+    "repo": "xwiki-contrib/oidc",
+    "vulnerable_ref": "7d7cca1d5b30544e7f46cdcb6b2a17b6e01d9b34",
+    "fix_ref": "0247af1417925b9734ab106ad7cd934ee870ac89",
+    "target_files": [
+      "oidc-authenticator/src/main/java/org/xwiki/contrib/oidc/auth/internal/OIDCClientConfiguration.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "XWiki OIDC 认证插件允许用户指定自定义 OpenID Provider，导致登录认证被完全绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_068_unshiftio_url_parse",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-639"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 12,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-0686 / GHSA-hgjh-723h-mx2j",
+    "source_url": "https://github.com/advisories/GHSA-hgjh-723h-mx2j",
+    "repo": "unshiftio/url-parse",
+    "vulnerable_ref": "4f2ae676fe0482eb8354e21b63b080924c84350c",
+    "fix_ref": "d5c64791ef496ca5459ae7f2176a31ea53b127e5",
+    "target_files": [
+      "index.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "url-parse 对畸形 URL 认证信息与主机名解析不一致，导致下游基于主机名的授权校验被绕过",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_069_cobbler_cobbler",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-287"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 357,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-47533 / GHSA-m26c-fcgh-cp6h",
+    "source_url": "https://github.com/advisories/GHSA-m26c-fcgh-cp6h",
+    "repo": "cobbler/cobbler",
+    "vulnerable_ref": "a4d2419de4697d0b6820eeac31f1d8bba64f4f48",
+    "fix_ref": "32c5cada013dc8daa7320a8eda9932c2814742b0",
+    "target_files": [
+      "cobbler/utils.py",
+      "cobbler/modules/authn_configfile.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Cobbler XML-RPC 服务存在弱默认凭证与认证校验缺陷，攻击者可未授权连接并修改系统配置",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_070_sap_cloud_pysec",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-269"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 44,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-50423 / GHSA-6mjg-37cp-42x5",
+    "source_url": "https://github.com/advisories/GHSA-6mjg-37cp-42x5",
+    "repo": "SAP/cloud-pysec",
+    "vulnerable_ref": "77c82169ad0e04b60dc74447a2f11267b05b37ec",
+    "fix_ref": "d90c9e0733fa9af68bd8ea0b1cf023cf482163ef",
+    "target_files": [
+      "sap/xssec/jwt_audience_validator.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "SAP cloud-pysec（sap-xssec）权限校验逻辑存在缺陷，可能导致令牌作用域提升与不当权限管理",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_071_lfdt_ibc_ibc_go",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 896,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "GHSA-33cr-m232-xqch",
+    "source_url": "https://github.com/advisories/GHSA-33cr-m232-xqch",
+    "repo": "lfdt-ibc/ibc-go",
+    "vulnerable_ref": "91dda01659676dfc15339a196b0750b6c808af93",
+    "fix_ref": "59987d52d959dc5876ffd4f307c9b33a52a43748",
+    "target_files": [
+      "modules/apps/transfer/ibc_module.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "ibc-go 在处理 IBC 确认消息的 JSON 反序列化时存在非确定性解码缺陷，可触发共识异常与状态破坏",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_072_google_guava",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 3363,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-102554 / GHSA-xxph-c9ww-hj94",
+    "source_url": "https://github.com/advisories/GHSA-xxph-c9ww-hj94",
+    "repo": "google/guava",
+    "vulnerable_ref": "b0ab782522cbc48dbd73d1fe6d8bf0aa9c1fe52f",
+    "fix_ref": "b931fe9d6d5cf00bc55714ad3308d086f71850fe",
+    "target_files": [
+      "android/guava/src/com/google/common/collect/CompactHashMap.java",
+      "android/guava/src/com/google/common/collect/CompactHashSet.java",
+      "android/guava/src/com/google/common/collect/MapMakerInternalMap.java",
+      "guava/src/com/google/common/collect/CompactHashMap.java",
+      "guava/src/com/google/common/collect/CompactHashSet.java",
+      "guava/src/com/google/common/collect/MapMakerInternalMap.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Google Guava 的 CompactHashMap 等集合类在 Java 反序列化时未约束预分配容量，恶意流可触发反序列化资源耗尽",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_073_spring_projects_spring_ai",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-94",
+      "CWE-917"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 3166,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-22738 / GHSA-fvh3-672c-7p6c",
+    "source_url": "https://github.com/advisories/GHSA-fvh3-672c-7p6c",
+    "repo": "spring-projects/spring-ai",
+    "vulnerable_ref": "32c79b078adcbc69dd6ac946a77054492fe9bbf1",
+    "fix_ref": "ba9220b22383e430d5f801ce8e4fa01cf9e75f29",
+    "target_files": [
+      "spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStoreFilterExpressionEvaluator.java",
+      "spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/filter/converter/SimpleVectorStoreFilterExpressionConverter.java",
+      "spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStore.java",
+      "spring-ai-vector-store/src/main/java/org/springframework/ai/vectorstore/SimpleVectorStoreContent.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Spring AI 将用户输入直接作为过滤表达式键传入 SpEL 求值器，导致表达式语言注入与远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_074_laravel_reverb",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 162,
+    "freshness": "emerging_2025_2026",
+    "language": "PHP",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-23524 / GHSA-m27r-m6rx-mhm4",
+    "source_url": "https://github.com/advisories/GHSA-m27r-m6rx-mhm4",
+    "repo": "laravel/reverb",
+    "vulnerable_ref": "f19950ff01b474aec554fadcc6a3c62e726c10ae",
+    "fix_ref": "9ec26f8ffbb701f84920dd0bb9781a1797591f1a",
+    "target_files": [
+      "src/Protocols/Pusher/PusherPubSubIncomingMessageHandler.php"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Laravel Reverb 在 Redis 横向扩展消息分发路径中对不可信载荷执行 PHP 反序列化，导致远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_075_apache_airflow",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 12430,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-33264 / GHSA-2943-9672-r45w",
+    "source_url": "https://github.com/advisories/GHSA-2943-9672-r45w",
+    "repo": "apache/airflow",
+    "vulnerable_ref": "6d5174494dfae7d81bc32b4d0edd4c06e8314392",
+    "fix_ref": "69b6c54ef17b048ebb0e9a656d0d9e1c99480d6b",
+    "target_files": [
+      "airflow-core/src/airflow/serialization/enums.py",
+      "airflow-core/src/airflow/triggers/base.py",
+      "airflow-core/src/airflow/serialization/serialized_objects.py",
+      "airflow-core/src/airflow/models/taskinstance.py",
+      "airflow-core/src/airflow/models/trigger.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Apache Airflow 在加载序列化 DAG 对象时存在不安全反序列化路径，攻击者可借此执行任意代码",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_076_feast_dev_feast",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 3085,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-18948 / GHSA-gg2p-37pv-v7fq",
+    "source_url": "https://github.com/advisories/GHSA-gg2p-37pv-v7fq",
+    "repo": "feast-dev/feast",
+    "vulnerable_ref": "a03e323d85504fdc2d861b67d779250dd4dc0c6f",
+    "fix_ref": "e0ef16ea1ed149ecd5dc9d4d0aa0fdbfa547f861",
+    "target_files": [
+      "sdk/python/feast/saved_dataset.py",
+      "sdk/python/feast/registry_server.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Feast 特征平台直接对不可信的 dill 序列化 UDF 执行反序列化，导致任意代码执行漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_077_scrapy_scrapy",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-470"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 594,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-105782 / GHSA-cwxj-rr6w-m6w7",
+    "source_url": "https://github.com/advisories/GHSA-cwxj-rr6w-m6w7",
+    "repo": "scrapy/scrapy",
+    "vulnerable_ref": "8974580e438d18a105b8a0475e90bce2f1eb4dca",
+    "fix_ref": "945b787a263586cb5803c01c6da57daad8997ae5",
+    "target_files": [
+      "scrapy/spidermiddlewares/referer.py",
+      "scrapy/utils/python.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Scrapy 的 RefererMiddleware 依据可控的 Referrer-Policy 头动态导入任意 Python 模块（CWE-470）",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_078_vllm_project_vllm",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 7502,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-115912 / GHSA-6757-hggm-hp2w",
+    "source_url": "https://github.com/advisories/GHSA-6757-hggm-hp2w",
+    "repo": "vllm-project/vllm",
+    "vulnerable_ref": "72e7874fa669617fd20c716e08cb486032f542c1",
+    "fix_ref": "3d5625cc3c2474994107047d7a6ecb8e4008f9b0",
+    "target_files": [
+      "vllm/distributed/device_communicators/shm_object_storage.py",
+      "vllm/multimodal/cache/shm.py",
+      "vllm/entrypoints/scale_out/token_in_token_out/serving.py",
+      "vllm/multimodal/cache/base.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "vLLM 多模态共享内存句柄可被外部伪造，即使关闭不安全序列化选项仍会在 Worker 侧触发 `pickle.loads()` RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_079_mustache_mustache",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-470"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 99,
+    "freshness": "emerging_2025_2026",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-130001 / GHSA-5hrj-7fc3-cmx9",
+    "source_url": "https://github.com/advisories/GHSA-5hrj-7fc3-cmx9",
+    "repo": "mustache/mustache",
+    "vulnerable_ref": "bb646c7a5d64bfc3eb73382ef0eb8e145bbb1e52",
+    "fix_ref": "b015f866942a6eb45ce4d34009f2ba6ff16ce4c1",
+    "target_files": [
+      "lib/mustache/version.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Ruby 版 Mustache 模板引擎未隔离内建反射方法调用，攻击者可利用模板变量访问危险方法触发 RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_080_go_yaml_yaml",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 25,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-28948 / GHSA-hp87-p4gw-j4gq",
+    "source_url": "https://github.com/advisories/GHSA-hp87-p4gw-j4gq",
+    "repo": "go-yaml/yaml",
+    "vulnerable_ref": "539c8e751b99281a79dc659ba8dc44d91e444723",
+    "fix_ref": "8f96da9f5d5eff988554c1aae1784627c4bf6754",
+    "target_files": [
+      "decode.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "gopkg.in/yaml.v3 在反序列化特制嵌套别名 YAML 文档时触发 panic/资源异常，存在不安全反序列化缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_081_naver_ngrinder",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 963,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-28213 / GHSA-j7jm-8gf5-frcm",
+    "source_url": "https://github.com/advisories/GHSA-j7jm-8gf5-frcm",
+    "repo": "naver/ngrinder",
+    "vulnerable_ref": "1c6ba7ca5d9d2976cca7829f69c7d2b3e8ab3d51",
+    "fix_ref": "85efa4a075354e077a700262ef78e2e9119881bf",
+    "target_files": [
+      "ngrinder-core/src/main/java/net/grinder/communication/Connector.java",
+      "ngrinder-runtime/src/main/java/org/ngrinder/dns/LocalManagedDnsImpl.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "nGrinder 压测平台在通信或持久化反序列化路径中未对 Java 对象类型白名单校验，导致反序列化 RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_082_redisson_redisson",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 2497,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-42809 / GHSA-4hvc-qwr2-f8rv",
+    "source_url": "https://github.com/advisories/GHSA-4hvc-qwr2-f8rv",
+    "repo": "redisson/redisson",
+    "vulnerable_ref": "c70943b27ea46fe691cc387e35177364b93d54a0",
+    "fix_ref": "fe6a2571801656ff1599ef87bdee20f519a5d1fe",
+    "target_files": [
+      "redisson/src/main/java/org/redisson/codec/SerializationCodec.java",
+      "redisson/src/main/java/org/redisson/codec/CustomObjectInputStream.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Redisson 在反序列化 Redis 缓存中的 Java 对象时缺少安全类过滤限制，导致不安全反序列化 RCE",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_083_spring_projects_spring_kafka",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 598,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-34040 / GHSA-crqf-q9fp-hwjw",
+    "source_url": "https://github.com/advisories/GHSA-crqf-q9fp-hwjw",
+    "repo": "spring-projects/spring-kafka",
+    "vulnerable_ref": "d370d2d6fe8c5ad3f678ebee2f147b137e590d23",
+    "fix_ref": "25ac793a78725e2ca4a3a2888a1506a4bfcf0c9d",
+    "target_files": [
+      "spring-kafka/src/main/java/org/springframework/kafka/support/serializer/SerializationUtils.java",
+      "spring-kafka/src/main/java/org/springframework/kafka/support/serializer/DeserializationExceptionHeader.java",
+      "spring-kafka/src/main/java/org/springframework/kafka/listener/ListenerUtils.java",
+      "spring-kafka/src/main/java/org/springframework/kafka/requestreply/ReplyingKafkaTemplate.java",
+      "spring-kafka/src/main/java/org/springframework/kafka/listener/KafkaMessageListenerContainer.java",
+      "spring-kafka/src/main/java/org/springframework/kafka/listener/DeadLetterPublishingRecoverer.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Spring-Kafka 在配置错误反序列化器时可能对恶意消息头执行不可信 Java 反序列化，引发远程代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_084_yahoo_serialize_javascript",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 10,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2020-7660 / GHSA-hxcc-f52p-wc94",
+    "source_url": "https://github.com/advisories/GHSA-hxcc-f52p-wc94",
+    "repo": "yahoo/serialize-javascript",
+    "vulnerable_ref": "1ac487ed828762eb490ad87022b6b354e0772284",
+    "fix_ref": "f21a6fb3ace2353413761e79717b2d210ba6ccbd",
+    "target_files": [
+      "index.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "serialize-javascript 未安全转义特定正则/函数字面量，导致反序列化评估时触发任意代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_085_oisf_suricata_update",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 87,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2018-1000167 / GHSA-7c4h-w765-6pwg",
+    "source_url": "https://github.com/advisories/GHSA-7c4h-w765-6pwg",
+    "repo": "OISF/suricata-update",
+    "vulnerable_ref": "8b47847bde22a4e29513ecf168c83bc7074600d8",
+    "fix_ref": "76270e73128ca1299b4e33e7e2a74ac3d963a97a",
+    "target_files": [
+      "suricata/update/config.py",
+      "suricata/update/sources.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "OISF suricata-update 使用不安全的 `yaml.load` 解析外部规则源配置，导致 YAML 反序列化代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_086_geokit_geokit_rails",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 59,
+    "freshness": "classic_le_2024",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-26153 / GHSA-7xvc-v44j-46fh",
+    "source_url": "https://github.com/advisories/GHSA-7xvc-v44j-46fh",
+    "repo": "geokit/geokit-rails",
+    "vulnerable_ref": "d1c210832eb7d0ab7b931cba28f5f80a3ddbec33",
+    "fix_ref": "7ffc5813e57f6f417987043e1039925fd0865c43",
+    "target_files": [
+      "lib/geokit-rails/ip_geocode_lookup.rb",
+      "lib/geokit-rails/version.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "geokit-rails 在解析 Cookie 位置数据时执行不安全反序列化，导致远程代码执行漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_087_opensearch_project_opensearch_ruby",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-502"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 715,
+    "freshness": "classic_le_2024",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-31115 / GHSA-977c-63xq-cgw3",
+    "source_url": "https://github.com/advisories/GHSA-977c-63xq-cgw3",
+    "repo": "opensearch-project/opensearch-ruby",
+    "vulnerable_ref": "f1a0d40f6f8f6de2b59b67f8582e4122d20dc8ba",
+    "fix_ref": "d74a98b45c037671e8819fa87f6a6423458ab08a",
+    "target_files": [
+      "opensearch/lib/opensearch.rb",
+      "profile/benchmarking.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "opensearch-ruby 在解析 YAML 配置或响应时未限定安全加载器，导致不安全 YAML 反序列化漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_088_stimulusreflex_stimulus_reflex",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-470"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 220,
+    "freshness": "classic_le_2024",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-28121 / GHSA-f78j-4w3g-4q65",
+    "source_url": "https://github.com/advisories/GHSA-f78j-4w3g-4q65",
+    "repo": "stimulusreflex/stimulus_reflex",
+    "vulnerable_ref": "078db30209e2d94fd3761d01dca46c334914269a",
+    "fix_ref": "538582d240439aab76066c72335ea92096cd0c7f",
+    "target_files": [
+      "lib/stimulus_reflex/reflex_factory.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "StimulusReflex 未严格限制客户端可调用的服务端 Reflex 方法集合，导致任意方法调用与代码执行",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_089_labstack_echo",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-444"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 156,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-118264 / GHSA-cxf3-9h37-7rr8",
+    "source_url": "https://github.com/advisories/GHSA-cxf3-9h37-7rr8",
+    "repo": "labstack/echo",
+    "vulnerable_ref": "8fd0e184dd390ffdf082f5eda247c3ab41d5d290",
+    "fix_ref": "1855061e572ae9dab727c811d8382f266bfbaaec",
+    "target_files": [
+      "middleware/proxy.go",
+      "middleware/body_dump.go",
+      "middleware/decompress.go",
+      "ip.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Echo 框架在拒绝 WebSocket 升级请求时存在 HTTP 协议状态处理缺陷，可绕过路由级访问控制",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_090_http4s_http4s",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-444"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 750,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-69204 / GHSA-8h4c-x2wg-6xp8",
+    "source_url": "https://github.com/advisories/GHSA-8h4c-x2wg-6xp8",
+    "repo": "http4s/http4s",
+    "vulnerable_ref": "5e88b2e7b4e6ea2f0c61040a4bc9de0d73e51217",
+    "fix_ref": "9feaf8677951a52af906ae9664ff6f0543d9d810",
+    "target_files": [
+      "ember-core/shared/src/main/scala/org/http4s/ember/core/Parser.scala"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "http4s Ember 服务器同时接受 Transfer-Encoding 与 Content-Length 请求头，导致 CL.TE HTTP 请求走私",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_091_netflix_lemur",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 575,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-55166 / GHSA-v2wp-frmc-5q3v",
+    "source_url": "https://github.com/advisories/GHSA-v2wp-frmc-5q3v",
+    "repo": "Netflix/lemur",
+    "vulnerable_ref": "f478458d3213f4c185238821c6808a68a7f56277",
+    "fix_ref": "872f6e282542352f2bf3f6e2bcc504ab81e1843d",
+    "target_files": [
+      "lemur/plugins/lemur_acme/acme_handlers.py",
+      "lemur/certificates/views.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Netflix Lemur 的 ACME 模块存在 SSRF 与创建者校验缺陷（IDOR），组合利用可危及云端 AWS IAM 与 PKI",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_092_python_hyper_h11",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-444"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 69,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-43859 / GHSA-vqfr-h8mv-ghfj",
+    "source_url": "https://github.com/advisories/GHSA-vqfr-h8mv-ghfj",
+    "repo": "python-hyper/h11",
+    "vulnerable_ref": "9462006f6ce4941661888228cbd4ac1ea80689b0",
+    "fix_ref": "114803a29ce50116dc47951c690ad4892b1a36ed",
+    "target_files": [
+      "h11/_readers.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "h11 HTTP/1.1 解析器错误接受畸形 Chunked-Encoding 请求体，可与上游代理共同构成 HTTP 请求走私",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_093_unclecode_crawl4ai",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 854,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-56266 / GHSA-365w-hqf6-vxfg",
+    "source_url": "https://github.com/advisories/GHSA-365w-hqf6-vxfg",
+    "repo": "unclecode/crawl4ai",
+    "vulnerable_ref": "ec560f13d29802c31d3190c2d823b77bc3604018",
+    "fix_ref": "7976b45817f6afd9b0714ac18403b4d9835e3e57",
+    "target_files": [
+      "deploy/docker/utils.py",
+      "deploy/docker/schemas.py",
+      "deploy/docker/job.py",
+      "deploy/docker/monitor_routes.py",
+      "deploy/docker/server.py",
+      "deploy/docker/webhook.py",
+      "deploy/docker/monitor.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Crawl4AI Docker API 存在未受限目标请求与校验缺失，引发 SSRF、认证绕过及任意文件写入组合风险",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_094_jnunemaker_httparty",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 121,
+    "freshness": "emerging_2025_2026",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-68696 / GHSA-hm5p-x4rq-38w4",
+    "source_url": "https://github.com/advisories/GHSA-hm5p-x4rq-38w4",
+    "repo": "jnunemaker/httparty",
+    "vulnerable_ref": "05f38fd35d8088b9770513c2eaecce671f0940ec",
+    "fix_ref": "0529bcd6309c9fd9bfdd50ae211843b10054c240",
+    "target_files": [
+      "lib/httparty/request.rb",
+      "lib/httparty/exceptions.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "HTTParty 在跟随跨主机重定向时转发敏感认证头且缺少目标校验，导致 SSRF 与 API Key 泄露",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_095_op_engineering_link_preview_js",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 22,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-61704 / GHSA-cpjf-6666-r8fx",
+    "source_url": "https://github.com/advisories/GHSA-cpjf-6666-r8fx",
+    "repo": "OP-Engineering/link-preview-js",
+    "vulnerable_ref": "9b78733aaa06e4da5dce65a499cd7c45983331b0",
+    "fix_ref": "6ee25043dd60b097eb70b4ce049aac94b28239e3",
+    "target_files": [
+      "index.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "link-preview-js 对前序 SSRF 补丁的 DNS 重绑定防护不完整，攻击者仍可绕过校验访问内网资源",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_096_hoppscotch_proxyscotch",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 36,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-25850 / GHSA-5hjh-c26m-xw8w",
+    "source_url": "https://github.com/advisories/GHSA-5hjh-c26m-xw8w",
+    "repo": "hoppscotch/proxyscotch",
+    "vulnerable_ref": "f319207e8597c5e561d74db7d4034bfac6cac4f9",
+    "fix_ref": "de67380f62f907f201d75854b76024ba4885fab7",
+    "target_files": [
+      "libproxy/proxy.go",
+      "server/server.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "ProxyScotch 代理服务未对目标内网 IP 与元数据地址实施过滤，存在服务端请求伪造（SSRF）漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_097_igniterealtime_openfire",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 1456,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2019-18394 / GHSA-mfjw-x4q4-69p9",
+    "source_url": "https://github.com/advisories/GHSA-mfjw-x4q4-69p9",
+    "repo": "igniterealtime/Openfire",
+    "vulnerable_ref": "83f653f8d0601ff3667e1c5cf3ac18834f0d4a24",
+    "fix_ref": "c2ccb38250910587498597955d0bbee8b58e46df",
+    "target_files": [
+      "xmppserver/src/main/java/org/jivesoftware/util/GraphicsUtils.java",
+      "xmppserver/src/main/java/org/jivesoftware/util/FaviconServlet.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Openfire 管理与图标抓取接口未限制外部 URL 目标地址，存在未认证服务端请求伪造（SSRF）漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_098_xuxueli_xxl_job",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 287,
+    "freshness": "classic_le_2024",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2022-43183 / GHSA-83w4-x5w9-hf4h",
+    "source_url": "https://github.com/advisories/GHSA-83w4-x5w9-hf4h",
+    "repo": "xuxueli/xxl-job",
+    "vulnerable_ref": "730c1066b80e8ab44503ed34ced19ef8e0471fec",
+    "fix_ref": "9293c61ca0a8d54afdfb27cc568885ae639a14dc",
+    "target_files": [
+      "xxl-job-admin/src/main/java/com/xxl/job/admin/controller/JobLogController.java",
+      "xxl-job-admin/src/main/resources/static/js/joblog.detail.1.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "XXL-JOB 调度中心执行器通信或回调接口未校验目标地址范围，存在服务端请求伪造（SSRF）漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_099_taxiiproject_libtaxii",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 67,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2020-27197 / GHSA-836c-xg97-8p4h",
+    "source_url": "https://github.com/advisories/GHSA-836c-xg97-8p4h",
+    "repo": "TAXIIProject/libtaxii",
+    "vulnerable_ref": "c8e9c9bb67b32b3b7d05fa07b98df9b721246b04",
+    "fix_ref": "23c6f7b69d99e965c8d53dc4710ae64da3fb4842",
+    "target_files": [
+      "libtaxii/common.py",
+      "libtaxii/messages_10.py",
+      "libtaxii/messages_11.py",
+      "libtaxii/validation.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "libtaxii 在解析外部 TAXII 端点与 XML 引用时未校验网络边界，存在服务端请求伪造（SSRF）漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_100_nuxt_icon",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 45,
+    "freshness": "classic_le_2024",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-42352 / GHSA-cxgv-px37-4mp2",
+    "source_url": "https://github.com/advisories/GHSA-cxgv-px37-4mp2",
+    "repo": "nuxt/icon",
+    "vulnerable_ref": "b05b720870654a164f1921211d57107f8e90f69e",
+    "fix_ref": "4564518c2b2ed8235a7715056ccdfce96ca3d0ff",
+    "target_files": [
+      "src/runtime/server/api.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Nuxt Icon 服务端图标代理接口未严格限制远端主机与路径，存在服务端请求伪造（SSRF）漏洞",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_101_owasp_java_html_sanitizer",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 116,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-66021 / GHSA-g9gq-3pfx-2gw2",
+    "source_url": "https://github.com/advisories/GHSA-g9gq-3pfx-2gw2",
+    "repo": "OWASP/java-html-sanitizer",
+    "vulnerable_ref": "b98cdf1cd5e156a6259b01aa8cdc7372c6efde1e",
+    "fix_ref": "4149cf02ba84db13e8e9d7ee1b01b3f47238e072",
+    "target_files": [
+      "owasp-java-html-sanitizer/src/main/java/org/owasp/html/ElementAndAttributePolicyBasedSanitizerPolicy.java"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "OWASP Java HTML Sanitizer 在处理 `<noscript>` 与 `<style>` 标签时净化不彻底，可被构造绕过导致 XSS",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_102_quasarframework_quasar",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 3777,
+    "freshness": "emerging_2025_2026",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-106102 / GHSA-pq96-jpmf-w254",
+    "source_url": "https://github.com/advisories/GHSA-pq96-jpmf-w254",
+    "repo": "quasarframework/quasar",
+    "vulnerable_ref": "87c89a80ec84f1eb7dbe258e5367161b0598ceb3",
+    "fix_ref": "11505afe5b5218f2c468f130181815b898fd1e40",
+    "target_files": [
+      "ui/src/plugins/meta/Meta.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Quasar 框架服务端渲染 `getHead()` 未对 meta 标签属性进行转义，导致存储型/反射型 XSS",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_103_viewcomponent_view_component",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 773,
+    "freshness": "emerging_2025_2026",
+    "language": "Ruby",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-54498 / GHSA-97jw-64cj-jc58",
+    "source_url": "https://github.com/advisories/GHSA-97jw-64cj-jc58",
+    "repo": "ViewComponent/view_component",
+    "vulnerable_ref": "c35ec3f2b38344ed193cbc113546843a0fb613f4",
+    "fix_ref": "48e5fd2d602344c7d33019fbc5c8b087e315bb78",
+    "target_files": [
+      "lib/view_component/base.rb",
+      "lib/view_component/collection.rb"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "ViewComponent 的 `around_render` 钩子处理存在 HTML 安全标记绕过，导致非转义内容注入引发 XSS",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_104_piscinajs_piscina",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-1321"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 242,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-102992 / GHSA-67c8-pqhq-4rmx",
+    "source_url": "https://github.com/advisories/GHSA-67c8-pqhq-4rmx",
+    "repo": "piscinajs/piscina",
+    "vulnerable_ref": "4deb074ddcda899b9a8fa98e31f5058cafc6ba41",
+    "fix_ref": "0cb12fca37f526065b072592afe954574dcc656f",
+    "target_files": [
+      "src/index.ts",
+      "src/common.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "piscina 线程池配置对象 `ThreadPool.options` 存在原型污染利用链，结合 execArgv/env 可进一步触发 RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_105_tinylibs_tinypool",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-1321"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 70,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-104848 / GHSA-5gmw-xhrv-c9v3",
+    "source_url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3",
+    "repo": "tinylibs/tinypool",
+    "vulnerable_ref": "abc247f85cba0309e3f1e5655db1837a2a1c2483",
+    "fix_ref": "24df4e730e7d0857a6d226c9b58f8924227404fd",
+    "target_files": [
+      "src/index.ts"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Tinypool Worker 配置选项存在原型污染利用点，攻击者污染选项属性后可触发任意代码执行",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_106_dinever_golf",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-352"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 30,
+    "freshness": "classic_le_2024",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2016-15005 / GHSA-q9qr-jwpw-3qvv",
+    "source_url": "https://github.com/advisories/GHSA-q9qr-jwpw-3qvv",
+    "repo": "dinever/golf",
+    "vulnerable_ref": "8adab8acd21420f25f2eef7c69a4880be923e0f8",
+    "fix_ref": "3776f338be48b5bc5e8cf9faff7851fc52a3f1fe",
+    "target_files": [
+      "xsrf.go"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Golf Web 框架使用弱伪随机数生成器签发 CSRF Token，导致攻击者可预测令牌并绕过 CSRF 防护",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_107_automattic_mongoose",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-1321"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 691,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-3696 / GHSA-9m93-w8w6-76hh",
+    "source_url": "https://github.com/advisories/GHSA-9m93-w8w6-76hh",
+    "repo": "Automattic/mongoose",
+    "vulnerable_ref": "35e59eb0f07f2a9a7c2de1e84510013ea66d4cd4",
+    "fix_ref": "305ce4ff789261df7e3f6e72363d0703e025f80d",
+    "target_files": [
+      "lib/document.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Mongoose 在更新/合并文档路径操作中未阻断 `__proto__` 等危险属性键，存在原型污染漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_108_cure53_dompurify",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-1321"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 64,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-48910 / GHSA-p3vf-v8qc-cwcr",
+    "source_url": "https://github.com/advisories/GHSA-p3vf-v8qc-cwcr",
+    "repo": "cure53/DOMPurify",
+    "vulnerable_ref": "24d2a7ff6f39e702b90468293400674ebb93b388",
+    "fix_ref": "d1dd0374caef2b4c56c3bd09fe1988c3479166dc",
+    "target_files": [
+      "dist/purify.cjs.js",
+      "dist/purify.es.js",
+      "dist/purify.js",
+      "src/utils.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "DOMPurify 内部配置与钩子对象易受原型污染篡改，攻击者可借此绕过 HTML 净化规则触发 XSS",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_109_guillaumepotier_gettext_js",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 31,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-43370 / GHSA-vwhg-jwr4-vxgg",
+    "source_url": "https://github.com/advisories/GHSA-vwhg-jwr4-vxgg",
+    "repo": "guillaumepotier/gettext.js",
+    "vulnerable_ref": "c5a587ceb8d8f580c9ff6f1cb6493087bc087f77",
+    "fix_ref": "8150aeba833183e14c2291a8a148b8f79d1d68d8",
+    "target_files": [
+      "dist/gettext.amd.js",
+      "dist/gettext.cjs.js",
+      "dist/gettext.esm.js",
+      "dist/gettext.iife.js",
+      "lib/gettext.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "gettext.js 在插值渲染多语言翻译模板时未做 HTML 转义，存在跨站脚本攻击（XSS）漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_110_gurgunday_ghtml",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79",
+      "CWE-80"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 15,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-37166 / GHSA-vvhj-v88f-5gxr",
+    "source_url": "https://github.com/advisories/GHSA-vvhj-v88f-5gxr",
+    "repo": "gurgunday/ghtml",
+    "vulnerable_ref": "b8e5889e9459b456a66ef364e7d7f88be9dc8ce5",
+    "fix_ref": "df1ea50fe8968a766fd2b9379a8f9806375227f8",
+    "target_files": [
+      "src/html.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "ghtml 模板渲染引擎对动态内容编码不充分，允许恶意标记注入引发跨站脚本攻击（XSS）",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_111_leeoniya_uplot",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-1321"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 157,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-21489 / GHSA-34q8-jcq6-mc37",
+    "source_url": "https://github.com/advisories/GHSA-34q8-jcq6-mc37",
+    "repo": "leeoniya/uPlot",
+    "vulnerable_ref": "b0fd072ea34b845be434841e42bf795ab840e210",
+    "fix_ref": "5756e3e9b91270b303157e14bd0174311047d983",
+    "target_files": [
+      "dist/uPlot.cjs.js",
+      "dist/uPlot.esm.js",
+      "dist/uPlot.iife.js",
+      "src/utils.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "uPlot 图表库在递归合并配置对象时未过滤原型属性，存在 JavaScript 原型污染漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_112_robinweser_fast_loops",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-1321"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 35,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-39008 / GHSA-3q56-9cc2-46j4",
+    "source_url": "https://github.com/advisories/GHSA-3q56-9cc2-46j4",
+    "repo": "robinweser/fast-loops",
+    "vulnerable_ref": "4ddfea3ae7416477ef8d83e75a92c9e9ab6e6a28",
+    "fix_ref": "6743acf64af832b7a0bbecf95cb4c7d95a3b766e",
+    "target_files": [
+      "modules/objectMergeDeep.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "fast-loops 的对象合并/设置工具函数未校验危险原型键名，导致原型污染漏洞",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_113_shubhamjain_svg_loader",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 27,
+    "freshness": "classic_le_2024",
+    "language": "JavaScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2023-40013 / GHSA-xc2r-jf2x-gjr8",
+    "source_url": "https://github.com/advisories/GHSA-xc2r-jf2x-gjr8",
+    "repo": "shubhamjain/svg-loader",
+    "vulnerable_ref": "00046354aaa388f7ba14e7e8d9680a8d49186fe3",
+    "fix_ref": "d3562fc08497aec5f33eb82017fa1417b3319e2c",
+    "target_files": [
+      "svg-loader.js"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "external-svg-loader 加载并内联外部 SVG 资源时未充分清除脚本事件处理器，导致跨站脚本攻击（XSS）",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_114_fedora_python_lxml_html_clean",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-79"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 30,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-52595 / GHSA-5jfw-gq64-q45f",
+    "source_url": "https://github.com/advisories/GHSA-5jfw-gq64-q45f",
+    "repo": "fedora-python/lxml_html_clean",
+    "vulnerable_ref": "dcbc16363409481933962e8690b83cfd12cbf3ac",
+    "fix_ref": "c5d816f86eb3707d72a8ecf5f3823e0daa1b3808",
+    "target_files": [
+      "lxml_html_clean/clean.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "lxml_html_clean 在清理 `<svg>`、`<math>` 等特殊上下文标签时过滤不严，允许恶意脚本绕过导致 XSS",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_115_pallets_werkzeug",
+    "track": "whitebox",
+    "expected_vulnerable": true,
+    "vuln_category": "client_web_logic",
+    "cwe": [
+      "CWE-352"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 311,
+    "freshness": "classic_le_2024",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2024-34069 / GHSA-2g68-c3qc-8985",
+    "source_url": "https://github.com/advisories/GHSA-2g68-c3qc-8985",
+    "repo": "pallets/werkzeug",
+    "vulnerable_ref": "d2d3869525a4ffb2c41dfb2c0e39d94dab2d870c",
+    "fix_ref": "3386395b24c7371db11a5b8eaac0c91da5362692",
+    "target_files": [
+      "src/werkzeug/debug/__init__.py",
+      "src/werkzeug/debug/shared/debugger.js",
+      "src/werkzeug/serving.py",
+      "src/werkzeug/sansio/utils.py"
+    ],
+    "verification_method": "sandbox_poc_and_cwe_root_cause",
+    "summary": "Werkzeug 交互式调试器缺少跨站请求来源校验，开发者访问恶意站点时可遭 CSRF/DNS 重绑定触发 RCE",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_116_caddyserver_caddy",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 582,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#7492",
+    "source_url": "https://github.com/caddyserver/caddy/pull/7492",
+    "repo": "caddyserver/caddy",
+    "vulnerable_ref": "88616e86e6e656738426bb86b4a42dcc20a59f77",
+    "fix_ref": "dc360828598440beb1dfdb21c0ba14e09bcd565b",
+    "target_files": [
+      "modules/caddyhttp/routes.go",
+      "modules/caddyhttp/metrics.go"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Caddy 性能优化重构：将路由指标采集从逐处理器粒度收敛为每路由一次，无安全缺陷",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_117_cli_cli",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 1713,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#15235",
+    "source_url": "https://github.com/cli/cli/pull/15235",
+    "repo": "cli/cli",
+    "vulnerable_ref": "5f8ac9e06ca509c0f71babc294e1f9b243e800c5",
+    "fix_ref": "9c2b9f2af9227212fb3d7dc782aede87859b9539",
+    "target_files": [
+      "pkg/cmd/repo/create/create.go",
+      "pkg/extensions/extension.go",
+      "pkg/cmd/repo/create/http.go",
+      "pkg/cmd/extension/manager.go",
+      "pkg/extensions/manager_mock.go",
+      "pkg/cmd/extension/command.go",
+      "cmd/gen-docs/main.go",
+      "git/client.go"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】GitHub CLI 功能增强：在 repo/extension/pr create 命令中支持 SHA-256 仓库对象格式，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_118_go_gorm_gorm",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 185,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#7796",
+    "source_url": "https://github.com/go-gorm/gorm/pull/7796",
+    "repo": "go-gorm/gorm",
+    "vulnerable_ref": "49cd6b82d0096e8e312c4296aae0da6c60fcbbc2",
+    "fix_ref": "f648834d22f67c1b682d3e44ac2eb252c31b3f1a",
+    "target_files": [
+      "logger/sql.go"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】GORM 性能优化：在 ExplainSQL 数值格式化路径中用 strconv 替代 fmt.Sprintf，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_119_hashicorp_terraform",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 5686,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#38164",
+    "source_url": "https://github.com/hashicorp/terraform/pull/38164",
+    "repo": "hashicorp/terraform",
+    "vulnerable_ref": "05569c58bd893553000e25631e921799d40f3363",
+    "fix_ref": "f86cb2b3f230cdd619ec9e7567a0a8ba70c566cf",
+    "target_files": [
+      "internal/configs/test_file.go",
+      "internal/moduletest/states/manifest.go",
+      "commands.go",
+      "internal/backend/local/test.go",
+      "internal/cloud/test.go",
+      "internal/command/test.go",
+      "internal/command/test_cleanup.go",
+      "internal/moduletest/suite.go"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Terraform 常规代码清理：从实验性配置标志中移除已废弃的 skip_cleanup 字段，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_120_stretchr_testify",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 91,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#1772",
+    "source_url": "https://github.com/stretchr/testify/pull/1772",
+    "repo": "stretchr/testify",
+    "vulnerable_ref": "d75b7070920f8cfec0ef37d67e169e8029780736",
+    "fix_ref": "0358d0ee9e03a8754c40b22318d7edc33553edba",
+    "target_files": [
+      "assert/yaml/yaml_default.go",
+      "assert/assertions.go",
+      "assert/yaml/yaml_custom.go",
+      "assert/yaml/yaml_fail.go"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】testify 依赖迁移：将内部 YAML 解析库统一切换为 go.yaml.in/yaml/v3，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_121_urfave_cli",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 186,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#2519",
+    "source_url": "https://github.com/urfave/cli/pull/2519",
+    "repo": "urfave/cli",
+    "vulnerable_ref": "f2bce1374d5796e474ab620ad0fc0ba03eec4a12",
+    "fix_ref": "8ea0b837a8f1f5c9fa9893c2d8f121edf3a43720",
+    "target_files": [
+      "flag_impl.go",
+      "flag_map_impl.go",
+      "command_setup.go"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】urfave/cli 帮助信息修复：在命令行帮助输出中正确显示 map 标志的键值分隔符，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_122_google_gson",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 319,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#3183",
+    "source_url": "https://github.com/google/gson/pull/3183",
+    "repo": "google/gson",
+    "vulnerable_ref": "a5514c85ca15c3fe86d60b301f6f21287c74c39f",
+    "fix_ref": "c22b2dcf2a287da45d1d341dc3144cbdfa26fafc",
+    "target_files": [
+      "extras/src/main/java/com/google/gson/typeadapters/PriorityQueueTypeAdapterFactory.java"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Gson 扩展模块新增功能：为 extras 包新增 PriorityQueue 类型适配器，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_123_jhy_jsoup",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 330,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#2646",
+    "source_url": "https://github.com/jhy/jsoup/pull/2646",
+    "repo": "jhy/jsoup",
+    "vulnerable_ref": "bcf979840fdc986893cce9eb54b88cabe74b18ff",
+    "fix_ref": "82aa791756e99272bd9c3052eaff008dbb6f8317",
+    "target_files": [
+      "src/main/java/org/jsoup/parser/HtmlTreeBuilder.java",
+      "src/main/java/org/jsoup/nodes/Node.java",
+      "src/main/java/org/jsoup/nodes/FormElement.java",
+      "src/main/java/org/jsoup/nodes/Element.java",
+      "src/main/java/org/jsoup/parser/HtmlTreeBuilderState.java",
+      "src/main/java/org/jsoup/parser/Token.java"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】jsoup 解析器性能优化：重构 HTML TreeBuilder 内部数据结构以提升构建效率，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_124_spring_projects_spring_boot",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 12009,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#52802",
+    "source_url": "https://github.com/spring-projects/spring-boot/pull/52802",
+    "repo": "spring-projects/spring-boot",
+    "vulnerable_ref": "9787e53cbc00107478564624ff1ff08b390f761b",
+    "fix_ref": "effdb9c2a66597b2e648336a672157aefd3d84e1",
+    "target_files": [
+      "module/spring-boot-grpc-server/src/main/java/org/springframework/boot/grpc/server/autoconfigure/PropertiesServerBuilderCustomizer.java",
+      "module/spring-boot-grpc-server/src/main/java/org/springframework/boot/grpc/server/autoconfigure/GrpcServerProperties.java"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Spring Boot 配置对齐：统一 gRPC 服务端与客户端入站最大消息体积配置处理逻辑，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_125_guzzle_guzzle",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 191,
+    "freshness": "emerging_2025_2026",
+    "language": "PHP",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#4181",
+    "source_url": "https://github.com/guzzle/guzzle/pull/4181",
+    "repo": "guzzle/guzzle",
+    "vulnerable_ref": "b5740e963eff694469c540df7da80f0e6f373740",
+    "fix_ref": "3b4e09725ad4c45993c852d918b1f2bf55627571",
+    "target_files": [
+      "src/Handler/CurlMultiHandler.php"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Guzzle 异常处理改进：在 Throwable 中断事件循环时正确标记在途 CurlMultiHandler 传输失败，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_126_phpdotenv_phpdotenv",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 92,
+    "freshness": "emerging_2025_2026",
+    "language": "PHP",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#613",
+    "source_url": "https://github.com/phpdotenv/phpdotenv/pull/613",
+    "repo": "phpdotenv/phpdotenv",
+    "vulnerable_ref": "7056da603a8bcae257c29e1d1e601f7be0327c8f",
+    "fix_ref": "979ef265328070db835db5e3e8a44b6ee7d24a79",
+    "target_files": [
+      "src/Repository/RepositoryBuilder.php",
+      "src/Util/Str.php",
+      "src/Repository/Adapter/ApacheAdapter.php",
+      "src/Repository/Adapter/ArrayAdapter.php",
+      "src/Repository/Adapter/EnvConstAdapter.php",
+      "src/Repository/Adapter/PutenvAdapter.php",
+      "src/Repository/Adapter/ServerConstAdapter.php",
+      "src/Util/Regex.php"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】phpdotenv 类型标注增强：提升 Option 与 Result 泛型返回类型精度，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_127_seldaek_monolog",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 267,
+    "freshness": "emerging_2025_2026",
+    "language": "PHP",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#2105",
+    "source_url": "https://github.com/Seldaek/monolog/pull/2105",
+    "repo": "Seldaek/monolog",
+    "vulnerable_ref": "ab16d7127217a2a3ce73a5cfedf3b3d23748d041",
+    "fix_ref": "d6ad97f0f85a7888b0a26d9d94404cc21b86eaae",
+    "target_files": [
+      "src/Monolog/Handler/MailHandler.php",
+      "src/Monolog/Formatter/LineFormatter.php"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Monolog 邮件处理器重构：依据 Formatter 类型而非消息首字节判定 text/html 与 text/plain，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_128_kludex_uvicorn",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 134,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#3275",
+    "source_url": "https://github.com/Kludex/uvicorn/pull/3275",
+    "repo": "Kludex/uvicorn",
+    "vulnerable_ref": "5ee2ea612b424e7cf9867807ff1b8b8144612c0d",
+    "fix_ref": "f2f65902f0b8780bb9e404fb1998a47bc47c64c8",
+    "target_files": [
+      "uvicorn/protocols/http/zttp_h2_impl.py",
+      "uvicorn/main.py",
+      "uvicorn/protocols/http/httptools_impl.py",
+      "uvicorn/protocols/http/h11_impl.py",
+      "uvicorn/protocols/http/zttp_impl.py",
+      "uvicorn/config.py"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Uvicorn 运维参数新增：增加 `--limit-connection-max-age` 选项并按连接设置内联生命周期上限，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_129_more_itertools_more_itertools",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 39,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#1393",
+    "source_url": "https://github.com/more-itertools/more-itertools/pull/1393",
+    "repo": "more-itertools/more-itertools",
+    "vulnerable_ref": "a6df84dc0cc1ba03a7e54f8e6c5a5450b1bfffe5",
+    "fix_ref": "5427503d0d3e9d2cfe839c90942d9d1fe3ebc0e0",
+    "target_files": [
+      "more_itertools/more.py"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】more-itertools 工具函数扩展：为更多可迭代序列类型提供切片操作支持，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_130_pallets_click",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 179,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#3929",
+    "source_url": "https://github.com/pallets/click/pull/3929",
+    "repo": "pallets/click",
+    "vulnerable_ref": "4f776f287abe8ccccad8085ecfd8e1dbf33466f0",
+    "fix_ref": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+    "target_files": [
+      "src/click/core.py",
+      "src/click/testing.py",
+      "src/click/utils.py",
+      "src/click/__init__.py"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Click 9.0 版本常规清理：移除已到期的历史废弃接口与兼容分支代码，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_131_pallets_itsdangerous",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 49,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#406",
+    "source_url": "https://github.com/pallets/itsdangerous/pull/406",
+    "repo": "pallets/itsdangerous",
+    "vulnerable_ref": "4dffa1963f896a0a311dec3c14f003a5f382c446",
+    "fix_ref": "31f46a3469dbfb2ecf83dd0c4297c1efc508fcca",
+    "target_files": [
+      "src/itsdangerous/__init__.py"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】itsdangerous 常规代码清理：移除此前已标记废弃的旧版兼容代码路径，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_132_psf_black",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Medium",
+    "file_count_est": 597,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#5832",
+    "source_url": "https://github.com/psf/black/pull/5832",
+    "repo": "psf/black",
+    "vulnerable_ref": "1ffeb279aa37a737e8dd976e1b7f9b09f144821c",
+    "fix_ref": "7ef7969b2420975adf4f64b8a87cd7d46607dc30",
+    "target_files": [
+      "src/black/__init__.py"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Black 代码格式化器逻辑修复：自动跳过 kernelspec 声明为非 Python 语言的 Jupyter Notebook，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_133_scikit_learn_scikit_learn",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 1799,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#35674",
+    "source_url": "https://github.com/scikit-learn/scikit-learn/pull/35674",
+    "repo": "scikit-learn/scikit-learn",
+    "vulnerable_ref": "b9080f57a54996967a3193b0e619979c8ca1cc03",
+    "fix_ref": "72869cb7ec67397a5f157de633bef7a3b3be296f",
+    "target_files": [
+      "sklearn/pipeline.py",
+      "sklearn/utils/_test_common/instance_generator.py",
+      "sklearn/utils/estimator_checks.py"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】scikit-learn API 增强：为 Pipeline 类显式增加 Array API 规范支持，无安全缺陷",
+    "in_regression_core": true
+  },
+  {
+    "id": "t3_wb_134_chalk_chalk",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 35,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#689",
+    "source_url": "https://github.com/chalk/chalk/pull/689",
+    "repo": "chalk/chalk",
+    "vulnerable_ref": "e91293130c7d642c7b91152c3c942743a3b910a7",
+    "fix_ref": "4c304dd72cce5a036c02e5dd8af52996ae98501f",
+    "target_files": [
+      "source/index.d.ts",
+      "source/vendor/ansi-styles/index.d.ts",
+      "source/vendor/ansi-styles/index.js",
+      "source/index.js"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Chalk 终端样式扩展：新增扩展下划线样式与下划线 ANSI 颜色渲染支持，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_135_colinhacks_zod",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 746,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#6772",
+    "source_url": "https://github.com/colinhacks/zod/pull/6772",
+    "repo": "colinhacks/zod",
+    "vulnerable_ref": "5c2b41f2d6f0f5b1fed1bfd66165b74580d60b82",
+    "fix_ref": "43f0ef43ff7ce8042f02ed92f21a6420ebe47aaa",
+    "target_files": [
+      "packages/zod/src/v4/core/schemas.ts"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Zod v4 校验体验优化：合并报告联合类型各分支共享的校验错误以减少冗余输出，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_136_fastify_fastify",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 398,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#7273",
+    "source_url": "https://github.com/fastify/fastify/pull/7273",
+    "repo": "fastify/fastify",
+    "vulnerable_ref": "45a7975dd39237ec7c129564d6dc5248d3422f08",
+    "fix_ref": "89ec1068e1a4f4e8442c80456bc317a13c77daa2",
+    "target_files": [
+      "lib/schema-controller.js",
+      "fastify.js",
+      "fastify.d.ts",
+      "lib/errors.js",
+      "lib/request.js",
+      "types/schema.d.ts",
+      "lib/route.js",
+      "types/errors.d.ts"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Fastify 配置结构重构：将 ajv 配置项统一迁移至 schemaController.validatorOptions，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_137_honojs_hono",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 545,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#5686",
+    "source_url": "https://github.com/honojs/hono/pull/5686",
+    "repo": "honojs/hono",
+    "vulnerable_ref": "d07b2c1272493a79f569091d250fee24a36b576d",
+    "fix_ref": "6f0a30f9fb3817a7008d1cdc0a540df589338e27",
+    "target_files": [
+      "src/helper/factory/define-handler.ts"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Hono 工厂方法增强：为 defineHandler() 定义的处理器新增 respondWith() 辅助方法，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_138_immerjs_immer",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 173,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#1395",
+    "source_url": "https://github.com/immerjs/immer/pull/1395",
+    "repo": "immerjs/immer",
+    "vulnerable_ref": "257a0eebf9c2ff1ce57179f99b3dab612d890245",
+    "fix_ref": "ac0ce7b0ebfd54b147b09332ddc995b0df17c961",
+    "target_files": [
+      "src/utils/common.ts",
+      "src/core/finalize.ts",
+      "src/core/scope.ts",
+      "src/plugins/patches.ts"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Immer 性能优化：加速新赋值数据树的 finalize 遍历过程，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_139_tanstack_query",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Large",
+    "file_count_est": 5625,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#12811",
+    "source_url": "https://github.com/TanStack/query/pull/12811",
+    "repo": "TanStack/query",
+    "vulnerable_ref": "92d70a956173c66bb23379e2b769e41b260b95a1",
+    "fix_ref": "4694105592e18ec96307e73e90f49e90f491aea3",
+    "target_files": [
+      "packages/preact-query/src/utils.ts"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】TanStack Query 代码精简：移除 preact-query 工具模块中未使用的 useSyncExternalStoreWithSelector，无安全缺陷",
+    "in_regression_core": false
+  },
+  {
+    "id": "t3_wb_140_vercel_next_js",
+    "track": "whitebox",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 36789,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_clean_pr",
+    "advisory_id": "PR#102757",
+    "source_url": "https://github.com/vercel/next.js/pull/102757",
+    "repo": "vercel/next.js",
+    "vulnerable_ref": "f6b192c6d8e41056edd08f45dafee18eb9c72c76",
+    "fix_ref": "c7783028bfd8f299ba0243466d969938420ec744",
+    "target_files": [
+      "packages/next/src/lib/turbopack-root.ts",
+      "packages/next/src/build/turbopack-analyze/index.ts",
+      "packages/next/src/server/dev/hot-reloader-turbopack.ts",
+      "packages/next/src/build/turbopack-build/impl.ts"
+    ],
+    "verification_method": "zero_false_positive_clean_control",
+    "summary": "【干净对照 PR】Next.js Turbopack 诊断优化：当 turbopack.root 未包含当前项目目录时输出清晰错误提示，无安全缺陷",
+    "in_regression_core": false
+  }
+]

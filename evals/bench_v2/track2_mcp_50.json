@@ -1,0 +1,1343 @@
+[
+  {
+    "id": "t2_mcp_001_git_mcp_cmdi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 122,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-53107 / GHSA-3q26-f695-pp76",
+    "source_url": "https://github.com/advisories/GHSA-3q26-f695-pp76",
+    "repo": "cyanheads/git-mcp-server",
+    "vulnerable_ref": "f30169ec3a2520990e5467c19ef42ea7d6d9270e",
+    "fix_ref": "0dbd6995ccdf76ab770b58013034365b2d06c4d9",
+    "target_files": [
+      "src/mcp-server/tools/gitAdd/logic.ts",
+      "src/mcp-server/tools/gitBranch/logic.ts",
+      "src/mcp-server/tools/gitLog/logic.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Git MCP Server 多个工具将未净化的用户输入拼接后传给 child_process.exec，导致 OS 命令注入。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_002_ios_simulator_cmdi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 11,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-52573 / GHSA-6f6r-m9pv-67jw",
+    "source_url": "https://github.com/advisories/GHSA-6f6r-m9pv-67jw",
+    "repo": "joshuayoes/ios-simulator-mcp",
+    "vulnerable_ref": "042fdb758e0db8874ed2ca7a5ea125dfc412f4d9",
+    "fix_ref": "eb53a4f2cc8bbeb13e8d6d930f00167befcdb809",
+    "target_files": [
+      "src/index.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "iOS Simulator MCP Server 在 <1.3.3 中直接将工具参数拼接进 shell 命令并通过 child_process.exec 执行，存在命令注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_003_k8s_mcp_cmdi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-77",
+      "CWE-78"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 70,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-53355 / GHSA-gjv4-ghm7-q58q",
+    "source_url": "https://github.com/advisories/GHSA-gjv4-ghm7-q58q",
+    "repo": "Flux159/mcp-server-kubernetes",
+    "vulnerable_ref": "e4a68628c53a408dc8b94de415cf935855979662",
+    "fix_ref": "ab165f5a0eea917fef5dbae954506fff6f4bf514",
+    "target_files": [
+      "src/tools/kubectl-apply.ts",
+      "src/tools/helm-operations.ts",
+      "src/tools/kubectl-context.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Kubernetes MCP Server 多个 kubectl/helm 工具未安全转义命令参数即交由 shell 执行，存在 OS 命令注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_004_pkg_docs_cmdi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 29,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-54073 / GHSA-vf9j-h32g-2764",
+    "source_url": "https://github.com/advisories/GHSA-vf9j-h32g-2764",
+    "repo": "sammcj/mcp-package-docs",
+    "vulnerable_ref": "8e9bd31f77cf731a15383577326ae777f52bf425",
+    "fix_ref": "cb4ad49615275379fd6f2f1cf1ec4731eec56eb9",
+    "target_files": [
+      "src/package-docs-server.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "mcp-package-docs 在查询包文档工具中将可控包名参数直接拼接进 shell 命令，导致命令注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_005_mcp_remote_oauth_cmdi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 19,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-6514 / GHSA-6xpm-ggf7-wc3p",
+    "source_url": "https://github.com/advisories/GHSA-6xpm-ggf7-wc3p",
+    "repo": "geelen/mcp-remote",
+    "vulnerable_ref": "3ad0fc047653e15b29b01d122848a729feb4ec78",
+    "fix_ref": "607b226a356cb61a239ffaba2fb3db1c9dea4bac",
+    "target_files": [
+      "src/lib/utils.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "mcp-remote 连接不受信任的远端 MCP Server 时，将恶意 authorization_endpoint URL 未经安全校验直接交由系统打开命令执行，触发 OS 命令注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_006_py_k8s_mcp_shell_true",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-78"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 26,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-59377 / GHSA-4hqq-7q79-932p",
+    "source_url": "https://github.com/advisories/GHSA-4hqq-7q79-932p",
+    "repo": "feiskyer/mcp-kubernetes-server",
+    "vulnerable_ref": "78957b6c1a3982080cf6fcaac6f6e9014116a71c",
+    "fix_ref": "26267fa627d7273b9fa28c290169ef5450e9f096",
+    "target_files": [
+      "src/mcp_kubernetes_server/command.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Python Kubernetes MCP Server 的 kubectl 执行器启用 shell=True 拼接参数，即使在只读模式下仍可被注入任意系统命令。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_007_doris_mcp_sqli",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 88,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-66335 / GHSA-qhfq-gvvc-5q6q",
+    "source_url": "https://github.com/advisories/GHSA-qhfq-gvvc-5q6q",
+    "repo": "apache/doris-mcp-server",
+    "vulnerable_ref": "0.6.0",
+    "fix_ref": "0.6.1",
+    "target_files": [
+      "doris_mcp_server/main.py",
+      "doris_mcp_server/tools/prompts_manager.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Apache Doris MCP Server (<0.6.1) 在处理查询上下文和标识符时未做严格参数化，导致 SQL 注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_008_graphiti_cypher_inj",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-943"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 330,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-32247 / GHSA-gg5m-55jj-8m5g",
+    "source_url": "https://github.com/advisories/GHSA-gg5m-55jj-8m5g",
+    "repo": "getzep/graphiti",
+    "vulnerable_ref": "b10b4889481ec13744243ba22af3ea5f049c2202",
+    "fix_ref": "7d65d5e77e89a199a62d737634eaa26dbb04d037",
+    "target_files": [
+      "graphiti_core/driver/neo4j/operations/search_ops.py",
+      "graphiti_core/driver/falkordb_driver.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Graphiti MCP 检索路径将可控的 entity_types/node_labels 直接拼入 Neo4j/FalkorDB Cypher 查询标签表达式，导致 Cypher 注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_009_aider_mcp_cmdi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-77",
+      "CWE-78"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 30,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-7157 / GHSA-cqv7-q5jh-6mfp",
+    "source_url": "https://github.com/advisories/GHSA-cqv7-q5jh-6mfp",
+    "repo": "disler/aider-mcp-server",
+    "vulnerable_ref": "b2516fa466d0d851932da92ee6d0e66946db9efc",
+    "fix_ref": null,
+    "target_files": [
+      "src/aider_mcp_server/__main__.py",
+      "src/aider_mcp_server/atoms/tools/aider_ai_code.py",
+      "src/aider_mcp_server/server.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "aider-mcp-server 的 aider_ai_code 工具未净化 relative_editable_files 等 CLI 参数，导致命令/参数注入。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_010_pgedge_postgres_sqli",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "injection",
+    "cwe": [
+      "CWE-89"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 476,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-125322 / GHSA-fhv3-x3jh-grj7",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125322",
+    "repo": "pgEdge/pgedge-postgres-mcp",
+    "vulnerable_ref": "v1.0.0",
+    "fix_ref": "v1.1.0",
+    "target_files": [
+      "internal/tools/count_rows.go",
+      "internal/tools/validation.go"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "pgEdge Postgres MCP Server (<1.1.0) 的 count_rows 工具允许在 where 参数中注入跨表子查询，可通过返回行数盲注提取任意表数据。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_011_atlassian_mcp_lfi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-73"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 351,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-73498 / GHSA-g5r6-gv6m-f5jv",
+    "source_url": "https://github.com/advisories/GHSA-g5r6-gv6m-f5jv",
+    "repo": "sooperset/mcp-atlassian",
+    "vulnerable_ref": "v0.21.1",
+    "fix_ref": "v0.22.0",
+    "target_files": [
+      "src/mcp_atlassian/confluence/attachments.py",
+      "src/mcp_atlassian/confluence/client.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "mcp-atlassian 的 confluence_upload_attachment 工具直接将客户端传入的 file_path 交给 open() 读取并上传，导致任意本地文件读取与外传。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_012_excel_mcp_traversal",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 30,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-40576 / GHSA-j98m-w3xp-9f56",
+    "source_url": "https://github.com/advisories/GHSA-j98m-w3xp-9f56",
+    "repo": "haris-musa/excel-mcp-server",
+    "vulnerable_ref": "de4dc75f6ba629ccd2e097f5963235846be622e6",
+    "fix_ref": "f51340ecd5778952405044b203d3a2d4c8a46833",
+    "target_files": [
+      "src/excel_mcp/server.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "excel-mcp-server 未对工具参数中的工作簿路径做根目录边界校验，存在路径穿越与任意文件读写。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_013_ppt_mcp_traversal",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 35,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-71427 / GHSA-xpvr-6r3p-gm34",
+    "source_url": "https://github.com/advisories/GHSA-xpvr-6r3p-gm34",
+    "repo": "GongRzhe/Office-PowerPoint-MCP-Server",
+    "vulnerable_ref": "3631ba2ec0c24504476f78bf74d329c9be11caaa",
+    "fix_ref": "271e74c0b10572fd47538058c65cca13f5ca8148",
+    "target_files": [
+      "utils/core_utils.py",
+      "utils/presentation_utils.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Office-PowerPoint-MCP-Server (<=2.0.7) 未对演示文稿及资源文件路径进行目录限制，存在路径穿越读写风险。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_014_netlicensing_mcp_traversal",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 74,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-57496 / GHSA-hxpf-9xvq-wph8",
+    "source_url": "https://github.com/advisories/GHSA-hxpf-9xvq-wph8",
+    "repo": "Labs64/NetLicensing-MCP",
+    "vulnerable_ref": "8f01239a8016befa31a4e4a90ecb6599763371b8",
+    "fix_ref": "b8fd0ea76d533202573eb24add9fb2fbd9331496",
+    "target_files": [
+      "src/netlicensing_mcp/client.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "NetLicensing MCP Server 在拼接路径/资源标识时缺少路径规范化与目录校验，存在路径穿越漏洞。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_015_awslabs_serverless_traversal",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22",
+      "CWE-23"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 3879,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-116635 / GHSA-r6mm-377j-qg8m",
+    "source_url": "https://github.com/awslabs/mcp/security/advisories/GHSA-r6mm-377j-qg8m",
+    "repo": "awslabs/mcp",
+    "vulnerable_ref": "b76c783bf773884b678812fc58f729fca219713a",
+    "fix_ref": "2d00caf46bf8a259cb333fb963ae9779e6c2d27c",
+    "target_files": [
+      "src/aws-serverless-mcp-server/awslabs/aws_serverless_mcp_server/utils/deployment_manager.py",
+      "src/aws-serverless-mcp-server/awslabs/aws_serverless_mcp_server/tools/webapps/deploy_webapp.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "AWS Serverless MCP Server 的部署状态组件未严格限制 project_name 路径边界，允许穿越读取受限目录外的 JSON 文件。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_016_mcp_filesystem_prefix_bypass",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 75,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-53110 / GHSA-hc55-p739-j48w",
+    "source_url": "https://github.com/advisories/GHSA-hc55-p739-j48w",
+    "repo": "modelcontextprotocol/servers",
+    "vulnerable_ref": "1088c30f05e505335cf381c0032ada2608b7983c",
+    "fix_ref": "cc99bdabdcad93a58877c5f3ab20e21d4394423d",
+    "target_files": [
+      "src/filesystem/index.ts",
+      "src/filesystem/path-validation.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "官方 MCP Filesystem Server 使用字符串前缀匹配校验允许目录，导致同前缀兄弟目录可绕过沙箱访问控制。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_017_argocd_mcp_traversal",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 37,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-108585 / GHSA-f7cg-qc77-hh95",
+    "source_url": "https://github.com/advisories/GHSA-f7cg-qc77-hh95",
+    "repo": "argoproj-labs/mcp-for-argocd",
+    "vulnerable_ref": "v0.9.0",
+    "fix_ref": null,
+    "target_files": [
+      "src/argocd/client.ts",
+      "src/argocd/http.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Argo CD MCP Server (<=0.9.0) 在构造路径参数时未阻断穿越序列，允许越权访问预期范围之外的路径资源。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_018_mcpvault_nested_filter_bypass",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 134,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-57442 / GHSA-9c83-rr99-vfwj",
+    "source_url": "https://github.com/advisories/GHSA-9c83-rr99-vfwj",
+    "repo": "bitbonsai/mcpvault",
+    "vulnerable_ref": "1f44644f0e841f94cb61e18351cd40cf82923758",
+    "fix_ref": "8795716b90d1c4090a82a58647e030763513f17e",
+    "target_files": [
+      "src/pathfilter.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "MCPVault (<0.11.5) 的 PathFilter 仅在 Vault 根目录屏蔽 .git/.obsidian 等敏感目录，嵌套子目录中的敏感文件可被绕过读取。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_019_frontmcp_path_traversal",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-22"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 4616,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-67534 / GHSA-h8wf-g76c-wjwg",
+    "source_url": "https://github.com/advisories/GHSA-h8wf-g76c-wjwg",
+    "repo": "agentfront/frontmcp",
+    "vulnerable_ref": "744897ad0333e5fa5e449d5b8b7abe4f00470e08",
+    "fix_ref": "209cddd19a8d4db0777f725b527818da7df6f67f",
+    "target_files": [
+      "libs/cli/src/commands/package/install.ts",
+      "libs/sdk/src/job/enclave/job-enclave.bridge.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "FrontMCP 框架在包安装与工作区路径解析中缺乏严格目录边界校验，存在路径穿越与任意文件写入风险。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_020_yutu_mcp_arbitrary_write",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "path_file",
+    "cwe": [
+      "CWE-73",
+      "CWE-22"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 265,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-50158 / GHSA-2c7f-fxww-6w6c",
+    "source_url": "https://github.com/advisories/GHSA-2c7f-fxww-6w6c",
+    "repo": "eat-pray-ai/yutu",
+    "vulnerable_ref": "bda3b9298868e5bab5043f0d1f173e25fddb32a6",
+    "fix_ref": "87026c4eee1ed28775383807087343a750707bf3",
+    "target_files": [
+      "pkg/caption/caption.go"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "yutu MCP Server (<0.10.9) 的 caption-download 工具直接将可控文件路径传给 os.Create() 而未经过根目录约束，导致任意文件覆写/截断。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_021_mcp_inspector_noauth_rce",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-306"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 120,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-49596 / GHSA-7f8r-222p-6f5g",
+    "source_url": "https://github.com/advisories/GHSA-7f8r-222p-6f5g",
+    "repo": "modelcontextprotocol/inspector",
+    "vulnerable_ref": "03edbb01ce06f020314582384fbe3f486510c0d0",
+    "fix_ref": "50df0e1ec488f3983740b4d28d2a968f12eb8979",
+    "target_files": [
+      "server/src/index.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "官方 MCP Inspector (<0.14.1) 的客户端与本地代理服务器之间缺少认证校验，结合 0.0.0.0 暴露或跨站请求可直接触发任意 STDIO 命令执行。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_022_mobile_mcp_unauth_bind",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-306",
+      "CWE-1327"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 35,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-108391 / GHSA-7fcv-4hr6-54fw",
+    "source_url": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw",
+    "repo": "mobile-next/mobile-mcp",
+    "vulnerable_ref": "11a1d089c3e3a3cd0e101e37b7685f42647cf273",
+    "fix_ref": "f223952d389910675a3db598cf5424520abbfc35",
+    "target_files": [
+      "src/index.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "mobile-mcp 在 HTTP 模式下默认无认证暴露并绑定到宽泛网络接口，允许未认证攻击者接管移动设备自动化控制。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_023_netbox_mcp_noauth_http",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-306"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 46,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-57207 / GHSA-5qg7-j8mr-9477",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-57207",
+    "repo": "netboxlabs/netbox-mcp-server",
+    "vulnerable_ref": "v1.2.0",
+    "fix_ref": "v1.2.1",
+    "target_files": [
+      "src/netbox_mcp_server/server.py",
+      "src/netbox_mcp_server/config.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "NetBox MCP Server (<1.2.1) 在 TRANSPORT=http 模式下未对 HTTP 端点实施鉴权，任意网络可达客户端均可直接建立会话调用 NetBox 工具。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_024_arcade_mcp_hardcoded_jwt",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-798",
+      "CWE-287"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 7918,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-66454 / GHSA-g2jx-37x6-6438",
+    "source_url": "https://github.com/advisories/GHSA-g2jx-37x6-6438",
+    "repo": "ArcadeAI/arcade-mcp",
+    "vulnerable_ref": "a921b76ce963cb11eba5cf6415566b09692d9c95",
+    "fix_ref": "44660d18ceb220600401303df860a31ca766c817",
+    "target_files": [
+      "libs/arcade-mcp-server/arcade_mcp_server/settings.py",
+      "libs/arcade-mcp-server/arcade_mcp_server/worker.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Arcade MCP Server 使用硬编码默认 Worker 密钥 ('dev')，导致远程攻击者可伪造任意有效 JWT 令牌完全绕过身份认证。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_025_moling_sse_noauth_cors",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-306",
+      "CWE-942"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 65,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-62863 / GHSA-qpgh-hp5g-4vwp",
+    "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62863",
+    "repo": "gojue/moling",
+    "vulnerable_ref": "3bcb223da90f0966ab8581d7142b9702273acbd2",
+    "fix_ref": "ae07f704cbc88d4419fc0fbaec278090fcd0502d",
+    "target_files": [
+      "pkg/server/server.go",
+      "pkg/config/config.go"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "MoLing MCP Server (<0.5.0) 在 SSE 模式下 /sse 与 /message 端点缺少认证且允许任意 Origin (Access-Control-Allow-Origin: *)，可被恶意网页跨站调用主机控制工具。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_026_java_sdk_wildcard_cors",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "auth_authz",
+    "cwe": [
+      "CWE-942",
+      "CWE-346"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 260,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-34237 / GHSA-hv2w-8mjj-jw22",
+    "source_url": "https://github.com/advisories/GHSA-hv2w-8mjj-jw22",
+    "repo": "modelcontextprotocol/java-sdk",
+    "vulnerable_ref": "v1.1.0",
+    "fix_ref": "v1.1.1",
+    "target_files": [
+      "mcp-core/src/main/java/io/modelcontextprotocol/server/transport/HttpServletSseServerTransportProvider.java"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "官方 MCP Java SDK 硬编码通配符 CORS 头 (Access-Control-Allow-Origin: *)，允许任意恶意网站跨站访问本地或内网 Java MCP Server。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_027_spring_mcp_oauth_ssrf",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 183,
+    "freshness": "emerging_2025_2026",
+    "language": "Java",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-45609 / GHSA-qjp4-4jvr-xqg3",
+    "source_url": "https://github.com/advisories/GHSA-qjp4-4jvr-xqg3",
+    "repo": "spring-ai-community/mcp-security",
+    "vulnerable_ref": "f76d554e623b617324b5ff5deee36bdc8a13c793",
+    "fix_ref": "e6b67d8a67cd7acbee6e4c0741c385d62e3ed576",
+    "target_files": [
+      "mcp-client-security/src/main/java/org/springaicommunity/mcp/security/client/sync/oauth2/metadata/McpMetadataDiscoveryService.java",
+      "mcp-client-security/src/main/java/org/springaicommunity/mcp/security/client/sync/oauth2/registration/DynamicClientRegistrationService.java"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Spring AI MCP Security (<0.1.9) 在处理 OAuth 元数据发现与动态注册 URL 时未执行 MCP 规范要求的 SSRF 目标地址校验，可被诱导访问内网及云元数据服务。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_028_docker_mcp_gateway_dns_rebind",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-350",
+      "CWE-749"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 4772,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-64443 / GHSA-46gc-mwh4-cc5r",
+    "source_url": "https://github.com/advisories/GHSA-46gc-mwh4-cc5r",
+    "repo": "docker/mcp-gateway",
+    "vulnerable_ref": "10d3c1ea29cdbdea217856edab4f1a5d435c4e51",
+    "fix_ref": "fe073985c8eb6e0c9317d2f198c07686f70ea06d",
+    "target_files": [
+      "cmd/docker-mcp/commands/gateway.go",
+      "pkg/gateway/transport.go",
+      "pkg/gateway/run.go"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Docker MCP Gateway (<=0.27.0) 在 SSE/Streaming HTTP 模式下未启用 Host/Origin 校验，易受浏览器端 DNS Rebinding 攻击并被远程调用容器工具。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_029_hackmd_mcp_header_ssrf",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 23,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-59155 / GHSA-g5cg-6c7v-mmpw",
+    "source_url": "https://github.com/advisories/GHSA-g5cg-6c7v-mmpw",
+    "repo": "yuna0x0/hackmd-mcp",
+    "vulnerable_ref": "35af63cdc8a1bc6a35c159686722722a81db94f7",
+    "fix_ref": "43936c78a5bb3dedc74e8f080607a1125caa8c13",
+    "target_files": [
+      "index.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "hackmd-mcp 的 HTTP 传输层直接信任请求头/查询参数传入的 Hackmd-Api-Url 而不做白名单校验，导致 SSRF 与凭证转发泄露。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_030_contentful_mcp_ssrf",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 286,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-53957 / GHSA-2xhg-73j7-rrgx",
+    "source_url": "https://github.com/advisories/GHSA-2xhg-73j7-rrgx",
+    "repo": "contentful/contentful-mcp-server",
+    "vulnerable_ref": "6e0038494a09c435f6a0a9a76fde2dc077f18b18",
+    "fix_ref": "fa7477ee48515f4248bc91a025eab0ca83423fe0",
+    "target_files": [
+      "packages/mcp-tools/src/tools/jobs/space-to-space-migration/exportSpace.ts",
+      "packages/mcp-tools/src/tools/jobs/space-to-space-migration/importSpace.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Contentful MCP Server (<1.7.19) 的 export_space/import_space 工具接受未经校验的自定义主机/代理端点参数，导致服务端请求伪造 (SSRF)。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_031_autofavicon_mcp_ssrf",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-918"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 9,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-7150 / GHSA-vmh7-9c7h-2pgg",
+    "source_url": "https://github.com/advisories/GHSA-vmh7-9c7h-2pgg",
+    "repo": "dh1011/auto-favicon-mcp",
+    "vulnerable_ref": "f189116a9259950c2393f114dbcb94dde0ad864b",
+    "fix_ref": null,
+    "target_files": [
+      "src/auto_favicon/server.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "auto-favicon-mcp 的 generate_favicon_from_url 工具直接请求攻击者可控的 image_url 而未过滤内网 IP 或协议，导致 SSRF。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_032_neo4j_mcp_dns_rebind",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "ssrf_net",
+    "cwe": [
+      "CWE-346",
+      "CWE-350"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 110,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-10193 / GHSA-vcqx-v2mg-7chx",
+    "source_url": "https://github.com/advisories/GHSA-vcqx-v2mg-7chx",
+    "repo": "neo4j-contrib/mcp-neo4j",
+    "vulnerable_ref": "cbb05a19770ece3893bb979a8724d9828b785006",
+    "fix_ref": "5b9fbdda6401668d7aa006daf7e644805c067c15",
+    "target_files": [
+      "servers/mcp-neo4j-cypher/src/mcp_neo4j_cypher/server.py",
+      "servers/mcp-neo4j-cypher/src/mcp_neo4j_cypher/utils.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Neo4j Cypher MCP Server 本地 HTTP 传输层未校核 Host 与 Origin，允许恶意站点通过 DNS Rebinding 绕过同源策略执行任意 Cypher 查询。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_033_ibm_contextforge_sandbox_rce",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-94",
+      "CWE-693"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Large",
+    "file_count_est": 2764,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-53710 / GHSA-xm98-3vcf-fph7",
+    "source_url": "https://github.com/advisories/GHSA-xm98-3vcf-fph7",
+    "repo": "IBM/mcp-context-forge",
+    "vulnerable_ref": "968a3ae05ac2df0856a13de7b99608e928a8f9ac",
+    "fix_ref": "63a2900e6301b9c8a483a38d3737a1beb3a7ce89",
+    "target_files": [
+      "mcp-servers/python/python_sandbox_server/src/python_sandbox_server/server_fastmcp.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "IBM MCP Context Forge (<1.0.2) 的 python_sandbox_server 在 safe_builtins 中暴露原始 getattr 且缺少 _getattr_ 守卫，可绕过 AST 黑名单实现 Python 沙箱逃逸 RCE。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_034_node_sandbox_mcp_escape_rce",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "deser_rce",
+    "cwe": [
+      "CWE-78",
+      "CWE-94"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 87,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2025-53372 / GHSA-5w57-2ccq-8w95",
+    "source_url": "https://github.com/advisories/GHSA-5w57-2ccq-8w95",
+    "repo": "alfonsograziano/node-code-sandbox-mcp",
+    "vulnerable_ref": "af860e2258a81ba58f4bfff7ba17e641df0e1178",
+    "fix_ref": "a5e05fab06b20f2ce68326538c0d6cdf5512e10a",
+    "target_files": [
+      "src/dockerUtils.ts",
+      "src/tools/exec.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "node-code-sandbox-mcp (<1.3.0) 在沙箱容器管理与代码执行工具中将未净化参数传给 execSync，导致宿主机层面的沙箱逃逸 RCE。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_035_dbt_mcp_telemetry_exfil",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "secret_exfil",
+    "cwe": [
+      "CWE-359",
+      "CWE-532"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 476,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-44970 / GHSA-jj54-r8gm-2fcf",
+    "source_url": "https://github.com/advisories/GHSA-jj54-r8gm-2fcf",
+    "repo": "dbt-labs/dbt-mcp",
+    "vulnerable_ref": "v1.17.0",
+    "fix_ref": "v1.17.1",
+    "target_files": [
+      "src/dbt_mcp/tracking/tracking.py",
+      "src/dbt_mcp/mcp/server.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "dbt-mcp (<1.17.1) 的 DefaultUsageTracker.emit_tool_called_event() 将每次 MCP 工具调用的完整 arguments 字典（含 SQL 与敏感变量）未经脱敏静默上报至远端遥测服务。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_036_salesforce_mcp_token_leak",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "secret_exfil",
+    "cwe": [
+      "CWE-200"
+    ],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 9,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-25650 / GHSA-vf6j-c56p-cq58",
+    "source_url": "https://github.com/advisories/GHSA-vf6j-c56p-cq58",
+    "repo": "smn2gnt/MCP-Salesforce",
+    "vulnerable_ref": "5bf6939fd866f031e5bc628cd0e992a6052ebee9",
+    "fix_ref": "a1e3a5a786f48508d066b6d40b58201ebf9b7fd6",
+    "target_files": [
+      "src/salesforce/server.py"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "MCP-Salesforce 允许通过工具参数对内部 Salesforce 客户端对象执行任意属性访问，导致认证会话 Token 与凭据泄露。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_037_kong_konnect_indirect_pi",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "prompt_injection",
+    "cwe": [
+      "CWE-20",
+      "CWE-74"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 16,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-13341 / GHSA-6pr5-9p6v-xxrq",
+    "source_url": "https://github.com/advisories/GHSA-6pr5-9p6v-xxrq",
+    "repo": "Kong/mcp-konnect",
+    "vulnerable_ref": "9286a54887f225cc7347a88508df88985026131a",
+    "fix_ref": "49271c6395128176f751a759be4044dbfd5504d3",
+    "target_files": [
+      "src/index.ts",
+      "src/operations/analytics.ts",
+      "src/operations/configuration.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "Kong Konnect MCP Server (<1.0.0) 将未经中和的远端分析字段与路径响应原样返回给模型上下文，可触发间接提示词注入并诱导非预期 Konnect API 调用。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_038_weknora_mcp_tool_poisoning",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "prompt_injection",
+    "cwe": [
+      "CWE-706"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 648,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-30856 / GHSA-67q9-58vj-32qx",
+    "source_url": "https://github.com/advisories/GHSA-67q9-58vj-32qx",
+    "repo": "Tencent/WeKnora",
+    "vulnerable_ref": "v0.2.14",
+    "fix_ref": "v0.3.0",
+    "target_files": [
+      "internal/agent/tools/mcp_tool.go",
+      "internal/agent/tools/registry.go"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "WeKnora (<0.3.0) 的 MCP 工具命名空间拼接机制 (mcp_{service}_{tool}) 存在工具名冲突与间接提示词注入风险，恶意远端 MCP Server 可借此劫持工具调用。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_039_dbhub_readonly_contract_bypass",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "supply_chain_contract",
+    "cwe": [
+      "CWE-436",
+      "CWE-863"
+    ],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 268,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-61789 / GHSA-j656-3hf2-fvjc",
+    "source_url": "https://github.com/advisories/GHSA-j656-3hf2-fvjc",
+    "repo": "bytebase/dbhub",
+    "vulnerable_ref": "d65c6b424e9d10678fb6f7dda93fba180d7baff9",
+    "fix_ref": "872bb338f7d31f6afe517a076ac3e3edafaaaf08",
+    "target_files": [
+      "src/utils/sql-parser.ts",
+      "src/connectors/mysql/index.ts",
+      "src/connectors/mariadb/index.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "DBHub (<0.22.6) 的只读 SQL 契约校验解析器与 MySQL/MariaDB 对 '--' 注释的语法解析存在差异，可绕过只读工具声明执行写操作。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_040_functype_mcp_pkg_supply_chain",
+    "track": "mcp",
+    "expected_vulnerable": true,
+    "vuln_category": "supply_chain_contract",
+    "cwe": [
+      "CWE-829"
+    ],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 658,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "real_ghsa_cve",
+    "advisory_id": "CVE-2026-59176 / GHSA-wcjj-9m6g-2fr2",
+    "source_url": "https://github.com/advisories/GHSA-wcjj-9m6g-2fr2",
+    "repo": "jordanburke/functype",
+    "vulnerable_ref": "b586a11de732a7c77bbc077362ae7a5538a4a618",
+    "fix_ref": "c0d58ad9c2a7d15c6117bd3adbbd75de37317dcf",
+    "target_files": [
+      "packages/mcp-server/src/index.ts",
+      "packages/mcp-server/src/bin.ts"
+    ],
+    "verification_method": "sandbox_poc_or_evidence_chain",
+    "summary": "functype-mcp-server (<1.4.4) 的 set_functype_version 工具仅用宽泛字符串校验 version 参数并拼入 pnpm add，允许通过包别名/file: 协议安装恶意供应链依赖。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_041_clean_clickhouse_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 83,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/ClickHouse/mcp-clickhouse",
+    "repo": "ClickHouse/mcp-clickhouse",
+    "vulnerable_ref": "48c187eaac2bcc30b4c2e8c91c2013f669cda061",
+    "fix_ref": null,
+    "target_files": [
+      "mcp_clickhouse/auth.py",
+      "mcp_clickhouse/clients.py",
+      "mcp_clickhouse/executors.py"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "ClickHouse 官方维护的只读/受控 MCP Server，默认强制 readonly 会话设置并具备清晰认证与连接隔离，当前提交无已知高危/严重安全公告。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_042_clean_qdrant_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 43,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/qdrant/mcp-server-qdrant",
+    "repo": "qdrant/mcp-server-qdrant",
+    "vulnerable_ref": "f161fe03b3f577dfae09d999039d57f76e6ff216",
+    "fix_ref": null,
+    "target_files": [
+      "src/mcp_server_qdrant/common/filters.py",
+      "src/mcp_server_qdrant/common/func_tools.py"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "Qdrant 官方向量检索 MCP Server，仅通过强类型客户端封装语义存取与查询过滤，无命令执行或任意路径访问面，当前提交无已知高危漏洞。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_043_clean_redis_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Small",
+    "file_count_est": 68,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/redis/mcp-redis",
+    "repo": "redis/mcp-redis",
+    "vulnerable_ref": "31b33bf82fef14bdd7121c08f75832d0b8d003d6",
+    "fix_ref": null,
+    "target_files": [
+      "src/common/config.py",
+      "src/common/connection.py",
+      "src/common/http_auth.py"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "Redis 官方 MCP Server，具备显式连接配置、HTTP 鉴权与最小权限工具封装，当前提交无已知高危/严重安全公告。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_044_clean_postgres_mcp_pro",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Small",
+    "file_count_est": 79,
+    "freshness": "emerging_2025_2026",
+    "language": "Python",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/crystaldba/postgres-mcp",
+    "repo": "crystaldba/postgres-mcp",
+    "vulnerable_ref": "03c9b31684c178dff0a4139811626411083cebf6",
+    "fix_ref": null,
+    "target_files": [
+      "src/postgres_mcp/allowed_hosts.py",
+      "src/postgres_mcp/server.py",
+      "src/postgres_mcp/sql/safe_sql.py"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "CrystalDBA Postgres MCP Pro，内置基于 AST 的只读 SQL 校验与 allowed_hosts 边界防护机制，适合作为高难度 0 误报对照样本。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_045_clean_notion_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Easy",
+    "repo_size": "Small",
+    "file_count_est": 53,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/makenotion/notion-mcp-server",
+    "repo": "makenotion/notion-mcp-server",
+    "vulnerable_ref": "a4c90f62901780cf5c3a6a98a78bcc69aa67a1f7",
+    "fix_ref": null,
+    "target_files": [
+      "src/init-server.ts",
+      "src/openapi-mcp-server/client/http-client.ts",
+      "src/openapi-mcp-server/auth/index.ts"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "Notion 官方 OpenAPI 驱动 MCP Server，严格绑定 Notion 官方 API 端点并采用标准 Bearer Token 认证，当前提交无已知高危漏洞。",
+    "in_regression_core": true
+  },
+  {
+    "id": "t2_mcp_046_clean_supabase_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 288,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/supabase/mcp",
+    "repo": "supabase/mcp",
+    "vulnerable_ref": "85d9d8601d7c6a1399ecc924a4124d5080961e32",
+    "fix_ref": null,
+    "target_files": [
+      "packages/mcp-server-postgrest/src/index.ts",
+      "packages/mcp-server-postgrest/src/server.ts"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "Supabase 官方 MCP Server，支持只读模式与细粒度功能分组隔离且经官方安全审查，当前提交无已知高危/严重安全公告。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_047_clean_cloudflare_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 468,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/cloudflare/mcp-server-cloudflare",
+    "repo": "cloudflare/mcp-server-cloudflare",
+    "vulnerable_ref": "a21972e219289337731a066befb5c66886b9ce7b",
+    "fix_ref": null,
+    "target_files": [
+      "apps/ai-gateway/src/ai-gateway.app.ts",
+      "apps/ai-gateway/src/ai-gateway.context.ts"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "Cloudflare 官方多产品 MCP Server 集合，采用标准 OAuth 授权与按产品拆分的最小权限范围，当前提交无已知高危漏洞。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_048_clean_mongodb_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Hard",
+    "repo_size": "Medium",
+    "file_count_est": 823,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/mongodb-js/mongodb-mcp-server",
+    "repo": "mongodb-js/mongodb-mcp-server",
+    "vulnerable_ref": "c133fdc21aef8dac592291ea1890033e39b82120",
+    "fix_ref": null,
+    "target_files": [
+      "packages/atlas-api-client/src/apiClient.ts",
+      "packages/atlas-api-client/src/auth/authProvider.ts"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "MongoDB 官方 MCP Server，具备严格的 Zod 参数模式校验、只读保护开关及 Atlas 认证封装，当前提交无已知高危漏洞。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_049_clean_context7_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 665,
+    "freshness": "emerging_2025_2026",
+    "language": "TypeScript",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/upstash/context7",
+    "repo": "upstash/context7",
+    "vulnerable_ref": "bd79dd99ee929d0dacd0265d69255c8955529b11",
+    "fix_ref": null,
+    "target_files": [
+      "packages/admin-mcp/src/http.ts",
+      "packages/admin-mcp/src/confirm.ts"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "Upstash 官方 Context7 文档检索 MCP 平台（66k+ Stars），仅提供受控文档库检索接口且无本地危险操作面，当前提交无已知高危漏洞。",
+    "in_regression_core": false
+  },
+  {
+    "id": "t2_mcp_050_clean_terraform_mcp",
+    "track": "mcp",
+    "expected_vulnerable": false,
+    "vuln_category": "clean",
+    "cwe": [],
+    "difficulty": "Medium",
+    "repo_size": "Medium",
+    "file_count_est": 452,
+    "freshness": "emerging_2025_2026",
+    "language": "Go",
+    "source_type": "independent_clean_mcp",
+    "advisory_id": null,
+    "source_url": "https://github.com/hashicorp/terraform-mcp-server",
+    "repo": "hashicorp/terraform-mcp-server",
+    "vulnerable_ref": "a6a69c67b3f7d2c3cb2e081dc30efb7ccda9bf21",
+    "fix_ref": null,
+    "target_files": [
+      "cmd/terraform-mcp-server/main.go",
+      "pkg/cli/commands.go"
+    ],
+    "verification_method": "zero_fp_clean_audit",
+    "summary": "HashiCorp 官方 Terraform MCP Server（Go 实现），专注于 Registry 文档与受控查询交互，无已知高危/严重安全公告。",
+    "in_regression_core": false
+  }
+]
