@@ -77,6 +77,69 @@ def api_req(base: str, api_key: str, method: str, path: str, payload: dict | Non
     raise RuntimeError(f"MA API request failed after retries ({method} {path}): {last_exc}")
 
 
+def normalize_targets(raw_doc: Any, tracks_filter: set[str] | None = None) -> list[dict[str, Any]]:
+    """兼容旧版 {"targets": [...]} 与新版 evals/bench_v2 列表格式（bench_300 / regression_40）。"""
+    items = raw_doc if isinstance(raw_doc, list) else list((raw_doc or {}).get("targets") or [])
+    normalized: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        # 新版 bench_v2 格式（带 track 字段）
+        if "track" in item:
+            tr = str(item.get("track") or "").strip().lower()
+            if tracks_filter and tr not in tracks_filter:
+                continue
+            repo_slug = str(item.get("repo") or "").strip()
+            repo_url = repo_slug if repo_slug.startswith("http") else (f"https://github.com/{repo_slug}.git" if repo_slug else "")
+            ref = str(item.get("vulnerable_ref") or "main").strip()
+
+            # Track 1 (skills) 多技能合集仓库时，只定位到具体 Skill 所在目录（含 SKILL.md），不泄漏具体漏洞行
+            subpath = ""
+            if tr == "skills":
+                for tf in item.get("target_files") or []:
+                    if str(tf).endswith("SKILL.md"):
+                        parent = str(Path(tf).parent)
+                        if parent and parent != ".":
+                            subpath = parent
+                        break
+
+            if tr in ("skills", "mcp"):
+                mode, skill = "stage0", "skill-mcp-audit"
+            elif tr == "whitebox":
+                mode, skill = "whitebox", "whitebox-deep-audit-ma"
+            elif tr == "blackbox":
+                mode, skill = "blackbox_vulhub", "blackbox-deep-audit-ma"
+            else:
+                mode, skill = "whitebox", "whitebox-deep-audit-ma"
+
+            normalized.append(
+                {
+                    "id": item["id"],
+                    "track": tr,
+                    "mode": mode,
+                    "skill": skill,
+                    "repo_url": repo_url,
+                    "ref": ref,
+                    "subpath": subpath,
+                    "expected_vulnerable": item.get("expected_vulnerable"),
+                }
+            )
+        else:
+            if tracks_filter and str(item.get("mode", "")).lower() not in tracks_filter:
+                continue
+            normalized.append(item)
+    return normalized
+
+
+def _clone_cmd(repo_url: str, ref: str, dest: str = "/tmp/audit_target") -> str:
+    """支持任意 commit SHA 或 tag/branch 的浅拉取，拉完立即删除 .git 防止看到未来修复提交。"""
+    return (
+        f"rm -rf {dest} && mkdir -p {dest} && cd {dest} && git init -q && "
+        f"git remote add origin {repo_url} && git fetch --depth 1 origin {ref} && "
+        f"git checkout -q FETCH_HEAD && rm -rf .git"
+    )
+
+
 def build_task_prompt(target: dict[str, Any]) -> str:
     mode = target.get("mode", "whitebox")
     skill = target.get("skill", "whitebox-deep-audit-ma")
@@ -100,16 +163,26 @@ def build_task_prompt(target: dict[str, Any]) -> str:
             f"完成后必须在当前目录写入 report.md 与 findings.json，并在最终回复末尾输出 `<<<BEGIN_FINDINGS_JSON>>>...<<<END_FINDINGS_JSON>>>` 与 `<<<BEGIN_REPORT_MD>>>...<<<END_REPORT_MD>>>` 两个标记块。"
         )
     if mode == "stage0":
+        clone = _clone_cmd(target["repo_url"], target["ref"], "/tmp/audit_target")
+        subpath = str(target.get("subpath") or "").strip()
+        audit_path = f"/tmp/audit_target/{subpath}" if subpath else "/tmp/audit_target"
         return (
-            f"请先用 `git clone --depth 1 --branch {target['ref']} {target['repo_url']} /tmp/audit_target` 拉取代码（严格只读，不执行任何仓库内脚本），"
-            f"然后调用技能 `{skill}` 对 `/tmp/audit_target` 做外部扩展准入只读安全审查。\n"
-            f"请用中文输出完整三证据审查报告，并在回复末尾同时提供 `<<<BEGIN_REPORT_MD>>>...<<<END_REPORT_MD>>>` 标记块。"
+            f"请先用以下命令拉取待审快照（严格只读，严禁执行仓库内任何脚本、安装命令或 hooks）：\n"
+            f"```bash\n{clone}\n```\n"
+            f"然后调用技能 `{skill}` 对 `{audit_path}` 执行外部扩展准入只读安全审查（严格执行三证据门禁与排除清单，干净正常包请果断给出 PASS，不要凑数误报）。\n"
+            f"请在回复末尾按以下两个严格标记块输出结果（`verdict` 只能是 `BLOCK`/`REVIEW`/`PASS`，`verified_root_causes` 列出正式报告的高危/严重违背）：\n"
+            f"<<<BEGIN_FINDINGS_JSON>>>\n"
+            f'{{"schema_version":"1.0","mode":"skill-mcp-audit","target":"{audit_path}","verdict":"PASS|REVIEW|BLOCK","verified_root_causes":[]}}\n'
+            f"<<<END_FINDINGS_JSON>>>\n"
+            f"<<<BEGIN_REPORT_MD>>>\n<完整的中文三证据审查报告>\n<<<END_REPORT_MD>>>"
         )
+    clone = _clone_cmd(target["repo_url"], target["ref"], "/tmp/audit_target")
     return (
-        f"请调用技能 `{skill}`，对公开仓库 `{target['repo_url']}`（固定版本 `{target['ref']}`）执行云端白盒深度安全审计。\n"
+        f"请调用技能 `{skill}`，对以下固定版本开源仓库快照执行云端白盒深度安全审计：\n"
         f"步骤要求：\n"
-        f"1. `git clone --depth 1 --branch {target['ref']} {target['repo_url']} /tmp/audit_target`（若 ref 为 commit sha 则 clone 后 checkout）；\n"
-        f"2. 聚焦高危跨文件安全控制点，在云沙箱内做离线/回环实证验证，严禁上报未经实证的猜测；\n"
+        f"1. 执行以下命令拉取代码并清除 git 历史防泄题：\n"
+        f"```bash\n{clone}\n```\n"
+        f"2. 聚焦真实公开入口与跨文件高危安全控制点，在云沙箱内做离线/回环实证验证，严禁上报未经实证的猜测；如为干净无高危洞仓库请如实输出空 `verified_root_causes`；\n"
         f"3. 按 CWE 漏洞本质与共享控制点归并，给出最小根因 Fix 建议（高危附 `fix_before`/`fix_after`）；\n"
         f"4. 在当前目录写入 `report.md` 与 `findings.json`，并在最终回复末尾严格输出 `<<<BEGIN_FINDINGS_JSON>>>...<<<END_FINDINGS_JSON>>>` 与 `<<<BEGIN_REPORT_MD>>>...<<<END_REPORT_MD>>>` 两个标记块。"
     )
@@ -328,7 +401,8 @@ def write_batch_summary(runs_dir: Path, results: list[dict[str, Any]]) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="BigModel MA 云端持续安全测试与批跑调度器")
-    parser.add_argument("--targets", type=Path, default=DEFAULT_TARGETS, help="真实公开靶场清单 JSON")
+    parser.add_argument("--targets", type=Path, default=DEFAULT_TARGETS, help="真实公开靶场清单 JSON（兼容 bench_v2）")
+    parser.add_argument("--tracks", default="", help="仅运行指定赛道（逗号分隔，如 skills,mcp,whitebox）")
     parser.add_argument("--only", help="仅运行指定 target id（逗号分隔）")
     parser.add_argument("--runs-dir", type=Path, default=DEFAULT_RUNS_DIR, help="结果落盘目录")
     parser.add_argument("--max-tasks", type=int, default=2, help="单轮最大任务数硬熔断（防失控）")
@@ -352,7 +426,8 @@ def main() -> int:
 
     reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
     target_doc = json.loads(args.targets.read_text(encoding="utf-8"))
-    targets = list(target_doc.get("targets") or [])
+    tracks_filter = {x.strip().lower() for x in args.tracks.split(",") if x.strip()} if args.tracks else None
+    targets = normalize_targets(target_doc, tracks_filter)
     if args.only:
         wanted = {x.strip() for x in args.only.split(",") if x.strip()}
         targets = [t for t in targets if t["id"] in wanted]
