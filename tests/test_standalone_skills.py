@@ -96,11 +96,28 @@ class StandaloneSkillsTests(unittest.TestCase):
         )
         self.assertEqual(setup.returncode, 0, setup.stderr)
 
-        dry = self._run_py(run_script, ["--target", str(target_repo), "--env-file", str(env_file), "--dry-run"])
+        dry = self._run_py(
+            run_script,
+            [
+                "--target", str(target_repo),
+                "--env-file", str(env_file),
+                "--scope-mode", "diff",
+                "--diff-base", "origin/main",
+                "--skills", "fastapi,idor",
+                "--effort-models", "glm-5.3-flash,glm-5.3,glm-5.4",
+                "--dedupe-model", "glm-5.3-flash",
+                "--fail-on", "high",
+                "--dry-run",
+            ],
+        )
         self.assertEqual(dry.returncode, 0, dry.stderr)
         plan = json.loads(dry.stdout)
         self.assertEqual(plan["status"], "dry-run-ok")
         self.assertTrue(plan["telemetry_disabled"])
+        self.assertEqual(plan["cache_block_tokens"], "64")
+        self.assertIn("openai/glm-5.3-flash", plan["effort_models"])
+        self.assertIn("--skills", plan["strix_args_preview"])
+        self.assertIn("--diff-base", plan["strix_args_preview"])
         self.assertTrue(plan["prereqs"]["bundled_strix_source"].endswith("strix"))
 
     def test_03_blackbox_minimal_4_items_and_standalone(self) -> None:
@@ -136,8 +153,12 @@ class StandaloneSkillsTests(unittest.TestCase):
             run_script,
             [
                 "--target", "https://staging.example.internal",
+                "--api-spec", "./openapi.yaml",
                 "--scope-file", str(scope_file),
                 "--authorized",
+                "--skills", "api_spec_testing,idor",
+                "--effort-models", "glm-5.3-flash,glm-5.3,glm-5.4",
+                "--action-approvals",
                 "--max-budget", "6",
                 "--env-file", str(env_file),
                 "--dry-run",
@@ -147,6 +168,9 @@ class StandaloneSkillsTests(unittest.TestCase):
         plan = json.loads(dry.stdout)
         self.assertEqual(plan["status"], "dry-run-ok")
         self.assertTrue(plan["telemetry_disabled"])
+        self.assertEqual(plan["cache_block_tokens"], "64")
+        self.assertTrue(plan["action_approvals"])
+        self.assertIn("./openapi.yaml", plan["strix_args_preview"])
 
     def test_04_install_script_offline_copy_single_skill(self) -> None:
         install_sh = REPO_ROOT / "install.sh"

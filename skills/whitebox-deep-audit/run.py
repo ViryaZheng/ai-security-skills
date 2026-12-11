@@ -96,7 +96,12 @@ def validate_unified_env(config: dict[str, str]) -> list[str]:
     return missing
 
 
-def build_engine_env(config: dict[str, str]) -> dict[str, str]:
+def build_engine_env(
+    config: dict[str, str],
+    *,
+    effort_models: str = "",
+    dedupe_model: str = "",
+) -> dict[str, str]:
     env = os.environ.copy()
     model = config["AUDIT_MODEL"].strip()
     if "/" not in model:
@@ -105,11 +110,22 @@ def build_engine_env(config: dict[str, str]) -> dict[str, str]:
     env["LLM_API_BASE"] = config["AUDIT_API_BASE"].strip()
     env["LLM_API_KEY"] = config["AUDIT_API_KEY"].strip()
     env["STRIX_REASONING_EFFORT"] = config.get("AUDIT_REASONING_EFFORT", "high").strip()
+    # GLM 缓存块大小 64（Strix 原生支持）+ 强制零遥测
+    env["STRIX_CACHE_BLOCK_TOKENS"] = config.get("AUDIT_CACHE_BLOCK_TOKENS", "64").strip()
     env["STRIX_TELEMETRY"] = "false"
     env["DO_NOT_TRACK"] = "1"
     env["STRIX_LLM_INPUT_COST_PER_MTOK"] = config.get("AUDIT_INPUT_COST_PER_MTOK", "1.00").strip()
     env["STRIX_LLM_OUTPUT_COST_PER_MTOK"] = config.get("AUDIT_OUTPUT_COST_PER_MTOK", "3.20").strip()
     env["STRIX_LLM_CACHED_INPUT_COST_PER_MTOK"] = config.get("AUDIT_CACHED_COST_PER_MTOK", "0.20").strip()
+
+    eff = (effort_models or config.get("AUDIT_EFFORT_MODELS", "")).strip()
+    if eff:
+        norm = [m.strip() if "/" in m.strip() else f"openai/{m.strip()}" for m in eff.split(",") if m.strip()]
+        if norm:
+            env["STRIX_EFFORT_LLMS"] = ",".join(norm)
+    dedupe = (dedupe_model or config.get("AUDIT_DEDUPE_MODEL", "")).strip()
+    if dedupe:
+        env["STRIX_DEDUPE_MODEL"] = dedupe if "/" in dedupe else f"openai/{dedupe}"
     if config.get("AUDIT_SANDBOX_IMAGE"):
         env["STRIX_IMAGE"] = config["AUDIT_SANDBOX_IMAGE"].strip()
     return env
@@ -407,24 +423,46 @@ def main() -> int:
     parser.add_argument("--test-connection", action="store_true")
     parser.add_argument("--pip-index-url", default=os.environ.get("PIP_INDEX_URL", ""), help="自动安装 ./strix 依赖时使用的内网/镜像 PyPI 地址")
     parser.add_argument("--target", help="本地代码仓库目录")
+    parser.add_argument("--extra-target", action="append", default=[], help="附加目标（如已授权测试 URL 实现灰盒联审，或 OpenAPI/Swagger 文件）")
     parser.add_argument("--scan-mode", choices=["quick", "standard", "deep"], default="deep")
     parser.add_argument("--scope-mode", choices=["auto", "diff", "full"], default="full")
+    parser.add_argument("--diff-base", default="", help="diff 范围对比基准（如 origin/main、HEAD~1）")
+    parser.add_argument("--skills", default="", help="定向加载的 Strix 内置技能（逗号分隔，如 springboot,authentication_jwt,idor）")
+    parser.add_argument("--skills-dir", action="append", default=[], help="附加/覆盖自定义 Strix 技能目录")
+    parser.add_argument("--workspace-file", action="append", default=[], help="安全投递到沙盒 /workspace 的参考文件（如 ./policy.md:policy.md）")
+    parser.add_argument("--fail-on", choices=["critical", "high", "medium", "low", "info"], default="", help="CI 退出闸门级别")
+    parser.add_argument("--effort-models", default="", help="GLM 多档分层模型（低到高，逗号分隔，如 glm-5.3-flash,glm-5.3,glm-5.4）")
+    parser.add_argument("--dedupe-model", default="", help="漏洞去重专用轻量模型（如 glm-5.3-flash）")
+    parser.add_argument("--resume", default="", help="断点续扫：传入上次的 strix run 名称")
+    parser.add_argument("--resume-work-dir", type=Path, default=None, help="断点续扫时上次的 _engine_work 目录")
+    parser.add_argument("--view", nargs="?", const="__LATEST__", default=None, help="启动 Strix 本地离线 Web 看板查看结果")
     parser.add_argument("--max-budget", type=float, default=None)
     parser.add_argument("--max-turns", type=int, default=120)
     parser.add_argument("--output-root", type=Path, default=Path.cwd() / "audit_runs")
     parser.add_argument("--env-file", type=Path, default=None)
     parser.add_argument("--ingest-raw-dir", type=Path, default=None)
+    parser.add_argument("--instruction", default="", help="本次审计的单行补充要求")
     parser.add_argument("--instructions-file", type=Path, default=None)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
     if args.setup:
         return run_setup_env(args)
-    if not args.target:
-        parser.error("请指定 --target <本地代码目录>（或使用 --setup 配环境）")
+    if args.view is not None:
+        cfg = load_unified_env(args.env_file)
+        engine_cmd, _, extra_env = ensure_strix_installed(cfg.get("AUDIT_ENGINE_BIN", "strix"), args.pip_index_url)
+        if not engine_cmd:
+            print("❌ 未找到 Strix 引擎。", file=sys.stderr)
+            return 2
+        env = os.environ.copy()
+        env.update(extra_env)
+        view_cmd = [*engine_cmd, "view"] if args.view == "__LATEST__" else [*engine_cmd, "view", args.view]
+        return subprocess.run(view_cmd, env=env).returncode
+    if not args.resume and not args.target:
+        parser.error("请指定 --target <本地代码目录>（或使用 --setup / --resume / --view）")
 
-    target_path = Path(args.target).expanduser().resolve()
-    if not target_path.is_dir():
+    target_path = Path(args.target).expanduser().resolve() if args.target else None
+    if target_path is not None and not target_path.is_dir():
         print(f"❌ 目标必须是存在的本地代码目录：{args.target}", file=sys.stderr)
         return 2
 
@@ -433,7 +471,7 @@ def main() -> int:
     if args.ingest_raw_dir:
         raw_findings, run_meta = parse_engine_findings(args.ingest_raw_dir)
         root_causes, dropped = collapse_by_cwe_root_cause(raw_findings)
-        artifacts = write_unified_artifacts(output_dir=out_dir, target=str(target_path), run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=args.max_budget or DEFAULT_MAX_BUDGET_USD)
+        artifacts = write_unified_artifacts(output_dir=out_dir, target=str(target_path or args.ingest_raw_dir), run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=args.max_budget or DEFAULT_MAX_BUDGET_USD)
         print(json.dumps({"status": "ok", "mode": "whitebox-deep-audit", "run_id": run_id, "verified_root_causes": len(root_causes), "dropped_unverified": len(dropped), "report_path": str(artifacts["report"]), "findings_path": str(artifacts["findings"])}, ensure_ascii=False, indent=2))
         return 0
 
@@ -451,15 +489,46 @@ def main() -> int:
 
     docker_ok, docker_ver = check_docker()
     engine_bin = cfg.get("AUDIT_ENGINE_BIN", "strix")
-    engine_env = build_engine_env(cfg)
+    engine_env = build_engine_env(cfg, effort_models=args.effort_models, dedupe_model=args.dedupe_model)
+
+    def _build_strix_args(directive_file: Path | None) -> list[str]:
+        strix_args = ["-n", "--scan-mode", args.scan_mode, "--max-budget", f"{budget:.2f}", "--max-turns", str(args.max_turns)]
+        if args.resume:
+            strix_args.extend(["--resume", args.resume])
+        else:
+            strix_args.extend(["--target", str(target_path), "--scope-mode", args.scope_mode])
+            for extra_t in args.extra_target:
+                strix_args.extend(["--target", extra_t])
+            if args.diff_base:
+                strix_args.extend(["--diff-base", args.diff_base])
+        if args.skills:
+            strix_args.extend(["--skills", args.skills])
+        for sdir in args.skills_dir:
+            strix_args.extend(["--skills-dir", sdir])
+        for wf in args.workspace_file:
+            strix_args.extend(["--workspace-file", wf])
+        if args.fail_on:
+            strix_args.extend(["--fail-on", args.fail_on])
+        if directive_file is not None:
+            strix_args.extend(["--instruction-file", str(directive_file)])
+        return strix_args
 
     if args.dry_run:
         engine_cmd, engine_resolved, _ = find_strix_cmd(engine_bin)
         print(json.dumps({
-            "status": "dry-run-ok", "mode": "whitebox-deep-audit", "target": str(target_path),
-            "scan_mode": args.scan_mode, "scope_mode": args.scope_mode, "max_budget_usd": budget,
+            "status": "dry-run-ok", "mode": "whitebox-deep-audit",
+            "target": str(target_path) if target_path else f"resume:{args.resume}",
+            "extra_targets": args.extra_target, "scan_mode": args.scan_mode,
+            "scope_mode": args.scope_mode, "diff_base": args.diff_base,
+            "skills": args.skills, "workspace_files": args.workspace_file,
+            "fail_on": args.fail_on, "max_budget_usd": budget,
             "telemetry_disabled": engine_env.get("STRIX_TELEMETRY") == "false",
-            "model": engine_env.get("STRIX_LLM"), "api_base": engine_env.get("LLM_API_BASE"),
+            "cache_block_tokens": engine_env.get("STRIX_CACHE_BLOCK_TOKENS"),
+            "model": engine_env.get("STRIX_LLM"),
+            "effort_models": engine_env.get("STRIX_EFFORT_LLMS", ""),
+            "dedupe_model": engine_env.get("STRIX_DEDUPE_MODEL", ""),
+            "api_base": engine_env.get("LLM_API_BASE"),
+            "strix_args_preview": _build_strix_args(None),
             "prereqs": {"docker_ready": docker_ok, "docker_version": docker_ver, "strix_ready": bool(engine_cmd), "strix_resolved": engine_resolved, "bundled_strix_source": str(BUNDLED_STRIX_DIR)},
             "output_dir": str(out_dir),
         }, ensure_ascii=False, indent=2))
@@ -479,21 +548,27 @@ def main() -> int:
         return 2
 
     engine_env.update(extra_env)
-    work_dir = out_dir / "_engine_work"
+    work_dir = args.resume_work_dir if (args.resume and args.resume_work_dir) else (out_dir / "_engine_work")
     work_dir.mkdir(parents=True, exist_ok=True)
     directive_text = WHITEBOX_DIRECTIVE
+    extra_parts = []
+    if args.instruction.strip():
+        extra_parts.append(args.instruction.strip())
     if args.instructions_file:
-        extra = args.instructions_file.read_text(encoding="utf-8").strip()
-        if extra:
-            directive_text += f"\n\n---\n\n## 补充要求\n\n{extra}\n"
+        file_extra = args.instructions_file.read_text(encoding="utf-8").strip()
+        if file_extra:
+            extra_parts.append(file_extra)
+    if extra_parts:
+        directive_text += "\n\n---\n\n## 补充要求\n\n" + "\n\n".join(extra_parts) + "\n"
     directive_file = work_dir / "directive.md"
     directive_file.write_text(directive_text, encoding="utf-8")
 
-    cmd = [*engine_cmd, "-n", "--target", str(target_path), "--scan-mode", args.scan_mode, "--scope-mode", args.scope_mode, "--max-budget", f"{budget:.2f}", "--max-turns", str(args.max_turns), "--instruction-file", str(directive_file)]
+    cmd = [*engine_cmd, *_build_strix_args(directive_file)]
     before = {p.name for p in (work_dir / "strix_runs").iterdir()} if (work_dir / "strix_runs").is_dir() else set()
 
-    print(f"🚀 启动白盒深度审计 | 目标：{target_path} | 档位：{args.scan_mode} | 预算上限：${budget:.2f}")
+    print(f"🚀 启动白盒深度审计 | 目标：{target_path or args.resume} | 档位：{args.scan_mode} | 预算上限：${budget:.2f}")
     engine_log = out_dir / "engine.log"
+    out_dir.mkdir(parents=True, exist_ok=True)
     with engine_log.open("w", encoding="utf-8") as log_fp:
         proc = subprocess.run(cmd, cwd=work_dir, env=engine_env, stdout=log_fp, stderr=subprocess.STDOUT)
     if proc.returncode not in (0, 2):
@@ -503,8 +578,10 @@ def main() -> int:
     latest_run = find_latest_engine_run(work_dir, before)
     raw_findings, run_meta = parse_engine_findings(latest_run) if latest_run else ([], {})
     root_causes, dropped = collapse_by_cwe_root_cause(raw_findings)
-    artifacts = write_unified_artifacts(output_dir=out_dir, target=str(target_path), run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=budget)
+    artifacts = write_unified_artifacts(output_dir=out_dir, target=str(target_path or args.resume), run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=budget)
     print(f"✅ 白盒深度审计完成！实证 CWE 根因：{len(root_causes)} 个（已过滤未验证噪声 {len(dropped)} 条）")
+    if latest_run:
+        print(f"📁 Strix 原始运行目录：{latest_run}（断点续扫可用 --resume {latest_run.name} --resume-work-dir {work_dir}）")
     print(f"📄 中文根因报告：{artifacts['report']}")
     return 0
 
