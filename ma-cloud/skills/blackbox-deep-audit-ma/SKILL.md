@@ -1,6 +1,7 @@
 ---
 name: blackbox-deep-audit-ma
-description: 阶段 4（MA 云原生版）｜授权黑盒深度审计。在 BigModel Managed Agents 云端隔离 Linux 沙箱中，严格校验显式授权白名单（allowed_hosts）与非破坏性约束后，对授权测试/预发环境执行黑盒安全验证，强制沙盒实证 + 抓 CWE 漏洞本质，全中文输出 report.md 与结构化 findings.json。
+description: 在 BigModel Managed Agents 云端隔离 Linux 沙箱中对已获显式授权的测试/预发环境或 API 网关执行非破坏性黑盒深度安全审计，输出经过实证的 CWE 根因暴露面与中文修复建议（report.md + findings.json）。当用户在 MA 云端提供授权白名单（allowed_hosts）要求做黑盒渗透验证或暴露面巡检时使用。不用于纯源码审查（用 whitebox-deep-audit-ma 或 security-review），严禁用于任何未授权目标。
+compatibility: Runs inside BigModel Managed Agents cloud Linux sandbox (Python 3.12, curl/bash).
 ---
 
 # 授权黑盒深度审计·云原生版（`blackbox-deep-audit-ma`｜阶段 4）
@@ -17,11 +18,11 @@ description: 阶段 4（MA 云原生版）｜授权黑盒深度审计。在 BigM
 
 ---
 
-## 执行流程
+## 执行清单（按顺序完成）
 
-1. **授权与可达性前置校验**：核对目标主机名严格命中 `allowed_hosts`，用只读请求验证目标环境可达。
-2. **非破坏性黑盒探测与实证（严控命令输出 + 增量落盘）**：聚焦认证鉴权绕过、对象级越权（IDOR/BOLA）、注入、敏感接口裸奔、网关配置错误与业务逻辑缺陷；每条发现保留无害对照组与异常组观测结果。单次 `bash` 输出控制在 100 行以内（用 `head` 截断大响应体防刷屏）；每实证 1 个根因立即追加写入 `/tmp/findings_partial.jsonl`，收尾合并输出 `findings.json` 与 `report.md`。
-3. **落盘双产物并按标记块输出**：在当前工作目录写入 `report.md` 与 `findings.json`，并在最终回复末尾**必须输出以下两个严格标记块**：
+- [ ] **1. 授权与可达性前置校验**：核对目标主机名严格命中任务提供的 `allowed_hosts`；若目标不在白名单内或缺少授权声明，立即中止退出；用只读请求验证目标环境可达。
+- [ ] **2. 契约与非破坏性黑盒实证（严控命令输出 + 增量落盘）**：若提供 OpenAPI/Swagger 文档或专用测试账号，优先按契约端点与认证态分组测试；聚焦认证鉴权绕过、对象级越权（IDOR/BOLA）、注入、敏感接口裸奔、网关配置错误与业务逻辑缺陷；每条发现保留无害对照组与异常组观测结果。单次 `bash` 输出控制在 100 行以内（用 `head` 截断大响应体防刷屏）；每实证 1 个根因立即追加写入 `/tmp/findings_partial.jsonl`，收尾合并输出 `findings.json` 与 `report.md`。
+- [ ] **3. 落盘双产物并按标记块输出**：在当前工作目录写入 `report.md` 与 `findings.json`，并在最终回复末尾**必须输出以下两个严格标记块**：
 
 ````text
 <<<BEGIN_FINDINGS_JSON>>>

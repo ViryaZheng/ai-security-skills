@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
-"""打包并上传 4 个中文安全 Skill 到 BigModel Managed Agents，并创建/更新云端安全审计 Agent。"""
+"""打包并发布/更新 4 个漏扫中文安全 Skill 到 BigModel Managed Agents（专注场景 1：AI 漏洞扫描全链路）。
+
+支持：
+- 首次部署：自动创建 Skills、Environment、Agent；
+- 增量更新（默认 --update）：为已存在的 4 个漏扫 Skill 发布新版本，并将云端 Agent 更新绑定到最新 Skill 版本；
+- 只聚焦漏扫 4 个核心 Skill：
+  1. skill-mcp-audit       （阶段 0｜外部扩展准入审查）
+  2. security-review       （阶段 1/2｜上线前轻量代码安全审查）
+  3. whitebox-deep-audit-ma（阶段 3｜MA 云原生白盒深度审计）
+  4. blackbox-deep-audit-ma（阶段 4｜MA 云原生授权黑盒审计）
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 import mimetypes
 import os
@@ -15,11 +26,13 @@ from pathlib import Path
 
 MA_ENV_PATH = Path.home() / ".config" / "sec-audit" / "ma_env"
 MA_SUITE = Path(__file__).resolve().parents[1]
+REPO_ROOT = MA_SUITE.parent
 DIST_DIR = MA_SUITE / "dist"
 
+# 全部从仓库真源读取（不依赖本机 ~/.agents/skills 外部路径），只聚焦漏扫 4 阶段
 SKILL_SOURCES = [
-    ("skill-mcp-audit", "阶段 0｜外部扩展准入审查", Path.home() / ".agents/skills/skill-mcp-audit/SKILL.md"),
-    ("security-review", "阶段 1/2｜上线前代码安全审查", Path.home() / ".agents/skills/security-review/SKILL.md"),
+    ("skill-mcp-audit", "阶段 0｜外部扩展准入审查", REPO_ROOT / "skills/skill-mcp-audit/SKILL.md"),
+    ("security-review", "阶段 1/2｜上线前代码安全审查", REPO_ROOT / "skills/security-review/SKILL.md"),
     ("whitebox-deep-audit-ma", "阶段 3｜MA 云原生白盒深度审计", MA_SUITE / "skills/whitebox-deep-audit-ma/SKILL.md"),
     ("blackbox-deep-audit-ma", "阶段 4｜MA 云原生授权黑盒审计", MA_SUITE / "skills/blackbox-deep-audit-ma/SKILL.md"),
 ]
@@ -92,26 +105,18 @@ def package_skills() -> list[tuple[str, str, Path]]:
         assert md_path.is_file(), f"Missing SKILL.md: {md_path}"
         zip_path = DIST_DIR / f"{name}.zip"
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-            # 按 MA 标准目录打包：<name>/SKILL.md
             zf.write(md_path, arcname=f"{name}/SKILL.md")
         packaged.append((name, title, zip_path))
         print(f"📦 Packed {zip_path.name} ({zip_path.stat().st_size} bytes)")
     return packaged
 
 
-def upload_skill(base: str, api_key: str, name: str, title: str, md_path: Path, zip_path: Path) -> dict:
-    # 尝试 MA 标准 multipart 上传格式（files[] 传目录文件，若不接受则回退 zip）
-    md_bytes = md_path.read_bytes()
-    attempts = [
-        ({"display_name": title}, [(f"{name}/SKILL.md", "SKILL.md", md_bytes)]),
-        ({"display_title": title}, [(f"{name}/SKILL.md", f"{name}/SKILL.md", md_bytes)]),
-        ({"display_title": title}, [("SKILL.md", "SKILL.md", md_bytes)]),
-    ]
+def _post_multipart_with_fallback(url: str, api_key: str, attempts: list[tuple[dict[str, str], list[tuple[str, str, bytes]]]]) -> dict:
     last_resp = {}
     for fields, files in attempts:
         body, content_type = build_multipart(fields, files)
         req = urllib.request.Request(
-            base + "/v1/skills",
+            url,
             data=body,
             headers=ma_headers(api_key, {"Content-Type": content_type}),
             method="POST",
@@ -122,20 +127,49 @@ def upload_skill(base: str, api_key: str, name: str, title: str, md_path: Path, 
         except urllib.error.HTTPError as exc:
             raw = exc.read().decode("utf-8", errors="replace")
             last_resp = {"http": exc.code, "body": raw}
-    raise RuntimeError(f"Upload failed for {name}: {last_resp}")
+    raise RuntimeError(f"POST {url} failed: {last_resp}")
+
+
+def upload_skill(base: str, api_key: str, name: str, title: str, md_path: Path) -> dict:
+    md_bytes = md_path.read_bytes()
+    attempts = [
+        ({"display_name": title}, [(f"{name}/SKILL.md", "SKILL.md", md_bytes)]),
+        ({"display_title": title}, [(f"{name}/SKILL.md", f"{name}/SKILL.md", md_bytes)]),
+        ({"display_title": title}, [("SKILL.md", "SKILL.md", md_bytes)]),
+    ]
+    return _post_multipart_with_fallback(base + "/v1/skills", api_key, attempts)
+
+
+def publish_skill_version(base: str, api_key: str, skill_id: str, name: str, md_path: Path) -> dict:
+    md_bytes = md_path.read_bytes()
+    attempts = [
+        ({}, [(f"{name}/SKILL.md", "SKILL.md", md_bytes)]),
+        ({}, [(f"{name}/SKILL.md", f"{name}/SKILL.md", md_bytes)]),
+        ({}, [("files[]", f"{name}/SKILL.md", md_bytes)]),
+        ({}, [("SKILL.md", "SKILL.md", md_bytes)]),
+    ]
+    return _post_multipart_with_fallback(f"{base}/v1/skills/{skill_id}/versions", api_key, attempts)
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="部署/更新 MA 云端 4 个漏扫中文安全 Skills")
+    parser.add_argument("--no-update", action="store_true", help="仅创建缺失 Skill，不发布已有 Skill 的新版本")
+    parser.add_argument("--dry-run", action="store_true", help="仅本地打包校验，不调用 MA API")
+    args = parser.parse_args()
+
+    packaged = package_skills()
+    if args.dry_run:
+        print("✅ [dry-run] 本地 4 个漏扫 Skill 打包校验通过，未调用 MA API。")
+        return 0
+
     cfg = load_ma_env()
     api_key = cfg.get("ZHIPUAI_API_KEY", "")
     base = cfg["MA_BASE_URL"]
     if not api_key:
-        print("❌ 缺少 ZHIPUAI_API_KEY", file=sys.stderr)
+        print("❌ 缺少 ZHIPUAI_API_KEY（请配置 ~/.config/sec-audit/ma_env 或环境变量）", file=sys.stderr)
         return 2
 
-    packaged = package_skills()
-
-    # 查询已有自定义 Skills，避免重复创建
+    # 1) 查询已有自定义 Skills
     code, existing = api_json(base, api_key, "GET", "/v1/skills")
     assert code == 200, f"GET /v1/skills failed: {code} {existing}"
     existing_by_name = {
@@ -145,19 +179,24 @@ def main() -> int:
     }
 
     uploaded_skills: list[dict] = []
-    for (name, title, md_path), (_, _, zip_path) in zip(SKILL_SOURCES, packaged):
+    for (name, title, md_path), _ in zip(SKILL_SOURCES, packaged):
         if title in existing_by_name:
             s = existing_by_name[title]
-            print(f"♻️  Skill already exists on MA: {title} -> {s['id']}")
-            uploaded_skills.append({"name": name, "title": title, "id": s["id"], "version": s.get("latest_version_id")})
+            sid = s["id"]
+            if args.no_update:
+                print(f"♻️  Skill already exists on MA (skipped update): {title} -> {sid}")
+                uploaded_skills.append({"name": name, "title": title, "id": sid, "version": s.get("latest_version_id")})
+            else:
+                vres = publish_skill_version(base, api_key, sid, name, md_path)
+                new_ver = vres.get("version") or vres.get("id") or vres.get("latest_version_id") or s.get("latest_version_id")
+                print(f"🔄 Updated Skill version on MA: {title} -> {sid} (version={new_ver})")
+                uploaded_skills.append({"name": name, "title": title, "id": sid, "version": new_ver})
             continue
-        res = upload_skill(base, api_key, name, title, md_path, zip_path)
+        res = upload_skill(base, api_key, name, title, md_path)
         print(f"✅ Uploaded Skill to MA: {title} -> {res.get('id')} (version={res.get('latest_version_id')})")
-        uploaded_skills.append(
-            {"name": name, "title": title, "id": res["id"], "version": res.get("latest_version_id")}
-        )
+        uploaded_skills.append({"name": name, "title": title, "id": res["id"], "version": res.get("latest_version_id")})
 
-    # 1) 确认/创建云端安全审计 Environment
+    # 2) 确认/创建云端安全审计 Environment
     _, envs = api_json(base, api_key, "GET", "/v1/environments")
     env_id = None
     for e in envs.get("data", []):
@@ -173,7 +212,7 @@ def main() -> int:
             "/v1/environments",
             {
                 "name": "sec-audit-cloud-env",
-                "description": "Cloud Linux sandbox for continuous Chinese security audit Skills (Stage 0-4)",
+                "description": "Cloud Linux sandbox for continuous Chinese vulnerability-scanning Skills (Stage 0-4)",
                 "config": {
                     "type": "cloud",
                     "packages": {"type": "packages", "go": [], "apt": [], "gem": [], "npm": [], "pip": [], "cargo": []},
@@ -185,13 +224,12 @@ def main() -> int:
         env_id = eres["id"]
         print(f"✅ Created MA Environment: {env_id}")
 
-    # 2) 确认/创建云端安全审计 Agent（绑定全部 4 个中文安全 Skills + agent_toolset_20260601）
+    # 3) 确认/创建或更新云端漏扫 Agent（只绑定 4 个漏扫中文 Skills）
     _, agents = api_json(base, api_key, "GET", "/v1/agents")
-    agent_id = None
+    existing_agent = None
     for a in agents.get("data", []):
         if a.get("name") == "glm-sec-audit-cloud-agent":
-            agent_id = a["id"]
-            print(f"♻️  Agent already exists: {agent_id}")
+            existing_agent = a
             break
 
     skills_binding = [
@@ -199,18 +237,21 @@ def main() -> int:
         for s in uploaded_skills
     ]
 
-    if not agent_id:
+    system_prompt = (
+        "你是智谱全生命周期云端漏洞扫描与安全审计专家，运行在隔离 Linux 沙箱中。"
+        "你已加载 4 个聚焦漏扫的中文安全技能：skill-mcp-audit（外部扩展准入）、security-review（上线前代码轻量审查）、"
+        "whitebox-deep-audit-ma（白盒深度审计）、blackbox-deep-audit-ma（授权黑盒审计）。"
+        "请严格遵守所调用技能的铁律：必须经过沙盒实证验证（零猜测噪声）、抓 CWE 漏洞本质（按共享控制点归并）、"
+        "严禁把未审完写成安全通过、全字段使用简洁中文输出，并按要求落盘 report.md 与 findings.json 并在回复末尾输出严格标记块。"
+    )
+
+    agent_version = 1
+    if not existing_agent:
         agent_payload = {
             "name": "glm-sec-audit-cloud-agent",
-            "description": "全生命周期中文安全审计云端 Agent（集成阶段 0 skill-mcp-audit、阶段 1/2 security-review、阶段 3 whitebox-deep-audit-ma、阶段 4 blackbox-deep-audit-ma）",
+            "description": "云端全链路漏扫中文安全审计 Agent（专注阶段 0-4：skill-mcp-audit、security-review、whitebox-deep-audit-ma、blackbox-deep-audit-ma）",
             "model": {"id": "glm-5.3", "effort": {"type": "high"}, "speed": "standard"},
-            "system": (
-                "你是智谱全生命周期云端安全审计专家，运行在隔离 Linux 沙箱中。"
-                "你已加载 4 个中文安全技能：skill-mcp-audit（外部扩展准入）、security-review（代码增量审查）、"
-                "whitebox-deep-audit-ma（白盒深度审计）、blackbox-deep-audit-ma（授权黑盒审计）。"
-                "请严格遵守所调用技能的铁律：必须经过沙盒实证验证（零猜测噪声）、抓 CWE 漏洞本质（按共享控制点归并）、"
-                "严禁把未审完写成安全通过、全字段使用简洁中文输出，并按要求落盘 report.md 与 findings.json 并在回复末尾输出严格标记块。"
-            ),
+            "system": system_prompt,
             "tools": [
                 {
                     "type": "agent_toolset_20260601",
@@ -223,12 +264,32 @@ def main() -> int:
         c, ares = api_json(base, api_key, "POST", "/v1/agents", agent_payload)
         assert c in (200, 201), f"Create agent failed: {c} {ares}"
         agent_id = ares["id"]
-        print(f"✅ Created MA Agent: {agent_id}")
+        agent_version = ares.get("version", 1)
+        print(f"✅ Created MA Agent: {agent_id} (v{agent_version})")
+    else:
+        agent_id = existing_agent["id"]
+        agent_version = existing_agent.get("version", 1)
+        if not args.no_update:
+            update_payload = {
+                "version": agent_version,
+                "description": "云端全链路漏扫中文安全审计 Agent（专注阶段 0-4：skill-mcp-audit、security-review、whitebox-deep-audit-ma、blackbox-deep-audit-ma）",
+                "system": system_prompt,
+                "skills": skills_binding,
+            }
+            c, ures = api_json(base, api_key, "POST", f"/v1/agents/{agent_id}", update_payload)
+            if c in (200, 201):
+                agent_version = ures.get("version", agent_version + 1)
+                print(f"🔄 Updated MA Agent: {agent_id} -> v{agent_version} (bound latest 4 vulnerability-scanning skills)")
+            else:
+                raise RuntimeError(f"Update agent failed: {c} {ures}")
+        else:
+            print(f"♻️  Agent already exists (skipped update): {agent_id} (v{agent_version})")
 
     registry = {
         "base_url": base,
         "environment_id": env_id,
         "agent_id": agent_id,
+        "agent_version": agent_version,
         "skills": uploaded_skills,
     }
     reg_path = MA_SUITE / "ma_registry.json"
