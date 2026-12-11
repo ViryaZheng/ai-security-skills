@@ -21,9 +21,9 @@ class MonorepoAndEvalSuiteTests(unittest.TestCase):
             "skills/skill-mcp-audit/SKILL.md",
             "skills/security-review/SKILL.md",
             "skills/whitebox-deep-audit/SKILL.md",
-            "skills/whitebox-deep-audit/ma-cloud/SKILL.md",
+            "ma-cloud/skills/whitebox-deep-audit-ma/SKILL.md",
             "skills/blackbox-deep-audit/SKILL.md",
-            "skills/blackbox-deep-audit/ma-cloud/SKILL.md",
+            "ma-cloud/skills/blackbox-deep-audit-ma/SKILL.md",
         ]
         for rel in expected:
             p = MONO / rel

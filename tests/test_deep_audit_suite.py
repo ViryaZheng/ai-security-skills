@@ -14,8 +14,8 @@ from pathlib import Path
 
 SUITE_ROOT = Path(__file__).resolve().parents[1]
 SETUP_SCRIPT = SUITE_ROOT / "skills" / "glm-env-setup" / "scripts" / "setup_env.py"
-WHITEBOX_SCRIPT = SUITE_ROOT / "skills" / "whitebox-deep-audit" / "scripts" / "run_whitebox_audit.py"
-BLACKBOX_SCRIPT = SUITE_ROOT / "skills" / "blackbox-deep-audit" / "scripts" / "run_blackbox_audit.py"
+WHITEBOX_SCRIPT = SUITE_ROOT / "skills" / "whitebox-deep-audit" / "run.py"
+BLACKBOX_SCRIPT = SUITE_ROOT / "skills" / "blackbox-deep-audit" / "run.py"
 
 
 class DeepAuditSuiteTests(unittest.TestCase):

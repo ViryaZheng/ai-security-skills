@@ -1,0 +1,513 @@
+#!/usr/bin/env python3
+"""白盒深度审计单文件入口（whitebox-deep-audit/run.py）。
+
+大道至简：
+1. 自动检查环境：没装 Strix 时自动用同目录 ./strix 源码安装依赖到 ./strix/.venv；
+2. 自动读取 ~/.config/sec-audit/env（支持 --setup 一键写入，与 glm-env-setup 共用）；
+3. 强制关闭第三方遥测（STRIX_TELEMETRY=false），注入中文“沙盒实证 + CWE 抓本质”规则；
+4. 自动过滤未验证噪声、按 CWE 共享控制点归并根因，输出中文 Fix 报告到 audit_runs/<run-id>/。
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+SKILL_DIR = Path(__file__).resolve().parent
+BUNDLED_STRIX_DIR = SKILL_DIR / "strix"
+DEFAULT_ENV_PATH = Path.home() / ".config" / "sec-audit" / "env"
+DEFAULT_MAX_BUDGET_USD = 5.0
+HARD_MAX_BUDGET_USD = 100.0
+
+PROVIDER_BASES = {
+    "bigmodel": "https://open.bigmodel.cn/api/paas/v4",
+    "coding-plan": "https://api.z.ai/api/coding/paas/v4",
+}
+
+SEVERITY_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4, "informational": 4}
+SEVERITY_ZH = {
+    "critical": "严重 (Critical)",
+    "high": "高危 (High)",
+    "medium": "中危 (Medium)",
+    "low": "低危 (Low)",
+    "info": "提示 (Info)",
+    "informational": "提示 (Info)",
+}
+
+WHITEBOX_DIRECTIVE = """# 白盒深度审计执行指令（强制遵守）
+
+请对挂载在隔离沙盒内的目标代码仓库执行**防御性白盒深度安全审计**，严格遵守以下五条硬规则：
+
+1. **全字段必须使用简洁中文输出**：`title`、`description`、`impact`、`poc_description`、`remediation_steps` 全部用简洁准确的中文撰写（代码标识符、文件路径、HTTP 状态码与 `CWE-NNN` 保留原样）。
+2. **必须沙盒实证验证（零误报噪声）**：严禁凭静态猜测上报；每条正式上报漏洞必须在隔离沙盒内完成可复现验证，并在 `poc_description` 中写清验证步骤与观测结果；无法实证的一律不报。
+3. **必须抓 CWE 漏洞本质（按共享控制点归并）**：沿 `入口 → 信任边界 → 共享控制点 → 触发点` 追踪根因，合并同一控制点的重复表象，每条必须标注标准 `CWE-NNN`（严禁留空）。
+4. **高危/严重洞必须给出最小补丁片段**：在 `remediation_steps` 说明共享控制点修复方案，并在 `code_locations` 中给出精确 `file`、`start_line`、`fix_before` / `fix_after`。
+5. **严守边界**：仅分析目标源码，不读取宿主机凭证或 `.env` 密钥，严禁编造文件路径、行号或函数名。
+"""
+
+
+# ── 环境配置读写 ──────────────────────────────────────────────────────────────
+
+def load_unified_env(env_path: Path | None = None) -> dict[str, str]:
+    path = env_path or Path(os.environ.get("SEC_AUDIT_ENV_FILE", str(DEFAULT_ENV_PATH)))
+    config: dict[str, str] = {}
+    if path.is_file():
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key, val = key.strip(), val.strip().strip('"').strip("'")
+            if key:
+                config[key] = val
+    for k in (
+        "AUDIT_PROFILE", "AUDIT_MODEL", "AUDIT_API_BASE", "AUDIT_API_KEY",
+        "AUDIT_REASONING_EFFORT", "AUDIT_SANDBOX_IMAGE", "AUDIT_DEFAULT_BUDGET_USD",
+        "AUDIT_ENGINE_BIN", "AUDIT_INPUT_COST_PER_MTOK", "AUDIT_OUTPUT_COST_PER_MTOK",
+        "AUDIT_CACHED_COST_PER_MTOK",
+    ):
+        if os.environ.get(k):
+            config[k] = os.environ[k]
+    return config
+
+
+def validate_unified_env(config: dict[str, str]) -> list[str]:
+    missing = []
+    if not config.get("AUDIT_MODEL"):
+        missing.append("AUDIT_MODEL")
+    if not config.get("AUDIT_API_BASE"):
+        missing.append("AUDIT_API_BASE")
+    if not config.get("AUDIT_API_KEY"):
+        missing.append("AUDIT_API_KEY")
+    return missing
+
+
+def build_engine_env(config: dict[str, str]) -> dict[str, str]:
+    env = os.environ.copy()
+    model = config["AUDIT_MODEL"].strip()
+    if "/" not in model:
+        model = f"openai/{model}"
+    env["STRIX_LLM"] = model
+    env["LLM_API_BASE"] = config["AUDIT_API_BASE"].strip()
+    env["LLM_API_KEY"] = config["AUDIT_API_KEY"].strip()
+    env["STRIX_REASONING_EFFORT"] = config.get("AUDIT_REASONING_EFFORT", "high").strip()
+    env["STRIX_TELEMETRY"] = "false"
+    env["DO_NOT_TRACK"] = "1"
+    env["STRIX_LLM_INPUT_COST_PER_MTOK"] = config.get("AUDIT_INPUT_COST_PER_MTOK", "1.00").strip()
+    env["STRIX_LLM_OUTPUT_COST_PER_MTOK"] = config.get("AUDIT_OUTPUT_COST_PER_MTOK", "3.20").strip()
+    env["STRIX_LLM_CACHED_INPUT_COST_PER_MTOK"] = config.get("AUDIT_CACHED_COST_PER_MTOK", "0.20").strip()
+    if config.get("AUDIT_SANDBOX_IMAGE"):
+        env["STRIX_IMAGE"] = config["AUDIT_SANDBOX_IMAGE"].strip()
+    return env
+
+
+def run_setup_env(args: argparse.Namespace) -> int:
+    env_path = args.env_file or DEFAULT_ENV_PATH
+    profile = args.profile or "public-zdr"
+    api_base = args.api_base or (PROVIDER_BASES[args.provider] if profile == "public-zdr" else "")
+    if not api_base:
+        print(f"❌ 档位 {profile} 必须通过 --api-base 指定接口地址。", file=sys.stderr)
+        return 2
+    api_key = os.environ.get(args.api_key_env, "").strip() or load_unified_env(env_path).get("AUDIT_API_KEY", "").strip()
+    if not api_key:
+        print(f"❌ 未检测到密钥，请先 export {args.api_key_env}='你的密钥' 后重试。", file=sys.stderr)
+        return 2
+    model = args.model.strip()
+    if "/" not in model:
+        model = f"openai/{model}"
+    env_path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# 安全审计统一环境配置（权限 0600）",
+        f'AUDIT_PROFILE="{profile}"',
+        f'AUDIT_MODEL="{model}"',
+        f'AUDIT_API_BASE="{api_base.strip()}"',
+        f'AUDIT_API_KEY="{api_key}"',
+        f'AUDIT_REASONING_EFFORT="{args.reasoning_effort}"',
+        f'AUDIT_DEFAULT_BUDGET_USD="{(args.max_budget or DEFAULT_MAX_BUDGET_USD):.2f}"',
+    ]
+    if args.sandbox_image:
+        lines.append(f'AUDIT_SANDBOX_IMAGE="{args.sandbox_image.strip()}"')
+    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    try:
+        os.chmod(env_path, stat.S_IRUSR | stat.S_IWUSR)
+    except OSError:
+        pass
+    print(f"✅ 环境已写入 {env_path}（模型：{model}，地址：{api_base}）")
+    if args.test_connection:
+        url = api_base.rstrip("/") + "/chat/completions"
+        bare = model.split("/", 1)[1] if model.startswith("openai/") else model
+        req = urllib.request.Request(
+            url,
+            data=json.dumps({"model": bare, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 4}).encode(),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                print(f"✅ 接口连通正常（HTTP {getattr(resp, 'status', 200)}）")
+        except Exception as exc:
+            print(f"❌ 接口连通失败：{exc}", file=sys.stderr)
+            return 1
+    return 0
+
+
+# ── 自动环境检查与 ./strix 自动安装 ──────────────────────────────────────────
+
+def check_docker() -> tuple[bool, str]:
+    docker_path = shutil.which("docker")
+    if not docker_path:
+        return False, ""
+    try:
+        p = subprocess.run([docker_path, "info", "--format", "{{.ServerVersion}}"], capture_output=True, text=True, timeout=8)
+        if p.returncode == 0 and p.stdout.strip():
+            return True, p.stdout.strip()
+    except Exception:
+        pass
+    return False, ""
+
+
+def find_strix_cmd(engine_bin: str = "strix") -> tuple[list[str] | None, str, dict[str, str]]:
+    extra_env: dict[str, str] = {}
+    if engine_bin and engine_bin != "strix":
+        found = shutil.which(engine_bin) or (engine_bin if Path(engine_bin).is_file() else None)
+        if found:
+            return [found], found, extra_env
+    for cand in (
+        BUNDLED_STRIX_DIR / ".venv" / "bin" / "strix",
+        BUNDLED_STRIX_DIR / ".venv" / "Scripts" / "strix.exe",
+    ):
+        if cand.is_file():
+            return [str(cand)], str(cand), extra_env
+    sys_bin = shutil.which(engine_bin or "strix")
+    if sys_bin:
+        return [sys_bin], sys_bin, extra_env
+    if (BUNDLED_STRIX_DIR / "strix" / "interface" / "main.py").is_file():
+        probe = subprocess.run([sys.executable, "-c", "import litellm, openai, docker, rich"], capture_output=True, timeout=8)
+        if probe.returncode == 0:
+            prev = os.environ.get("PYTHONPATH", "")
+            extra_env["PYTHONPATH"] = f"{BUNDLED_STRIX_DIR}{os.pathsep}{prev}" if prev else str(BUNDLED_STRIX_DIR)
+            return [sys.executable, "-m", "strix.interface.main"], f"source:{BUNDLED_STRIX_DIR}", extra_env
+    return None, "", extra_env
+
+
+def ensure_strix_installed(engine_bin: str = "strix", pip_index_url: str = "") -> tuple[list[str] | None, str, dict[str, str]]:
+    cmd, resolved, extra_env = find_strix_cmd(engine_bin)
+    if cmd:
+        return cmd, resolved, extra_env
+    if not (BUNDLED_STRIX_DIR / "pyproject.toml").is_file():
+        return None, "", {}
+
+    venv_dir = BUNDLED_STRIX_DIR / ".venv"
+    print(f"⚙️ 首次运行：未检测到 Strix 运行环境，正在自动用自带源码 {BUNDLED_STRIX_DIR} 安装依赖...")
+    uv_bin = shutil.which("uv")
+    if uv_bin:
+        subprocess.run([uv_bin, "venv", str(venv_dir)], check=True)
+        install_cmd = [uv_bin, "pip", "install", "--python", str(venv_dir), str(BUNDLED_STRIX_DIR)]
+        if pip_index_url:
+            install_cmd.extend(["--index-url", pip_index_url])
+        subprocess.run(install_cmd, check=True)
+    else:
+        subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+        pip_bin = venv_dir / ("Scripts/pip.exe" if os.name == "nt" else "bin/pip")
+        install_cmd = [str(pip_bin), "install", str(BUNDLED_STRIX_DIR)]
+        if pip_index_url:
+            install_cmd.extend(["-i", pip_index_url])
+        subprocess.run(install_cmd, check=True)
+
+    return find_strix_cmd(engine_bin)
+
+
+# ── 沙盒实证过滤 + CWE 根因归并 + 中文报告 ────────────────────────────────────
+
+def normalize_cwe(raw_cwe: Any) -> str:
+    if isinstance(raw_cwe, list) and raw_cwe:
+        raw_cwe = raw_cwe[0]
+    m = re.search(r"(?:CWE[-:\s]*)?(\d{1,4})", str(raw_cwe or "").strip(), flags=re.IGNORECASE)
+    return f"CWE-{m.group(1)}" if m else "CWE-UNCLASSIFIED"
+
+
+def is_sandbox_verified(finding: dict[str, Any]) -> tuple[bool, str]:
+    if finding.get("verified") is False or str(finding.get("verification_status", "")).lower() in (
+        "unverified", "speculative", "dropped", "false_positive",
+    ):
+        return False, "显式标记为未验证/猜测项"
+    evidence_fields = (
+        finding.get("verification_evidence"), finding.get("poc_description"),
+        finding.get("poc_script_code"), finding.get("reproduction_steps"), finding.get("proof"),
+    )
+    has_evidence = any(isinstance(v, str) and len(v.strip()) >= 12 for v in evidence_fields)
+    if has_evidence and finding.get("verified") is not False:
+        return True, "沙盒实证通过"
+    return False, "缺少沙盒验证证据，按规则丢弃以防误报"
+
+
+def extract_primary_anchor(finding: dict[str, Any]) -> tuple[str, int | None, str]:
+    locs = finding.get("code_locations")
+    if isinstance(locs, list) and locs and isinstance(locs[0], dict):
+        loc = locs[0]
+        fp = str(loc.get("file") or loc.get("path") or "").strip()
+        line = loc.get("start_line") or loc.get("line")
+        line_int = int(line) if isinstance(line, int) or (isinstance(line, str) and line.isdigit()) else None
+        sym = str(loc.get("symbol") or loc.get("function") or "").strip()
+        return fp, line_int, (f"{fp}::{sym}" if sym else fp) or "unknown-control"
+    fp = str(finding.get("file") or finding.get("path") or "").strip()
+    line = finding.get("line")
+    line_int = int(line) if isinstance(line, int) or (isinstance(line, str) and line.isdigit()) else None
+    if fp:
+        sym = str(finding.get("control_symbol") or finding.get("function") or "").strip()
+        return fp, line_int, f"{fp}::{sym}" if sym else fp
+    ep = str(finding.get("endpoint") or finding.get("url") or finding.get("target") or "").strip()
+    if ep:
+        return ep, None, f"endpoint::{urlparse(ep).path or ep}"
+    return "未提供精确路径", None, "unknown-control"
+
+
+def collapse_by_cwe_root_cause(raw_findings: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    verified, dropped = [], []
+    for idx, item in enumerate(raw_findings):
+        if not isinstance(item, dict):
+            continue
+        ok, reason = is_sandbox_verified(item)
+        if not ok:
+            dropped.append({"index": idx, "title": str(item.get("title") or "未命名候选"), "cwe": normalize_cwe(item.get("cwe")), "drop_reason": reason})
+            continue
+        verified.append(item)
+
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for item in verified:
+        cwe = normalize_cwe(item.get("cwe"))
+        explicit_rc = str(item.get("root_cause_key") or item.get("control_point") or "").strip()
+        _, _, anchor_key = extract_primary_anchor(item)
+        groups[(cwe, explicit_rc or anchor_key)].append(item)
+
+    root_causes = []
+    for (cwe, control_key), members in groups.items():
+        members.sort(key=lambda x: SEVERITY_RANK.get(str(x.get("severity", "medium")).lower(), 4))
+        primary = members[0]
+        severity = str(primary.get("severity", "medium")).lower()
+        anchor_path, anchor_line, _ = extract_primary_anchor(primary)
+        stable_id = hashlib.sha256(f"{cwe}|{control_key}".encode()).hexdigest()[:12]
+        symptoms, fix_snippets = [], []
+        for m in members:
+            mp, ml, _ = extract_primary_anchor(m)
+            ev = re.sub(r"\s+", " ", str(m.get("verification_evidence") or m.get("poc_description") or m.get("reproduction_steps") or "")).strip()
+            if len(ev) > 360:
+                ev = ev[:357].rstrip(" ,;，；") + "..."
+            symptoms.append({"title": str(m.get("title") or ""), "location": f"{mp}:{ml}" if ml else mp, "endpoint": str(m.get("endpoint") or ""), "evidence_summary": ev})
+            for loc in m.get("code_locations") or []:
+                if isinstance(loc, dict) and (loc.get("fix_before") or loc.get("fix_after")):
+                    fix_snippets.append({"file": str(loc.get("file") or mp), "fix_before": str(loc.get("fix_before") or ""), "fix_after": str(loc.get("fix_after") or "")})
+        root_causes.append({
+            "root_cause_id": f"RC-{stable_id}", "cwe": cwe, "severity": severity, "severity_zh": SEVERITY_ZH.get(severity, severity),
+            "title": str(primary.get("title") or f"{cwe} 根因缺陷"), "control_point": control_key,
+            "primary_location": f"{anchor_path}:{anchor_line}" if anchor_line else anchor_path,
+            "root_cause_analysis": str(primary.get("root_cause") or primary.get("description") or "该信任边界缺少统一的输入校验/权限控制。"),
+            "impact": str(primary.get("impact") or ""),
+            "remediation": str(primary.get("remediation_steps") or primary.get("remediation") or "在共享控制点补齐强校验/鉴权约束。"),
+            "fix_snippets": fix_snippets, "symptom_count": len(symptoms), "symptoms": symptoms, "sandbox_verified": True,
+        })
+    root_causes.sort(key=lambda r: (SEVERITY_RANK.get(r["severity"], 4), r["cwe"], r["root_cause_id"]))
+    return root_causes, dropped
+
+
+def parse_engine_findings(run_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    raw_findings, run_meta = [], {}
+    vf, rf = run_dir / "vulnerabilities.json", run_dir / "run.json"
+    if vf.is_file():
+        data = json.loads(vf.read_text(encoding="utf-8"))
+        raw_findings = data if isinstance(data, list) else (data.get("vulnerabilities") or [] if isinstance(data, dict) else [])
+    if rf.is_file():
+        meta = json.loads(rf.read_text(encoding="utf-8"))
+        if isinstance(meta, dict):
+            run_meta = meta
+    return raw_findings, run_meta
+
+
+def write_unified_artifacts(*, output_dir: Path, target: str, run_id: str, root_causes: list[dict[str, Any]], dropped_items: list[dict[str, Any]], run_meta: dict[str, Any], budget_usd: float) -> dict[str, Path]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    findings_path = output_dir / "findings.json"
+    findings_path.write_text(json.dumps({"schema_version": "1.0", "mode": "whitebox-deep-audit", "run_id": run_id, "target": target, "verified_root_causes": root_causes, "dropped_unverified": dropped_items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest_path = output_dir / "scan-manifest.json"
+    manifest_path.write_text(json.dumps({"schema_version": "1.0", "mode": "whitebox-deep-audit", "run_id": run_id, "target": target, "generated_at": datetime.now(timezone.utc).isoformat(), "budget_usd_limit": budget_usd, "verified_root_cause_count": len(root_causes), "dropped_unverified_count": len(dropped_items), "engine_telemetry_disabled": True}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    usage = run_meta.get("llm_usage") if isinstance(run_meta.get("llm_usage"), dict) else {}
+    cost_usd, in_tok, out_tok = usage.get("cost"), usage.get("input_tokens"), usage.get("output_tokens")
+    actual_cost = float(cost_usd) if isinstance(cost_usd, (int, float)) and cost_usd > 0 else (((in_tok or 0) * 1.0 + (out_tok or 0) * 3.2) / 1_000_000 if isinstance(in_tok, int) and in_tok > 0 else None)
+    budget_exhausted = actual_cost is not None and actual_cost >= budget_usd * 0.90
+
+    lines = [
+        "# 白盒深度审计（阶段 3）报告（仅保留沙盒实证 · 按 CWE 根因归并）", "",
+        f"- **运行编号**：`{run_id}`",
+        f"- **审计目标**：`{target}`",
+        f"- **验证通过的根因漏洞**：**{len(root_causes)} 个**（由 {sum(rc['symptom_count'] for rc in root_causes)} 条表象归并）",
+        f"- **已拦截的未验证噪声**：{len(dropped_items)} 条",
+        f"- **预算护栏**：上限 \\${budget_usd:.2f}" + (f"（实耗约 \\${actual_cost:.2f}" + (" ⚠️ 已触达预算上限并提前中止" if budget_exhausted else "") + "）" if actual_cost is not None else ""),
+        "", "---", "",
+    ]
+    if not root_causes:
+        lines.append("## 审计结论：⚠️ 因触达预算上限提前中止（未完成全量验证，切勿视为安全通过）" if budget_exhausted else "## 审计结论：未发现通过沙盒实证的高置信度漏洞 ✅")
+    else:
+        lines.extend(["## 已实证 CWE 根因清单与本地修复建议", ""])
+        for idx, rc in enumerate(root_causes, 1):
+            lines.extend([
+                f"### {idx}. [{rc['severity_zh']}] {rc['title']}（`{rc['cwe']}` · `{rc['root_cause_id']}`）", "",
+                f"- **共享控制点 / 主定位**：`{rc['primary_location']}`（控制点：`{rc['control_point']}`）",
+                f"- **沙盒验证状态**：✅ 已通过隔离沙盒实证（归并 {rc['symptom_count']} 处关联表象）",
+                f"- **漏洞本质**：{rc['root_cause_analysis']}",
+                f"- **最小根因修复建议**：{rc['remediation']}",
+            ])
+            for snip in rc.get("fix_snippets") or []:
+                lines.append(f"- **参考补丁片段（`{snip['file']}`）**：")
+                if snip["fix_before"]:
+                    lines.extend(["  - 修改前：", "    ```", f"    {snip['fix_before']}", "    ```"])
+                if snip["fix_after"]:
+                    lines.extend(["  - 修改后：", "    ```", f"    {snip['fix_after']}", "    ```"])
+            lines.append("")
+    if dropped_items:
+        lines.extend(["---", "", "## 已过滤的未验证噪声", ""])
+        for d in dropped_items:
+            lines.append(f"- `{d['cwe']}` {d['title']} — {d['drop_reason']}")
+    report_path = output_dir / "audit_report.md"
+    report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return {"manifest": manifest_path, "findings": findings_path, "report": report_path}
+
+
+def find_latest_engine_run(work_dir: Path, before_dirs: set[str]) -> Path | None:
+    runs_dir = work_dir / "strix_runs"
+    if not runs_dir.is_dir():
+        return None
+    candidates = [p for p in runs_dir.iterdir() if p.is_dir() and p.name not in before_dirs] or [p for p in runs_dir.iterdir() if p.is_dir()]
+    return max(candidates, key=lambda p: p.stat().st_mtime) if candidates else None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="白盒深度审计（自带 ./strix 源码，自动检查并安装环境）")
+    parser.add_argument("--setup", action="store_true", help="写入智谱 GLM 环境配置到 ~/.config/sec-audit/env")
+    parser.add_argument("--profile", choices=["public-zdr", "enterprise-vpc", "onprem-airgap"], default="public-zdr")
+    parser.add_argument("--provider", choices=["bigmodel", "coding-plan"], default="coding-plan")
+    parser.add_argument("--api-base", default="")
+    parser.add_argument("--model", default="glm-5.3")
+    parser.add_argument("--reasoning-effort", default="high", choices=["low", "medium", "high"])
+    parser.add_argument("--sandbox-image", default="")
+    parser.add_argument("--api-key-env", default="INPUT_GLM_KEY")
+    parser.add_argument("--test-connection", action="store_true")
+    parser.add_argument("--pip-index-url", default=os.environ.get("PIP_INDEX_URL", ""), help="自动安装 ./strix 依赖时使用的内网/镜像 PyPI 地址")
+    parser.add_argument("--target", help="本地代码仓库目录")
+    parser.add_argument("--scan-mode", choices=["quick", "standard", "deep"], default="deep")
+    parser.add_argument("--scope-mode", choices=["auto", "diff", "full"], default="full")
+    parser.add_argument("--max-budget", type=float, default=None)
+    parser.add_argument("--max-turns", type=int, default=120)
+    parser.add_argument("--output-root", type=Path, default=Path.cwd() / "audit_runs")
+    parser.add_argument("--env-file", type=Path, default=None)
+    parser.add_argument("--ingest-raw-dir", type=Path, default=None)
+    parser.add_argument("--instructions-file", type=Path, default=None)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+
+    if args.setup:
+        return run_setup_env(args)
+    if not args.target:
+        parser.error("请指定 --target <本地代码目录>（或使用 --setup 配环境）")
+
+    target_path = Path(args.target).expanduser().resolve()
+    if not target_path.is_dir():
+        print(f"❌ 目标必须是存在的本地代码目录：{args.target}", file=sys.stderr)
+        return 2
+
+    run_id = f"wb-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    out_dir = args.output_root / run_id
+    if args.ingest_raw_dir:
+        raw_findings, run_meta = parse_engine_findings(args.ingest_raw_dir)
+        root_causes, dropped = collapse_by_cwe_root_cause(raw_findings)
+        artifacts = write_unified_artifacts(output_dir=out_dir, target=str(target_path), run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=args.max_budget or DEFAULT_MAX_BUDGET_USD)
+        print(json.dumps({"status": "ok", "mode": "whitebox-deep-audit", "run_id": run_id, "verified_root_causes": len(root_causes), "dropped_unverified": len(dropped), "report_path": str(artifacts["report"]), "findings_path": str(artifacts["findings"])}, ensure_ascii=False, indent=2))
+        return 0
+
+    cfg = load_unified_env(args.env_file)
+    missing = validate_unified_env(cfg)
+    if missing:
+        print("❌ 尚未配置智谱模型环境，缺失：" + "、".join(missing), file=sys.stderr)
+        print(f"👉 直接运行：export INPUT_GLM_KEY='你的Key' && python3 \"{Path(__file__).resolve()}\" --setup（或调用 glm-env-setup）", file=sys.stderr)
+        return 2
+
+    budget = args.max_budget if args.max_budget is not None else float(cfg.get("AUDIT_DEFAULT_BUDGET_USD", str(DEFAULT_MAX_BUDGET_USD)))
+    if budget <= 0 or budget > HARD_MAX_BUDGET_USD:
+        print(f"❌ 预算上限必须在 (0, {HARD_MAX_BUDGET_USD}] USD 之间", file=sys.stderr)
+        return 2
+
+    docker_ok, docker_ver = check_docker()
+    engine_bin = cfg.get("AUDIT_ENGINE_BIN", "strix")
+    engine_env = build_engine_env(cfg)
+
+    if args.dry_run:
+        engine_cmd, engine_resolved, _ = find_strix_cmd(engine_bin)
+        print(json.dumps({
+            "status": "dry-run-ok", "mode": "whitebox-deep-audit", "target": str(target_path),
+            "scan_mode": args.scan_mode, "scope_mode": args.scope_mode, "max_budget_usd": budget,
+            "telemetry_disabled": engine_env.get("STRIX_TELEMETRY") == "false",
+            "model": engine_env.get("STRIX_LLM"), "api_base": engine_env.get("LLM_API_BASE"),
+            "prereqs": {"docker_ready": docker_ok, "docker_version": docker_ver, "strix_ready": bool(engine_cmd), "strix_resolved": engine_resolved, "bundled_strix_source": str(BUNDLED_STRIX_DIR)},
+            "output_dir": str(out_dir),
+        }, ensure_ascii=False, indent=2))
+        return 0
+
+    if not docker_ok:
+        print("❌ 本地 Docker 未启动或未安装，请先启动 Docker。", file=sys.stderr)
+        return 2
+
+    try:
+        engine_cmd, _, extra_env = ensure_strix_installed(engine_bin, args.pip_index_url)
+    except Exception as exc:
+        print(f"❌ 自动安装自带 ./strix 失败：{exc}", file=sys.stderr)
+        return 2
+    if not engine_cmd:
+        print(f"❌ 未找到 Strix 引擎且缺少内置源码：{BUNDLED_STRIX_DIR}", file=sys.stderr)
+        return 2
+
+    engine_env.update(extra_env)
+    work_dir = out_dir / "_engine_work"
+    work_dir.mkdir(parents=True, exist_ok=True)
+    directive_text = WHITEBOX_DIRECTIVE
+    if args.instructions_file:
+        extra = args.instructions_file.read_text(encoding="utf-8").strip()
+        if extra:
+            directive_text += f"\n\n---\n\n## 补充要求\n\n{extra}\n"
+    directive_file = work_dir / "directive.md"
+    directive_file.write_text(directive_text, encoding="utf-8")
+
+    cmd = [*engine_cmd, "-n", "--target", str(target_path), "--scan-mode", args.scan_mode, "--scope-mode", args.scope_mode, "--max-budget", f"{budget:.2f}", "--max-turns", str(args.max_turns), "--instruction-file", str(directive_file)]
+    before = {p.name for p in (work_dir / "strix_runs").iterdir()} if (work_dir / "strix_runs").is_dir() else set()
+
+    print(f"🚀 启动白盒深度审计 | 目标：{target_path} | 档位：{args.scan_mode} | 预算上限：${budget:.2f}")
+    engine_log = out_dir / "engine.log"
+    with engine_log.open("w", encoding="utf-8") as log_fp:
+        proc = subprocess.run(cmd, cwd=work_dir, env=engine_env, stdout=log_fp, stderr=subprocess.STDOUT)
+    if proc.returncode not in (0, 2):
+        print(f"❌ 审计引擎异常退出（exit={proc.returncode}），日志见：{engine_log}", file=sys.stderr)
+        return proc.returncode
+
+    latest_run = find_latest_engine_run(work_dir, before)
+    raw_findings, run_meta = parse_engine_findings(latest_run) if latest_run else ([], {})
+    root_causes, dropped = collapse_by_cwe_root_cause(raw_findings)
+    artifacts = write_unified_artifacts(output_dir=out_dir, target=str(target_path), run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=budget)
+    print(f"✅ 白盒深度审计完成！实证 CWE 根因：{len(root_causes)} 个（已过滤未验证噪声 {len(dropped)} 条）")
+    print(f"📄 中文根因报告：{artifacts['report']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
