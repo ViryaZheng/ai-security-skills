@@ -7,7 +7,7 @@ description: 阶段 3｜白盒深度审计（主分支定期 / 发版前，完�
 
 适用时机：**主分支定期深扫、大版本发版前深度体检**，专门兜底轻量 PR 门禁扫不到的跨文件调用链、鉴权缺失、越权逻辑与隐式框架缺陷。
 
-> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`。本 Skill **完全独立自包含**（自带 `scripts/run_whitebox_audit.py`、`scripts/engine_facade.py`、`scripts/setup_env.py` 与 `docs/STRIX-GUIDE.md`），不依赖总仓目录，也不强绑必须安装其他 Skill。
+> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`。本 Skill **完全独立自包含**（自带 `strix/` 完整上游引擎源码、`scripts/run_whitebox_audit.py`、`scripts/engine_facade.py`、`scripts/setup_env.py` 与 `docs/STRIX-GUIDE.md`），不依赖总仓目录，也不需要去 GitHub 单独下载 Strix。
 
 ## 两条硬性铁律（必须遵守）
 1. **必须经过沙盒验证（零猜测噪声）**：所有最终呈现给研发的漏洞必须经过隔离沙盒实证验证；拿不出验证证据的纯静态猜测一律丢弃，不打扰研发。

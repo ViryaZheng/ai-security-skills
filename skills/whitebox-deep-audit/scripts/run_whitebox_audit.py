@@ -38,6 +38,51 @@ from engine_facade import (  # noqa: E402
 DIRECTIVE_PATH = SKILL_DIR / "prompts" / "whitebox_directive.md"
 SETUP_SCRIPT_PATH = SCRIPT_DIR / "setup_env.py"
 STRIX_GUIDE_PATH = SKILL_DIR / "docs" / "STRIX-GUIDE.md"
+BUNDLED_STRIX_DIR = SKILL_DIR / "strix"
+
+
+def resolve_bundled_engine(engine_bin: str) -> tuple[list[str] | None, str, dict[str, str]]:
+    """优先使用本 Skill 内置 strix/，其次回退系统 PATH 中的 strix。"""
+    import os
+    import shutil
+
+    extra_env: dict[str, str] = {}
+    # 1) 用户显式指定自定义路径
+    if engine_bin and engine_bin != "strix":
+        found = shutil.which(engine_bin) or (engine_bin if Path(engine_bin).is_file() else None)
+        if found:
+            return [found], found, extra_env
+
+    # 2) 本 Skill 内置目录的可执行文件（支持 Linux/macOS/Windows）
+    local_candidates = [
+        BUNDLED_STRIX_DIR / ".venv" / "bin" / "strix",
+        BUNDLED_STRIX_DIR / ".venv" / "Scripts" / "strix.exe",
+        BUNDLED_STRIX_DIR / "bin" / "strix",
+        BUNDLED_STRIX_DIR / "bin" / "strix.exe",
+    ]
+    for cand in local_candidates:
+        if cand.is_file():
+            return [str(cand)], str(cand), extra_env
+
+    # 3) 系统已安装的 strix CLI
+    sys_bin = shutil.which(engine_bin or "strix")
+    if sys_bin:
+        return [sys_bin], sys_bin, extra_env
+
+    # 4) 直接用当前 Python 跑本 Skill 内置源码（若依赖已装在当前 Python 环境中）
+    if (BUNDLED_STRIX_DIR / "strix" / "interface" / "main.py").is_file():
+        probe = subprocess.run(
+            [sys.executable, "-c", "import litellm, openai, docker, rich"],
+            capture_output=True,
+            text=True,
+            timeout=8,
+        )
+        if probe.returncode == 0:
+            prev_pp = os.environ.get("PYTHONPATH", "")
+            extra_env["PYTHONPATH"] = f"{BUNDLED_STRIX_DIR}{os.pathsep}{prev_pp}" if prev_pp else str(BUNDLED_STRIX_DIR)
+            return [sys.executable, "-m", "strix.interface.main"], f"bundled-source:{BUNDLED_STRIX_DIR}", extra_env
+
+    return None, "", extra_env
 
 EXTRA_INSTRUCTIONS_HEADING = (
     "\n\n---\n\n"
@@ -73,15 +118,23 @@ def run_doctor(env_file: Path | None) -> int:
     engine_bin = cfg.get("AUDIT_ENGINE_BIN", "strix")
     sandbox_img = cfg.get("AUDIT_SANDBOX_IMAGE", "")
     prereqs = check_runtime_prereqs(engine_bin, sandbox_img)
+    engine_cmd, engine_resolved, _ = resolve_bundled_engine(engine_bin)
+    bundled_src_ready = (BUNDLED_STRIX_DIR / "pyproject.toml").is_file()
+    strix_ready = bool(engine_cmd)
 
     actions: list[str] = []
     if not prereqs["docker_ready"]:
         actions.append("启动本地 Docker Desktop / Docker Daemon（确认 `docker info` 返回正常）")
-    if not prereqs["engine_ready"]:
-        actions.append("安装 Strix 引擎：curl -sSL https://strix.ai/install | bash")
+    if not strix_ready:
+        if bundled_src_ready:
+            actions.append(
+                f"直接从本 Skill 内置源码本地安装 Strix（无需访问 GitHub）：pip install \"{BUNDLED_STRIX_DIR}\"（内网可加 -i <企业PyPI源>）"
+            )
+        else:
+            actions.append("安装 Strix 引擎：curl -sSL https://strix.ai/install | bash")
     if prereqs["docker_ready"] and not prereqs["sandbox_image_ready"]:
         target_img = sandbox_img or "ghcr.io/usestrix/strix-sandbox:1.4.2"
-        actions.append(f"拉取隔离沙盒镜像：docker pull {target_img}")
+        actions.append(f"准备隔离沙盒镜像：docker pull {target_img}（纯内网用 docker load -i 导入，或用 {BUNDLED_STRIX_DIR}/containers/ 构建）")
     if missing_env:
         actions.append(
             f"配置智谱模型环境：python3 {SETUP_SCRIPT_PATH} --profile public-zdr --provider coding-plan --model glm-5.3 --api-key-env INPUT_GLM_KEY --test-connection"
@@ -89,7 +142,7 @@ def run_doctor(env_file: Path | None) -> int:
 
     ready = (
         prereqs["docker_ready"]
-        and prereqs["engine_ready"]
+        and strix_ready
         and prereqs["sandbox_image_ready"]
         and not missing_env
     )
@@ -103,8 +156,9 @@ def run_doctor(env_file: Path | None) -> int:
         "api_base": cfg.get("AUDIT_API_BASE", "(未配置)"),
         "docker_ready": prereqs["docker_ready"],
         "docker_version": prereqs["docker_version"],
-        "strix_ready": prereqs["engine_ready"],
-        "strix_path": prereqs["engine_path"],
+        "strix_ready": strix_ready,
+        "strix_path": engine_resolved,
+        "bundled_strix_source": str(BUNDLED_STRIX_DIR) if bundled_src_ready else "",
         "sandbox_image_ready": prereqs["sandbox_image_ready"],
         "sandbox_images": prereqs["sandbox_images"],
         "setup_script": str(SETUP_SCRIPT_PATH),
@@ -212,9 +266,10 @@ def main() -> int:
 
     engine_bin = cfg.get("AUDIT_ENGINE_BIN", "strix")
     prereqs = check_runtime_prereqs(engine_bin, cfg.get("AUDIT_SANDBOX_IMAGE", ""))
+    engine_cmd, engine_resolved, engine_extra_env = resolve_bundled_engine(engine_bin)
 
     cmd = [
-        engine_bin,
+        *(engine_cmd or [engine_bin]),
         "-n",
         "--target",
         str(target_path),
@@ -243,7 +298,9 @@ def main() -> int:
             "model": engine_env.get("STRIX_LLM"),
             "api_base": engine_env.get("LLM_API_BASE"),
             "prereqs": {
-                "isolated_engine_ready": prereqs["engine_ready"],
+                "isolated_engine_ready": bool(engine_cmd),
+                "engine_resolved": engine_resolved,
+                "bundled_strix_source": str(BUNDLED_STRIX_DIR) if (BUNDLED_STRIX_DIR / "pyproject.toml").is_file() else "",
                 "docker_ready": prereqs["docker_ready"],
                 "docker_version": prereqs["docker_version"],
                 "sandbox_image_ready": prereqs["sandbox_image_ready"],
@@ -261,14 +318,15 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
-    if not prereqs["engine_ready"]:
+    if not engine_cmd:
         print(
-            f"❌ 错误：未检测到 Strix 隔离审计引擎。请运行 `curl -sSL https://strix.ai/install | bash` 安装（离线及详情见 {STRIX_GUIDE_PATH}）。",
+            f"❌ 错误：未检测到可执行 Strix 环境。本 Skill 已自带 Strix 源码，请直接本地安装：pip install \"{BUNDLED_STRIX_DIR}\"（内网可加 -i <私有PyPI源>，详见 {STRIX_GUIDE_PATH}）。",
             file=sys.stderr,
         )
         return 2
 
     engine_env = build_engine_env(cfg)
+    engine_env.update(engine_extra_env)
     work_dir = out_dir / "_engine_work"
     work_dir.mkdir(parents=True, exist_ok=True)
     if extra_instructions:

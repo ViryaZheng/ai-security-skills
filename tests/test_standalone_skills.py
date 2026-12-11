@@ -75,11 +75,13 @@ class StandaloneSkillsTests(unittest.TestCase):
                 f"{name}/SKILL.md 不应硬编码旧分仓安装路径",
             )
 
-            for py_file in sdir.rglob("*.py"):
-                code = py_file.read_text(encoding="utf-8")
-                self.assertNotIn("from core.", code, f"{py_file} 不应跨目录导入总仓 core")
-                self.assertNotIn("parents[3]", code, f"{py_file} 不应通过 parents[3] 越出 Skill 目录")
-                py_compile.compile(str(py_file), doraise=True)
+            scripts_dir = sdir / "scripts"
+            if scripts_dir.is_dir():
+                for py_file in scripts_dir.rglob("*.py"):
+                    code = py_file.read_text(encoding="utf-8")
+                    self.assertNotIn("from core.", code, f"{py_file} 不应跨目录导入总仓 core")
+                    self.assertNotIn("parents[3]", code, f"{py_file} 不应通过 parents[3] 越出 Skill 目录")
+                    py_compile.compile(str(py_file), doraise=True)
 
     def test_02_isolated_glm_env_setup_works_standalone(self) -> None:
         sdir = self._copy_isolated("glm-env-setup")
@@ -114,6 +116,9 @@ class StandaloneSkillsTests(unittest.TestCase):
         self.assertTrue((sdir / "docs" / "STRIX-GUIDE.md").is_file())
         self.assertTrue((sdir / "scripts" / "setup_env.py").is_file())
         self.assertTrue((sdir / "scripts" / "engine_facade.py").is_file())
+        self.assertTrue((sdir / "strix" / "pyproject.toml").is_file())
+        self.assertTrue((sdir / "strix" / "LICENSE").is_file())
+        self.assertTrue((sdir / "strix" / "strix" / "interface" / "main.py").is_file())
 
         run_script = sdir / "scripts" / "run_whitebox_audit.py"
         setup_script = sdir / "scripts" / "setup_env.py"
@@ -122,12 +127,13 @@ class StandaloneSkillsTests(unittest.TestCase):
         target_repo.mkdir()
         (target_repo / "main.py").write_text("print('hi')\n", encoding="utf-8")
 
-        # 1) --doctor 无需参数即可独立体检
+        # 1) --doctor 无需参数即可独立体检并识别内置 strix 源码
         doc = self._run_py(run_script, ["--doctor", "--env-file", str(env_file)])
         self.assertEqual(doc.returncode, 0, doc.stderr)
         doc_data = json.loads(doc.stdout)
         self.assertEqual(doc_data["skill"], "whitebox-deep-audit")
         self.assertFalse(doc_data["env_configured"])
+        self.assertTrue(doc_data["bundled_strix_source"].endswith("strix"))
 
         # 2) 用白盒自带的 setup_env.py 配好环境（无需 glm-env-setup）
         cfg_res = self._run_py(
@@ -159,6 +165,9 @@ class StandaloneSkillsTests(unittest.TestCase):
         self.assertTrue((sdir / "docs" / "STRIX-GUIDE.md").is_file())
         self.assertTrue((sdir / "scripts" / "setup_env.py").is_file())
         self.assertTrue((sdir / "scripts" / "engine_facade.py").is_file())
+        self.assertTrue((sdir / "strix" / "pyproject.toml").is_file())
+        self.assertTrue((sdir / "strix" / "LICENSE").is_file())
+        self.assertTrue((sdir / "strix" / "strix" / "interface" / "main.py").is_file())
 
         run_script = sdir / "scripts" / "run_blackbox_audit.py"
         setup_script = sdir / "scripts" / "setup_env.py"

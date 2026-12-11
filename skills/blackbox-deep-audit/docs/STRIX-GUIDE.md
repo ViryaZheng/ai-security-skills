@@ -24,21 +24,25 @@ docker info --format '{{.ServerVersion}}'
 ```
 若提示未安装或未启动，请先安装并打开 Docker Desktop（macOS / Windows）或启动 `dockerd` 服务（Linux）。
 
-### 第 2 步：安装 Strix CLI（任选一种）
+### 第 2 步：安装 Strix CLI（已内置源码，无需访问 GitHub）
+`whitebox-deep-audit` 与 `blackbox-deep-audit` 目录下的 **`strix/` 文件夹已直接包含完整的 Strix 源码与 `containers/` 构建文件**，直接本地安装即可：
 ```bash
-# 方式 1：官方一键脚本（推荐）
-curl -sSL https://strix.ai/install | bash
+# 方式 1（推荐·直接用 Skill 自带源码本地安装，支持内网私有 PyPI）
+pip install ./strix
+# 企业内网可指定私有 PyPI 源：
+# pip install ./strix -i https://pypi.intranet.corp/simple
 
-# 方式 2：通过 pipx / uv 安装（若官方脚本受限）
-pipx install strix-agent
-# 或
-uv tool install strix-agent
+# 或隔离装进自带目录 strix/.venv（不污染系统 Python，脚本会自动优先识别它）：
+python3 -m venv ./strix/.venv && ./strix/.venv/bin/pip install ./strix
+
+# 方式 2（有外网时也可用官方脚本）
+curl -sSL https://strix.ai/install | bash
 ```
-安装完成后确认命令可用：
+安装完成后确认命令可用（若装在 `./strix/.venv` 中，我们的 `run_*_audit.py` 会自动优先调用，无需配置 PATH）：
 ```bash
 strix --version
 ```
-> 若提示 `command not found`，把 `~/.local/bin` 加入你的 `~/.zshrc` 或 `~/.bashrc`：`export PATH="$HOME/.local/bin:$PATH"` 后重启终端。
+> 若全局安装后提示 `command not found`，把 `~/.local/bin` 加入 `~/.zshrc` 或 `~/.bashrc`：`export PATH="$HOME/.local/bin:$PATH"` 后重启终端。
 
 ### 第 3 步：提前拉取隔离沙盒镜像
 ```bash

@@ -7,7 +7,7 @@ description: 阶段 4｜授权黑盒深度审计（上线运行后 / 预发环�
 
 适用时机：**业务上线后的历史旧债排查、运行时配置缺陷核查、预发/测试环境按固定预算定期体检**，专门兜底白盒看不到的网关配置、运行时暴露面与遗留接口风险。
 
-> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`。本 Skill **完全独立自包含**（自带 `scripts/run_blackbox_audit.py`、`scripts/engine_facade.py`、`scripts/setup_env.py`、`templates/authorized_scope.example.json` 与 `docs/STRIX-GUIDE.md`），不依赖总仓目录，也不强绑必须安装其他 Skill。
+> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`。本 Skill **完全独立自包含**（自带 `strix/` 完整上游引擎源码、`scripts/run_blackbox_audit.py`、`scripts/engine_facade.py`、`scripts/setup_env.py`、`templates/authorized_scope.example.json` 与 `docs/STRIX-GUIDE.md`），不依赖总仓目录，也不需要去 GitHub 单独下载 Strix。
 
 ## 三条硬性铁律（必须遵守）
 1. **必须先有显式授权白名单 + 硬预算上限**：**严禁扫描任何未列入授权白名单文件（`authorized_scope.json`）的目标**，严禁对未授权公网站点或生产写接口发起测试；每次执行必须显式指定 `--max-budget` 硬预算天花板（如 `$5`），用完自动收尾。
