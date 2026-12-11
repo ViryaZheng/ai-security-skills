@@ -47,7 +47,7 @@
 | 阶段 | 本地独立 Skill | MA 云端版（免装 Docker） | 核心能力与定位 | 运行依赖 |
 |---|---|---|---|---|
 | **阶段 0 · 扩展准入** | [`skills/skill-mcp-audit/`](skills/skill-mcp-audit/SKILL.md) | 共用同一份 `SKILL.md` | 第三方 Skill / MCP / 插件安装前只读审查（三证据契约门禁，0 幻觉） | **零依赖**（单文件即用） |
-| **阶段 1/2 · 轻量门禁** | [`skills/security-review/`](skills/security-review/SKILL.md) | 共用同一份 `SKILL.md` | 日常编码 / PR 2 分钟轻量只读审查（118 次压测 Recall 9/9、Precision 100%） | **零依赖**（单文件即用） |
+| **阶段 1/2 · 代码审查闭环** | [`skills/security-review/`](skills/security-review/SKILL.md) | 共用同一份 `SKILL.md` | 统一循环审查与修复：全覆盖队列（不写死上限、弹性并行）→ 追根因 + 验真打通（含反证/PoC）+ 扫同族 → 三重闭环修复 | **零依赖**（单文件即用） |
 | **阶段 3 · 白盒深审** | [`skills/whitebox-deep-audit/`](skills/whitebox-deep-audit/SKILL.md) | [`ma-cloud/skills/whitebox-deep-audit-ma/`](ma-cloud/skills/whitebox-deep-audit-ma/SKILL.md) | 发版前/主分支沙盒 PoC 实证 + CWE 共享控制点归并 + 最小补丁复验；自带 `strix/` 源码与 [白盒说明书](skills/whitebox-deep-audit/STRIX-GUIDE.md) | Python 3.12 + Docker（首次运行自动装自带 `./strix`） |
 | **阶段 4 · 黑盒深审** | [`skills/blackbox-deep-audit/`](skills/blackbox-deep-audit/SKILL.md) | [`ma-cloud/skills/blackbox-deep-audit-ma/`](ma-cloud/skills/blackbox-deep-audit-ma/SKILL.md) | 预发/测试环境授权黑盒验证（硬白名单 + OpenAPI 契约 + 双账号越权 + 动作审批）；自带 `strix/` 源码与 [黑盒说明书](skills/blackbox-deep-audit/STRIX-GUIDE.md) | Python 3.12 + Docker（首次运行自动装自带 `./strix`） |
 
