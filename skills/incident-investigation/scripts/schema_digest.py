@@ -222,3 +222,70 @@ def search_entity_across_tables(
         lines.append(f"(Skipped >{max_rows_scan}-row tables for speed: {', '.join(skipped_large[:8])}; query them directly with SQL WHERE if needed.)")
     return "\n".join(lines)
 
+
+def _open_readonly_sqlite(db_path: str) -> sqlite3.Connection:
+    from pathlib import Path
+    resolved = Path(db_path).expanduser().resolve()
+    if not resolved.is_file():
+        raise FileNotFoundError(f"SQLite database not found: {db_path}")
+    return sqlite3.connect(f"file:{resolved}?mode=ro", uri=True)
+
+
+def execute_readonly_sql(conn: sqlite3.Connection, sql: str, max_rows: int = 20) -> str:
+    """Execute a strictly read-only SQL query and return slimmed observation text."""
+    cleaned = sql.strip().rstrip(";")
+    if not cleaned:
+        return "Error: empty SQL query."
+    if WRITE_GUARD.search(cleaned):
+        return "Error: write/DDL statements are blocked in read-only investigation mode."
+    cur = conn.cursor()
+    cur.execute(cleaned)
+    cols = [d[0] for d in (cur.description or [])]
+    rows = cur.fetchall()
+    return slim_rows_observation(cols, rows, max_rows=max_rows)
+
+
+def main() -> int:
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Read-only SOC SQLite investigation helper (digest / search / query)")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_dig = sub.add_parser("digest", help="Print non-empty table schema digest")
+    p_dig.add_argument("--db", required=True, help="Path to SQLite log database")
+
+    p_sea = sub.add_parser("search", help="Cross-table search for an entity (IP/user/host/process/file)")
+    p_sea.add_argument("--db", required=True, help="Path to SQLite log database")
+    p_sea.add_argument("--entity", required=True, help="Entity string to search across all tables")
+
+    p_qry = sub.add_parser("query", help="Run a strictly read-only SQL query with slimmed output")
+    p_qry.add_argument("--db", required=True, help="Path to SQLite log database")
+    p_qry.add_argument("--sql", required=True, help="Read-only SELECT/PRAGMA query")
+    p_qry.add_argument("--max-rows", type=int, default=20)
+
+    args = parser.parse_args()
+    try:
+        conn = _open_readonly_sqlite(args.db)
+    except Exception as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    try:
+        if args.cmd == "digest":
+            print(build_schema_digest(conn))
+        elif args.cmd == "search":
+            print(search_entity_across_tables(conn, args.entity))
+        elif args.cmd == "query":
+            out = execute_readonly_sql(conn, args.sql, max_rows=args.max_rows)
+            print(out)
+            if out.startswith("Error:"):
+                return 2
+    finally:
+        conn.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

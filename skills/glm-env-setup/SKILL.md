@@ -1,60 +1,51 @@
 ---
 name: glm-env-setup
-description: 智谱模型环境一键配置向导（可独立运行）。用于一次性配置并检测智谱公有云 ZDR、企业专属集群或国企内网私有化模型接口，生成全套安全审计 Skills（阶段 0–4 与蓝队 SOC）共用的统一配置文件 ~/.config/sec-audit/env。当用户要配置智谱 API、切换内网/私有化模型地址或排查连接问题时使用。
+description: 智谱 GLM 模型环境一键配置与连通性体检向导（可独立运行）。用于一次性配置智谱公有云 ZDR、企业专属集群或央国企纯内网私有化模型接口，生成全套安全审计 Skills 共用的 ~/.config/sec-audit/env（权限 0600）。当用户输入 /glm-env-setup，或要求配置智谱 API Key、切换内网/私有化模型地址、排查模型连接 401/404/超时问题时使用。注：单独使用 whitebox-deep-audit 或 blackbox-deep-audit 时也可直接用其自带的 run.py --setup 完成同款配置。
+compatibility: Requires Python 3.9+ (stdlib only).
 ---
 
 # 智谱模型环境一键配置（`glm-env-setup`）
 
-本 Skill 可单独安装运行，只做一件事：**帮用户一次性配好智谱大模型接入环境并测通连接**，把配置安全写入 `~/.config/sec-audit/env`（文件权限自动设为 `0600`）。配完一次后，后续所有安全审计 Skill（`whitebox-deep-audit`、`blackbox-deep-audit`、`alert-log-analysis` 等）直接共享该配置，无需重复设置 API Key 或内网地址。
+> 记本文件所在目录为 `<SKILL_DIR>`，配置脚本位于 [scripts/setup_env.py](./scripts/setup_env.py)（纯 Python 标准库，可独立运行）。配完一次后，所有安全 Skill 共用 `~/.config/sec-audit/env`。
 
-> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`，下文所有脚本均相对 `<SKILL_DIR>` 执行，不依赖外部总仓路径。
+**开箱示例（直接对 Agent 这样说）：**
+- `帮我用 glm-env-setup 配置智谱 Coding Plan 公有云环境并测通连接`
+- `用 glm-env-setup 切换到内网私有化 GLM 地址 https://glm.intranet.corp/v1`
 
----
+## 三档接入模式
 
-## 三档接入模式（对号入座）
-
-| 档位 | 适用场景 | 你只需要准备什么 |
+| 档位 | 适用场景 | 需准备什么 |
 |---|---|---|
-| **1. 公有云零留存（`public-zdr`）** | 个人开发者 / 互联网团队（最省事） | 1 个智谱 API Key（支持 BigModel 开放平台或 Coding Plan） |
-| **2. 企业专属集群（`enterprise-vpc`）** | 中大厂 / 金融 / 车企（代码不出专属 VPC） | 公司专属模型网关地址（`https://...`）+ 专属 Key |
-| **3. 纯内网私有化（`onprem-airgap`）** | 央国企 / 政务 / 涉密内网（彻底断外网） | 内网私有化 GLM 接口地址 + Key +（可选）内网离线沙箱镜像名 |
+| `public-zdr` | 个人开发者 / 互联网团队（最省事） | 智谱 API Key（支持 `coding-plan` 或国内 `bigmodel`） |
+| `enterprise-vpc` | 中大厂 / 金融 / 车企专属 VPC | 公司专属网关地址（`https://...`）+ 专属 Key |
+| `onprem-airgap` | 央国企 / 政务纯内网（彻底断外网） | 内网 GLM 地址 + Key +（可选）内网沙盒镜像名 |
 
----
+## 执行清单（按顺序完成）
+- [ ] **1. 先查当前状态**（不回显明文 Key）：
+  ```bash
+  python3 "<SKILL_DIR>/scripts/setup_env.py" --status
+  ```
+  若已配置且正常，先告知当前档位、模型名与脱敏后的地址，询问是否覆盖修改。
+- [ ] **2. 收集接入档位与必要参数**：
+  - `public-zdr`：确认 `coding-plan`（`api.z.ai/api/coding/paas/v4`）或 `bigmodel`（`open.bigmodel.cn/api/paas/v4`），默认模型 `glm-5.3`。
+  - `enterprise-vpc` / `onprem-airgap`：收集 `API Base URL`、模型名与内网镜像名。
+  - **密钥安全红线**：让用户通过 `export INPUT_GLM_KEY="..."` 传入，**严禁在命令行参数或回复中明文打印密钥**。
+- [ ] **3. 写入配置并测通连接**：
+  ```bash
+  # 公有云示例
+  python3 "<SKILL_DIR>/scripts/setup_env.py" \
+    --profile public-zdr --provider coding-plan --model glm-5.3 \
+    --api-key-env INPUT_GLM_KEY --test-connection
 
-## Agent 执行步骤（按顺序完成）
+  # 纯内网私有化示例（附生成离线镜像导入命令）
+  python3 "<SKILL_DIR>/scripts/setup_env.py" \
+    --profile onprem-airgap --api-base https://glm.intranet.corp/v1 \
+    --model glm-5.3 --sandbox-image registry.intranet.corp/sec/strix-sandbox:1.4.2 \
+    --api-key-env INPUT_GLM_KEY --print-airgap-guide
+  ```
+- [ ] **4. 汇报验收摘要**：汇报配置文件路径与 `0600` 权限、当前档位与模型、接口连通性结果，以及本地 Docker/Strix 就绪状态。
 
-1. **先查当前状态**（不打印任何明文 Key）：
-   ```bash
-   python3 "<SKILL_DIR>/scripts/setup_env.py" --status
-   ```
-   - 如果已配置且连通性正常，直接告知用户当前档位、模型名和掩码后的地址，询问是否需要覆盖修改。
-
-2. **询问用户选哪一档**（仅问必要信息，绝不在终端回显明文 Key）：
-   - 档位：`public-zdr` / `enterprise-vpc` / `onprem-airgap`
-   - 若选 `public-zdr`：确认走 `bigmodel`（国内 `open.bigmodel.cn`）还是 `coding-plan`（`api.z.ai/api/coding/paas/v4`），模型默认 `glm-5.3`（轻量高频可选 `glm-5.3-flash`）。
-   - 若选 `enterprise-vpc` / `onprem-airgap`：收集内网 `API Base URL`、模型名、以及（如断外网）内网沙箱镜像地址。
-   - **安全铁律**：让用户把密钥放到环境变量 `INPUT_GLM_KEY` 中再运行配置脚本，**严禁在聊天记录或命令行历史里明文粘贴生产密钥**，脚本执行输出也严禁打印明文 Key。
-
-3. **写入统一配置并测通连接**：
-   - 公有云示例：
-     ```bash
-     python3 "<SKILL_DIR>/scripts/setup_env.py" \
-       --profile public-zdr \
-       --provider coding-plan \
-       --model glm-5.3 \
-       --api-key-env INPUT_GLM_KEY \
-       --test-connection
-     ```
-   - 国企内网私有化示例（附生成离线 Docker 镜像打包/导入傻瓜命令）：
-     ```bash
-     python3 "<SKILL_DIR>/scripts/setup_env.py" \
-       --profile onprem-airgap \
-       --api-base https://glm.intranet.corp/v1 \
-       --model glm-5.3 \
-       --sandbox-image registry.intranet.corp/sec/audit-sandbox:latest \
-       --api-key-env INPUT_GLM_KEY \
-       --print-airgap-guide
-     ```
-
-4. **输出验收摘要**：
-   - 向用户汇报：① 配置文件路径与权限（`0600`）；② 当前档位与接口地址；③ 模型连通性结果；④ 本地 Docker、Strix CLI 与沙盒镜像就绪状态；⑤ 提示现在可以直接调用 `whitebox-deep-audit`、`blackbox-deep-audit` 或其他安全 Skill。
+## 常见连接报错速查
+- **`HTTP 401`**：Key 无效、过期或通道选错（`coding-plan` Key 不能直连 `open.bigmodel.cn`，反之亦然）。
+- **`HTTP 404`**：`--api-base` 末尾多写了 `/chat/completions`，或模型名拼写与该网关提供的 ID 不一致。
+- **连接超时**：企业/内网环境需检查代理设置或确认内网网关端口放通。

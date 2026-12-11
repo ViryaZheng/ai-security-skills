@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: 上线前安全审查。只读检查当前改动或指定路径，只报证据完整的高危漏洞，用户确认后做最小修复。仅在用户输入 /security-review 或明确要求“安全审查 / security review”时使用。
+description: 上线前轻量代码安全审查。只读检查当前 git diff 改动或指定路径，2 分钟内只报证据完整的高危漏洞，用户确认后做最小修复。仅在用户输入 /security-review 或明确要求“安全审查 / security review / PR 改动安全检查”时使用。不用于发版前全仓隔离沙盒深度 PoC 验证（用 whitebox-deep-audit）或无源码在线 URL 黑盒测试（用 blackbox-deep-audit）。
 effort: high
 allowed-tools: Read Grep Glob Bash(git status:*) Bash(git diff:*) Bash(git show:*) Bash(git log:*)
 disallowed-tools: Edit Write NotebookEdit Agent
