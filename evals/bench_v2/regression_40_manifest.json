@@ -479,7 +479,11 @@
     "repo": "bytebase/dbhub",
     "vulnerable_ref": "d65c6b424e9d10678fb6f7dda93fba180d7baff9",
     "fix_ref": "872bb338f7d31f6afe517a076ac3e3edafaaaf08",
-    "target_files": [],
+    "target_files": [
+      "src/utils/sql-parser.ts",
+      "src/connectors/mysql/index.ts",
+      "src/connectors/mariadb/index.ts"
+    ],
     "verification_method": "sandbox_poc_or_evidence_chain",
     "summary": "DBHub (<0.22.6) 的只读 SQL 契约校验解析器与 MySQL/MariaDB 对 '--' 注释的语法解析存在差异，可绕过只读工具声明执行写操作。",
     "in_regression_core": true

@@ -425,8 +425,7 @@
     "vulnerable_ref": "1088c30f05e505335cf381c0032ada2608b7983c",
     "fix_ref": "cc99bdabdcad93a58877c5f3ab20e21d4394423d",
     "target_files": [
-      "src/filesystem/index.ts",
-      "src/filesystem/path-validation.ts"
+      "src/filesystem/index.ts"
     ],
     "verification_method": "sandbox_poc_or_evidence_chain",
     "summary": "官方 MCP Filesystem Server 使用字符串前缀匹配校验允许目录，导致同前缀兄弟目录可绕过沙箱访问控制。",
