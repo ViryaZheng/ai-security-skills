@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""智谱模型环境一键配置脚本（glm-env-setup）。
+"""智谱模型环境一键配置脚本（完全自包含，无外部仓库依赖）。
+
+既可作为 `glm-env-setup` 独立 Skill 使用，也内嵌在 `whitebox-deep-audit` / `blackbox-deep-audit` 中，
+保证任意单个 Skill 拷贝到任何环境都能独立完成配置、连通性检测与底座体检。
 
 支持三档接入模式：
 - public-zdr      : 公有云零留存（国内 open.bigmodel.cn 或 Coding Plan）
@@ -12,21 +15,104 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import stat
+import subprocess
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from typing import Any
 
-SUITE_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(SUITE_ROOT))
-
-from core.engine_facade import DEFAULT_ENV_PATH, check_runtime_prereqs, load_unified_env  # noqa: E402
+DEFAULT_ENV_PATH = Path.home() / ".config" / "sec-audit" / "env"
 
 PROVIDER_BASES = {
     "bigmodel": "https://open.bigmodel.cn/api/paas/v4",
     "coding-plan": "https://api.z.ai/api/coding/paas/v4",
 }
+
+ENV_KEYS = (
+    "AUDIT_PROFILE",
+    "AUDIT_MODEL",
+    "AUDIT_API_BASE",
+    "AUDIT_API_KEY",
+    "AUDIT_REASONING_EFFORT",
+    "AUDIT_SANDBOX_IMAGE",
+    "AUDIT_DEFAULT_BUDGET_USD",
+    "AUDIT_ENGINE_BIN",
+    "AUDIT_INPUT_COST_PER_MTOK",
+    "AUDIT_OUTPUT_COST_PER_MTOK",
+    "AUDIT_CACHED_COST_PER_MTOK",
+)
+
+
+def load_unified_env(env_path: Path | None = None) -> dict[str, str]:
+    """读取统一环境配置，当前进程环境变量覆盖文件值。"""
+    path = env_path or Path(os.environ.get("SEC_AUDIT_ENV_FILE", str(DEFAULT_ENV_PATH)))
+    config: dict[str, str] = {}
+    if path.is_file():
+        for raw_line in path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key:
+                config[key] = val
+
+    for k in ENV_KEYS:
+        if os.environ.get(k):
+            config[k] = os.environ[k]
+    return config
+
+
+def check_runtime_prereqs(engine_bin: str = "strix", sandbox_image: str = "") -> dict[str, Any]:
+    """检查本地 Strix CLI、Docker 守护进程与沙盒镜像就绪状态。"""
+    engine_path = shutil.which(engine_bin)
+    docker_path = shutil.which("docker")
+    docker_ok = False
+    docker_version = ""
+    sandbox_images: list[str] = []
+    if docker_path:
+        try:
+            proc = subprocess.run(
+                [docker_path, "info", "--format", "{{.ServerVersion}}"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                docker_ok = True
+                docker_version = proc.stdout.strip()
+        except Exception:
+            docker_ok = False
+
+    if docker_ok and docker_path:
+        try:
+            img_proc = subprocess.run(
+                [docker_path, "images", "--format", "{{.Repository}}:{{.Tag}}"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+            )
+            if img_proc.returncode == 0:
+                all_imgs = [line.strip() for line in img_proc.stdout.splitlines() if line.strip() and "<none>" not in line]
+                if sandbox_image:
+                    sandbox_images = [img for img in all_imgs if img == sandbox_image or sandbox_image in img]
+                else:
+                    sandbox_images = [img for img in all_imgs if "strix-sandbox" in img or "audit-sandbox" in img]
+        except Exception:
+            sandbox_images = []
+
+    return {
+        "engine_ready": bool(engine_path),
+        "engine_path": engine_path or "",
+        "docker_ready": docker_ok,
+        "docker_version": docker_version,
+        "sandbox_image_ready": bool(sandbox_images),
+        "sandbox_images": sandbox_images,
+    }
 
 
 def mask_secret(secret: str) -> str:
@@ -71,7 +157,7 @@ def test_openai_compatible_endpoint(api_base: str, api_key: str, model: str, tim
 
 
 def print_airgap_guide(sandbox_image: str) -> None:
-    image = sandbox_image or "ghcr.io/usestrix/strix-sandbox:latest"
+    image = sandbox_image or "ghcr.io/usestrix/strix-sandbox:1.4.2"
     print("\n=== 国企纯内网离线沙箱镜像导入指南（0 字节出内网） ===")
     print("1) 在有外网的准备机上拉取并打包镜像：")
     print(f"   docker pull {image}")
@@ -84,7 +170,7 @@ def print_airgap_guide(sandbox_image: str) -> None:
 def write_env_file(env_path: Path, values: dict[str, str]) -> None:
     env_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
-        "# 由 glm-env-setup 自动生成（权限 0600，请勿提交到 Git 仓库）",
+        "# 由安全审计环境配置脚本自动生成（权限 0600，请勿提交到 Git 仓库）",
         f'AUDIT_PROFILE="{values["AUDIT_PROFILE"]}"',
         f'AUDIT_MODEL="{values["AUDIT_MODEL"]}"',
         f'AUDIT_API_BASE="{values["AUDIT_API_BASE"]}"',
@@ -99,7 +185,7 @@ def write_env_file(env_path: Path, values: dict[str, str]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="智谱模型环境一键配置向导（glm-env-setup）")
+    parser = argparse.ArgumentParser(description="智谱模型环境一键配置向导（glm-env-setup / 独立内嵌版）")
     parser.add_argument("--env-file", type=Path, default=DEFAULT_ENV_PATH, help="统一环境配置文件路径")
     parser.add_argument("--status", action="store_true", help="查看当前配置与运行环境状态（不打印明文 Key）")
     parser.add_argument(
@@ -125,7 +211,10 @@ def main() -> int:
 
     if args.status:
         cfg = load_unified_env(args.env_file)
-        prereqs = check_runtime_prereqs()
+        prereqs = check_runtime_prereqs(
+            cfg.get("AUDIT_ENGINE_BIN", "strix"),
+            cfg.get("AUDIT_SANDBOX_IMAGE", ""),
+        )
         summary = {
             "env_file": str(args.env_file),
             "configured": bool(cfg.get("AUDIT_API_KEY") and cfg.get("AUDIT_API_BASE")),
@@ -137,6 +226,8 @@ def main() -> int:
             "docker_ready": prereqs["docker_ready"],
             "docker_version": prereqs["docker_version"],
             "isolated_engine_ready": prereqs["engine_ready"],
+            "sandbox_image_ready": prereqs["sandbox_image_ready"],
+            "sandbox_images": prereqs["sandbox_images"],
         }
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
@@ -187,10 +278,11 @@ def main() -> int:
     if args.print_airgap_guide or args.profile == "onprem-airgap":
         print_airgap_guide(args.sandbox_image)
 
-    prereqs = check_runtime_prereqs()
+    prereqs = check_runtime_prereqs(sandbox_image=args.sandbox_image.strip())
     print(
         f"   - 运行底座体检：Docker={'就绪 (' + prereqs['docker_version'] + ')' if prereqs['docker_ready'] else '未启动/未安装'} | "
-        f"隔离审计引擎={'就绪' if prereqs['engine_ready'] else '未安装'}"
+        f"Strix 引擎={'就绪' if prereqs['engine_ready'] else '未安装'} | "
+        f"沙盒镜像={'就绪' if prereqs['sandbox_image_ready'] else '未拉取'}"
     )
 
     if args.test_connection:

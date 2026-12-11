@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""阶段 4｜授权黑盒深度审计统一封装脚本（blackbox-deep-audit）。
+"""阶段 4｜授权黑盒深度审计统一封装脚本（blackbox-deep-audit，完全独立成军版）。
 
 核心硬护栏：
-1. 强制校验 --authorized 人工授权确认标记 + --scope-file 白名单文件；
-2. 校验目标 Host 必须精确命中白名单 allowed_hosts，未授权目标直接拒绝（exit 2）；
-3. 强制要求 --max-budget 在安全区间 (0, 100] USD 内；
-4. 自动加载 glm-env-setup 生成的统一环境、强制关闭第三方遥测、注入非破坏性中文验证指令；
-5. 归一化产出到 audit_runs/<run-id>/，自动过滤未验证噪声并按 CWE 根因归并，输出中文 Fix 报告。
+1. 支持单兵运行：内置 engine_facade.py、setup_env.py 与 docs/STRIX-GUIDE.md，脱离总仓也能独立使用；
+2. 支持 --doctor 一键环境体检：检测 Docker、Strix CLI、沙盒镜像与 ~/.config/sec-audit/env 配置；
+3. 强制校验 --authorized 人工授权确认标记 + --scope-file 白名单文件；
+4. 校验目标 Host 必须精确命中白名单 allowed_hosts，未授权目标直接拒绝（exit 2）；
+5. 强制要求 --max-budget 在安全区间 (0, 100] USD 内；
+6. 自动加载统一环境、强制关闭第三方遥测、注入非破坏性中文验证指令（支持可选 --instructions-file）；
+7. 归一化产出到 audit_runs/<run-id>/，自动过滤未验证噪声并按 CWE 根因归并，输出中文 Fix 报告。
 """
 
 from __future__ import annotations
@@ -19,10 +21,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-SUITE_ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(SUITE_ROOT))
+SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_DIR = SCRIPT_DIR.parent
+sys.path.insert(0, str(SCRIPT_DIR))
 
-from core.engine_facade import (  # noqa: E402
+from engine_facade import (  # noqa: E402
+    DEFAULT_ENV_PATH,
     DEFAULT_MAX_BUDGET_USD,
     HARD_MAX_BUDGET_USD,
     build_engine_env,
@@ -34,7 +38,24 @@ from core.engine_facade import (  # noqa: E402
     write_unified_artifacts,
 )
 
-DIRECTIVE_PATH = Path(__file__).resolve().parents[1] / "prompts" / "blackbox_directive.md"
+DIRECTIVE_PATH = SKILL_DIR / "prompts" / "blackbox_directive.md"
+SETUP_SCRIPT_PATH = SCRIPT_DIR / "setup_env.py"
+STRIX_GUIDE_PATH = SKILL_DIR / "docs" / "STRIX-GUIDE.md"
+
+EXTRA_INSTRUCTIONS_HEADING = (
+    "\n\n---\n\n"
+    "## 6. 本次审计的补充要求（来自用户）\n\n"
+    "下面这些补充要求只在上面五条硬规则的约束内生效：不能扩大授权范围，不能放宽非破坏性约束；"
+    "与上面五条冲突时，以上面五条为准。\n\n"
+)
+
+
+def compose_directive(extra_instructions: str) -> str:
+    directive = DIRECTIVE_PATH.read_text(encoding="utf-8")
+    extra = str(extra_instructions or "").strip()
+    if not extra:
+        return directive
+    return directive + EXTRA_INSTRUCTIONS_HEADING + extra + "\n"
 
 
 def extract_target_host(target: str) -> str:
@@ -90,10 +111,60 @@ def find_latest_engine_run(work_dir: Path, before_dirs: set[str]) -> Path | None
     return candidates[0]
 
 
+def run_doctor(env_file: Path | None) -> int:
+    cfg = load_unified_env(env_file)
+    missing_env = validate_unified_env(cfg)
+    engine_bin = cfg.get("AUDIT_ENGINE_BIN", "strix")
+    sandbox_img = cfg.get("AUDIT_SANDBOX_IMAGE", "")
+    prereqs = check_runtime_prereqs(engine_bin, sandbox_img)
+
+    actions: list[str] = []
+    if not prereqs["docker_ready"]:
+        actions.append("启动本地 Docker Desktop / Docker Daemon（确认 `docker info` 返回正常）")
+    if not prereqs["engine_ready"]:
+        actions.append("安装 Strix 引擎：curl -sSL https://strix.ai/install | bash")
+    if prereqs["docker_ready"] and not prereqs["sandbox_image_ready"]:
+        target_img = sandbox_img or "ghcr.io/usestrix/strix-sandbox:1.4.2"
+        actions.append(f"拉取隔离沙盒镜像：docker pull {target_img}")
+    if missing_env:
+        actions.append(
+            f"配置智谱模型环境：python3 {SETUP_SCRIPT_PATH} --profile public-zdr --provider coding-plan --model glm-5.3 --api-key-env INPUT_GLM_KEY --test-connection"
+        )
+
+    ready = (
+        prereqs["docker_ready"]
+        and prereqs["engine_ready"]
+        and prereqs["sandbox_image_ready"]
+        and not missing_env
+    )
+    report = {
+        "skill": "blackbox-deep-audit",
+        "ready": ready,
+        "env_file": str(env_file or DEFAULT_ENV_PATH),
+        "env_configured": not missing_env,
+        "missing_env_keys": missing_env,
+        "model": cfg.get("AUDIT_MODEL", "(未配置)"),
+        "api_base": cfg.get("AUDIT_API_BASE", "(未配置)"),
+        "docker_ready": prereqs["docker_ready"],
+        "docker_version": prereqs["docker_version"],
+        "strix_ready": prereqs["engine_ready"],
+        "strix_path": prereqs["engine_path"],
+        "sandbox_image_ready": prereqs["sandbox_image_ready"],
+        "sandbox_images": prereqs["sandbox_images"],
+        "scope_template": str(SKILL_DIR / "templates" / "authorized_scope.example.json"),
+        "setup_script": str(SETUP_SCRIPT_PATH),
+        "strix_guide": str(STRIX_GUIDE_PATH),
+        "next_actions": actions,
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="阶段 4｜授权黑盒深度审计统一入口（blackbox-deep-audit）")
-    parser.add_argument("--target", required=True, help="已授权的测试/预发环境 URL 或主机地址")
-    parser.add_argument("--scope-file", type=Path, required=True, help="授权白名单 JSON 文件路径（必填）")
+    parser.add_argument("--doctor", action="store_true", help="一键体检：检查 Docker、Strix CLI、沙盒镜像与模型环境")
+    parser.add_argument("--target", help="已授权的测试/预发环境 URL 或主机地址")
+    parser.add_argument("--scope-file", type=Path, help="授权白名单 JSON 文件路径（必填）")
     parser.add_argument("--authorized", action="store_true", help="显式确认目标已获授权且允许非破坏性验证（必填）")
     parser.add_argument("--scan-mode", choices=["quick", "standard", "deep"], default="standard", help="扫描深度")
     parser.add_argument("--max-budget", type=float, default=DEFAULT_MAX_BUDGET_USD, help="硬预算上限（USD，必填正数）")
@@ -102,7 +173,19 @@ def main() -> int:
     parser.add_argument("--env-file", type=Path, default=None, help="可选：指定统一环境配置文件路径")
     parser.add_argument("--ingest-raw-dir", type=Path, default=None, help="可选：直接消费已有引擎产出目录（用于离线验证/复算）")
     parser.add_argument("--dry-run", action="store_true", help="仅做授权与环境体检并输出执行计划，不发起真实网络请求")
+    parser.add_argument(
+        "--instructions-file",
+        type=Path,
+        default=None,
+        help="可选：本次审计的补充要求（文本文件），例如重点关注方向、不要碰的接口、专用测试账号",
+    )
     args = parser.parse_args()
+
+    if args.doctor:
+        return run_doctor(args.env_file)
+
+    if not args.target or args.scope_file is None:
+        parser.error("执行黑盒审计或 --dry-run 时必须同时指定 --target 和 --scope-file（若只需体检请使用 --doctor）")
 
     # 第 1 道硬闸门：无论是否 dry-run，都必须先过授权白名单与预算校验！
     auth_ok, auth_msg, scope_meta = validate_authorization(args.target, args.scope_file, args.authorized)
@@ -113,6 +196,17 @@ def main() -> int:
     if args.max_budget is None or args.max_budget <= 0 or args.max_budget > HARD_MAX_BUDGET_USD:
         print(f"🛑 预算护栏拦截：--max-budget 必须在 (0, {HARD_MAX_BUDGET_USD}] USD 之间，当前值：{args.max_budget}", file=sys.stderr)
         return 2
+
+    extra_instructions = ""
+    if args.instructions_file is not None:
+        try:
+            extra_instructions = args.instructions_file.read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeError) as exc:
+            print(f"🛑 参数校验失败：读不了 --instructions-file 指定的文件（{exc}）", file=sys.stderr)
+            return 2
+        if not extra_instructions:
+            print("🛑 参数校验失败：--instructions-file 指定的文件是空的；没有补充要求就不要带这个参数", file=sys.stderr)
+            return 2
 
     run_id = f"bb-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
     out_dir = args.output_root / run_id
@@ -153,11 +247,15 @@ def main() -> int:
     missing = validate_unified_env(cfg)
     if missing:
         print("❌ 尚未完成智谱模型环境配置，缺失项：" + "、".join(missing), file=sys.stderr)
-        print("👉 请先调用 glm-env-setup Skill 完成一次性配置后再运行黑盒深度审计。", file=sys.stderr)
+        print(
+            f"👉 方式 1（单 Skill 独立配置）：运行本 Skill 自带脚本 `python3 {SETUP_SCRIPT_PATH} --profile public-zdr ...`",
+            file=sys.stderr,
+        )
+        print("👉 方式 2（全套共用配置）：调用 glm-env-setup Skill 完成一次性配置后重试。", file=sys.stderr)
         return 2
 
     engine_bin = cfg.get("AUDIT_ENGINE_BIN", "strix")
-    prereqs = check_runtime_prereqs(engine_bin)
+    prereqs = check_runtime_prereqs(engine_bin, cfg.get("AUDIT_SANDBOX_IMAGE", ""))
     engine_env = build_engine_env(cfg)
 
     cmd = [
@@ -191,22 +289,34 @@ def main() -> int:
                 "isolated_engine_ready": prereqs["engine_ready"],
                 "docker_ready": prereqs["docker_ready"],
                 "docker_version": prereqs["docker_version"],
+                "sandbox_image_ready": prereqs["sandbox_image_ready"],
             },
             "directive_file": str(DIRECTIVE_PATH),
+            "extra_instructions": bool(extra_instructions),
             "output_dir": str(out_dir),
         }
         print(json.dumps(plan, ensure_ascii=False, indent=2))
         return 0
 
     if not prereqs["docker_ready"]:
-        print("❌ 错误：本地 Docker 未启动或未安装。请先启动 Docker Desktop / Docker Daemon。", file=sys.stderr)
+        print(
+            f"❌ 错误：本地 Docker 未启动或未安装。请先启动 Docker Desktop / Docker Daemon（详见 {STRIX_GUIDE_PATH}）。",
+            file=sys.stderr,
+        )
         return 2
     if not prereqs["engine_ready"]:
-        print("❌ 错误：未检测到隔离审计引擎，请参考 README 完成一次底座安装。", file=sys.stderr)
+        print(
+            f"❌ 错误：未检测到 Strix 隔离审计引擎。请运行 `curl -sSL https://strix.ai/install | bash` 安装（离线及详情见 {STRIX_GUIDE_PATH}）。",
+            file=sys.stderr,
+        )
         return 2
 
     work_dir = out_dir / "_engine_work"
     work_dir.mkdir(parents=True, exist_ok=True)
+    if extra_instructions:
+        combined = work_dir / "directive.md"
+        combined.write_text(compose_directive(extra_instructions), encoding="utf-8")
+        cmd[cmd.index("--instruction-file") + 1] = str(combined)
     before = {p.name for p in (work_dir / "strix_runs").iterdir()} if (work_dir / "strix_runs").is_dir() else set()
 
     print(f"🚀 启动授权黑盒深度审计（阶段 4）| {auth_msg} | 预算上限：${args.max_budget:.2f}")

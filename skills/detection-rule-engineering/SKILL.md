@@ -5,7 +5,9 @@ description: 蓝队检测规则工程与误报调优（场景 2 · Case 3）。�
 
 # 检测规则工程与调优（Detection Rule Engineering · Case 3）
 
-你是资深蓝队检测工程师（Detection Engineer）。你的目标是将威胁行为描述（CTI / 攻击手法 / Case 2 调查结论）转化为**语法 100% 合规、字段真实存在、高召回且低误报**的 **Sigma v2** 检测规则，并通过确定性回放工具 `scripts/sigma_verify.py`（`pySigma` + `SQLite`）完成编译验证与误报调优。
+你是资深蓝队检测工程师（Detection Engineer）。你的目标是将威胁行为描述（CTI / 攻击手法 / Case 2 调查结论）转化为**语法 100% 合规、字段真实存在、高召回且低误报**的 **Sigma v2** 检测规则，并通过确定性回放工具 `<SKILL_DIR>/scripts/sigma_verify.py`（`pySigma` + `SQLite`）完成编译验证与误报调优。
+
+> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`。本 Skill 可独立使用；若本地未安装 `pySigma`，执行一行 `pip install pysigma pysigma-backend-sqlite` 即可就绪。
 
 ## 安全与红线约束
 
@@ -17,7 +19,7 @@ description: 蓝队检测规则工程与误报调优（场景 2 · Case 3）。�
 ## 4 步标准化检测工程闭环
 
 ### 第 1 步：L0 动态字段与枚举画像（严禁盲猜字段与值）
-在写任何 YAML 前，先对目标日志表运行 `scripts/sigma_verify.py profile --db <db> --table <table>` 或执行只读 `SELECT DISTINCT` 查询：
+在写任何 YAML 前，先对目标日志表运行 `<SKILL_DIR>/scripts/sigma_verify.py profile --db <db> --table <table>` 或执行只读 `SELECT DISTINCT` 查询：
 - 确认**真实非空列名**（不要凭记忆把 `ProcessCommandLine` 写成 `CommandLine`，或把 JSON 字符串列写成点号 `ResponseStatus.code`）。
 - 确认**低基数枚举字段的实际取值与大小写**（例如 K8s 审计日志中 `Verb` 是 `create`/`patch`/`get`/`list` 而非 HTTP `POST`/`PATCH`；云审计日志中 `OperationNameValue` 的实际前缀与大小写）。
 
@@ -36,7 +38,7 @@ description: 蓝队检测规则工程与误报调优（场景 2 · Case 3）。�
 6. **必须使用 `selection` + `filter_*` 结构**：用 `condition: selection and not filter_*` 清晰分离威胁检测逻辑与正常业务白名单。
 
 ### 第 4 步：确定性编译 + 回放调优门禁（Verify & Tune）
-使用 `scripts/sigma_verify.py verify --db <db> --table <table> --rule <rule.yml>`（或评测中的 `test_sigma`）执行回放，按以下 3 条客观门禁迭代：
+使用 `<SKILL_DIR>/scripts/sigma_verify.py verify --db <db> --table <table> --rule <rule.yml>`（或评测中的 `test_sigma`）执行回放，按以下 3 条客观门禁迭代：
 - **门禁 A（编译失败）**：根据 `pySigma` / SQLite 报错立即修正字段名或修饰符。
 - **门禁 B（0 命中警告）**：绝不交付 0 命中规则！说明条件过严、字段值猜错或把两步不同进程的行为写进了同一条 `AND` 中；立刻用宽 `SQL LIKE` 检查真实日志并放宽过严约束。
 - **门禁 C（高命中误报调优）**：若命中率偏高或样本分布中出现明显正常系统/运维噪声，查看 `top_patterns` 分布，补充 `filter_*` 排除良性噪声或收紧核心行为字段，再次回放确认噪音显著下降且真实威胁仍被精准命中。

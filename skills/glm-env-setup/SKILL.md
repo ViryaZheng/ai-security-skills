@@ -1,11 +1,13 @@
 ---
 name: glm-env-setup
-description: 智谱模型环境一键配置向导。用于一次性配置并检测智谱公有云 ZDR、企业专属集群或国企内网私有化模型接口，生成全套安全审计 Skills（阶段 0–4）共用的统一配置文件。当用户要配置智谱 API、切换内网/私有化模型地址或排查连接问题时使用。
+description: 智谱模型环境一键配置向导（可独立运行）。用于一次性配置并检测智谱公有云 ZDR、企业专属集群或国企内网私有化模型接口，生成全套安全审计 Skills（阶段 0–4 与蓝队 SOC）共用的统一配置文件 ~/.config/sec-audit/env。当用户要配置智谱 API、切换内网/私有化模型地址或排查连接问题时使用。
 ---
 
 # 智谱模型环境一键配置（`glm-env-setup`）
 
-本 Skill 只做一件事：**帮用户一次性配好智谱大模型接入环境并测通连接**，把配置安全写入 `~/.config/sec-audit/env`（文件权限自动设为 `0600`）。配完一次后，后续所有安全审计 Skill（`whitebox-deep-audit`、`blackbox-deep-audit` 等）直接读取该配置，无需重复设置 API Key 或内网地址。
+本 Skill 可单独安装运行，只做一件事：**帮用户一次性配好智谱大模型接入环境并测通连接**，把配置安全写入 `~/.config/sec-audit/env`（文件权限自动设为 `0600`）。配完一次后，后续所有安全审计 Skill（`whitebox-deep-audit`、`blackbox-deep-audit`、`alert-log-analysis` 等）直接共享该配置，无需重复设置 API Key 或内网地址。
+
+> 记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`，下文所有脚本均相对 `<SKILL_DIR>` 执行，不依赖外部总仓路径。
 
 ---
 
@@ -23,7 +25,7 @@ description: 智谱模型环境一键配置向导。用于一次性配置并检�
 
 1. **先查当前状态**（不打印任何明文 Key）：
    ```bash
-   python3 ~/.local/share/ai-security-skills/skills/glm-env-setup/scripts/setup_env.py --status
+   python3 "<SKILL_DIR>/scripts/setup_env.py" --status
    ```
    - 如果已配置且连通性正常，直接告知用户当前档位、模型名和掩码后的地址，询问是否需要覆盖修改。
 
@@ -36,7 +38,7 @@ description: 智谱模型环境一键配置向导。用于一次性配置并检�
 3. **写入统一配置并测通连接**：
    - 公有云示例：
      ```bash
-     python3 ~/.local/share/ai-security-skills/skills/glm-env-setup/scripts/setup_env.py \
+     python3 "<SKILL_DIR>/scripts/setup_env.py" \
        --profile public-zdr \
        --provider coding-plan \
        --model glm-5.3 \
@@ -45,7 +47,7 @@ description: 智谱模型环境一键配置向导。用于一次性配置并检�
      ```
    - 国企内网私有化示例（附生成离线 Docker 镜像打包/导入傻瓜命令）：
      ```bash
-     python3 ~/.local/share/ai-security-skills/skills/glm-env-setup/scripts/setup_env.py \
+     python3 "<SKILL_DIR>/scripts/setup_env.py" \
        --profile onprem-airgap \
        --api-base https://glm.intranet.corp/v1 \
        --model glm-5.3 \
@@ -55,4 +57,4 @@ description: 智谱模型环境一键配置向导。用于一次性配置并检�
      ```
 
 4. **输出验收摘要**：
-   - 向用户汇报：① 配置文件路径与权限（`0600`）；② 当前档位与接口地址；③ 模型连通性结果；④ 本地 Docker 与隔离审计引擎就绪状态；⑤ 提示现在可以直接调用 `whitebox-deep-audit` 或 `blackbox-deep-audit`。
+   - 向用户汇报：① 配置文件路径与权限（`0600`）；② 当前档位与接口地址；③ 模型连通性结果；④ 本地 Docker、Strix CLI 与沙盒镜像就绪状态；⑤ 提示现在可以直接调用 `whitebox-deep-audit`、`blackbox-deep-audit` 或其他安全 Skill。

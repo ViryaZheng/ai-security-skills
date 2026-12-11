@@ -123,12 +123,13 @@ def build_engine_env(config: dict[str, str]) -> dict[str, str]:
     return env
 
 
-def check_runtime_prereqs(engine_bin: str = "strix") -> dict[str, Any]:
-    """检查本地隔离引擎二进制与 Docker 守护进程状态。"""
+def check_runtime_prereqs(engine_bin: str = "strix", sandbox_image: str = "") -> dict[str, Any]:
+    """检查本地隔离引擎二进制、Docker 守护进程与沙盒镜像状态。"""
     engine_path = shutil.which(engine_bin)
     docker_path = shutil.which("docker")
     docker_ok = False
     docker_version = ""
+    sandbox_images: list[str] = []
     if docker_path:
         try:
             proc = subprocess.run(
@@ -143,11 +144,30 @@ def check_runtime_prereqs(engine_bin: str = "strix") -> dict[str, Any]:
         except Exception:
             docker_ok = False
 
+    if docker_ok and docker_path:
+        try:
+            img_proc = subprocess.run(
+                [docker_path, "images", "--format", "{{.Repository}}:{{.Tag}}"],
+                capture_output=True,
+                text=True,
+                timeout=8,
+            )
+            if img_proc.returncode == 0:
+                all_imgs = [line.strip() for line in img_proc.stdout.splitlines() if line.strip() and "<none>" not in line]
+                if sandbox_image:
+                    sandbox_images = [img for img in all_imgs if img == sandbox_image or sandbox_image in img]
+                else:
+                    sandbox_images = [img for img in all_imgs if "strix-sandbox" in img or "audit-sandbox" in img]
+        except Exception:
+            sandbox_images = []
+
     return {
         "engine_ready": bool(engine_path),
         "engine_path": engine_path or "",
         "docker_ready": docker_ok,
         "docker_version": docker_version,
+        "sandbox_image_ready": bool(sandbox_images),
+        "sandbox_images": sandbox_images,
     }
 
 

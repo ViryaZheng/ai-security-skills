@@ -13,7 +13,7 @@ description: 蓝队事件调查、跨源威胁溯源与 HITL 处置闭环（场�
 ## 一、四步通用蓝队多跳溯源 SOP（不绑定任何特定 SIEM 表名）
 
 ### Step 1｜L0 动态表结构导航（先看地图，绝不盲查）
-- 调查开始前，先通过 `scripts/schema_digest.py`（或 SIEM MCP 的 schema 接口）获取当前环境的**非空表目录、行数与关键字段**，跳过空表，禁止浪费多轮步数逐表 `DESCRIBE`。
+- 调查开始前，先通过 `<SKILL_DIR>/scripts/schema_digest.py`（或 SIEM MCP 的 schema 接口）获取当前环境的**非空表目录、行数与关键字段**，跳过空表，禁止浪费多轮步数逐表 `DESCRIBE`。（记本 `SKILL.md` 所在目录为 `<SKILL_DIR>`，本 Skill 仅依赖 Python 3 标准库，可独立运行。）
 - 识别数据底座中的三类逻辑表：
   1. **高信噪比摘要/告警表**（如事件摘要、告警列表、告警证据关联表）
   2. **身份与认证日志表**（登录、目录变更、云审计、邮件）
@@ -44,5 +44,5 @@ description: 蓝队事件调查、跨源威胁溯源与 HITL 处置闭环（场�
 
 ## 二、离线与在线 MCP 双模式无缝切换
 
-- **离线多表日志库 / POC / 评测模式**：通过 `scripts/schema_digest.py` 直接以 **只读模式（`mode=ro` + 写语句拦截）** 连接本地 SQLite / MySQL / 导出日志包，自动执行字段瘦身与观测截断保护。
+- **离线多表日志库 / POC / 评测模式**：通过 `<SKILL_DIR>/scripts/schema_digest.py` 直接以 **只读模式（`mode=ro` + 写语句拦截）** 连接本地 SQLite / MySQL / 导出日志包，自动执行字段瘦身与观测截断保护。
 - **在线实时 SIEM 模式**：将底层只读查数接口替换为现成的 **Wazuh MCP（`wazuh:read`）**、**Elasticsearch MCP（只读 ES|QL）** 或客户伙伴 SIEM MCP，上层四步溯源 SOP **零修改直接复用**。

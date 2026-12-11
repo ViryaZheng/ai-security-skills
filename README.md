@@ -1,22 +1,36 @@
 # 全生命周期中文 AI 安全 Skills 总仓（`ai-security-skills`）
 
-一个仓库收齐 **「1 个公共环境配置底座 + 场景 1（AI 漏扫 5 阶段）+ 场景 2（AI 安全运营：Case 1 告警降噪 + Case 2 事件溯源 + Case 3 检测规则工程与调优）+ 全真实上游评估集」**。每个 Skill 独立成目录，支持一行装全套或按需单装。
+一个仓库收齐 **「1 个公共环境配置底座 + 场景 1（AI 漏扫 5 阶段）+ 场景 2（AI 安全运营：Case 1 告警降噪 + Case 2 事件溯源 + Case 3 检测规则工程与调优）+ 全真实上游评估集」**。
+
+> **核心设计原则：每个 Skill 均完全独立成军（Standalone）**
+> 任意单个 `skills/<name>/` 目录都自带全部脚本、配置工具、指令与说明书（零跨目录依赖、零硬编码总仓路径）：**分则单独拷走即可独立作战，合则共享 `~/.config/sec-audit/env` 形成全生命周期防线**。
 
 ---
 
-## 一、30 秒傻瓜上手（一行安装 → 配一次 Key → 直接用）
+## 一、30 秒傻瓜上手（全装 / 单装任意 1 个 / 离线装）
 
 ```bash
-# 1) 一行安装全套中文安全 Skills（自动注册到 ~/.agents/skills/ 与 ~/.zcode/skills/）
+# 1) 一行安装全套 8 个独立 Skill（自动注册到 ~/.agents/skills、~/.zcode/skills、~/.claude/skills）
 curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash
 
-# 2) 按需只装「场景 2｜AI 安全运营」（环境底座 + Case 1 告警降噪 + Case 2 威胁溯源 + Case 3 检测规则工程）
-curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only glm-env-setup,alert-log-analysis,incident-investigation,detection-rule-engineering
+# 2) 按需只装任意 1 个独立 Skill（例如只装白盒深度审计，或只装零依赖的 MCP + 轻量审查）
+curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only whitebox-deep-audit
+curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --pack lite
+
+# 3) 按需只装「场景 2｜AI 安全运营」4 件套
+curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --pack soc
+
+# 4) 白盒/黑盒深度审计顺手一键装 Strix 引擎与沙盒镜像（纯内网离线部署见 docs/STRIX-GUIDE.md）
+curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --pack audit --setup-strix
 ```
 
+### Strix 隔离引擎安装与使用说明书
+白盒（`whitebox-deep-audit`）与黑盒（`blackbox-deep-audit`）底层封装了开源隔离审计引擎 **Strix**（Apache-2.0），既可以通过我们的 Skill 一键带护栏调用，也可以直接把 Strix 当命令行工具使用。完整安装、接智谱 GLM API、零遥测配置、纯内网离线导入与报错速查，见：
+- 📖 **[《Strix 隔离安全审计引擎｜安装与使用说明书》](docs/STRIX-GUIDE.md)**（白盒与黑盒 Skill 目录的 `docs/STRIX-GUIDE.md` 内均自带独立副本）
+
 安装完成后，在 ZCode / Claude Code / Antigravity 中：
-1. 首次使用先跑一次 **`/glm-env-setup`**（公有云 ZDR / 企业 VPC / 国企纯内网三档任选，后续全部 Skill 自动复用 `~/.config/sec-audit/env`）；
-2. **代码/应用漏扫**：输入 `/security-review`、`/whitebox-deep-audit` 或 `/blackbox-deep-audit`；
+1. **零依赖即用（无需 Docker / 无需配 Key）**：直接输入 **`/skill-mcp-audit <扩展路径>`** 或 **`/security-review`**；
+2. **深度沙盒漏扫（单装可用）**：输入 **`/whitebox-deep-audit`** 或 **`/blackbox-deep-audit`**（首次可运行自带 `--doctor` 体检，并用自带 `scripts/setup_env.py` 或 `/glm-env-setup` 配一次 `~/.config/sec-audit/env`）；
 3. **告警降噪与日志分析（Case 1）**：直接输入 **`/alert-log-analysis <日志文件或目录>`**（支持 SIEM/WAF/EDR/NDR/CloudTrail/Syslog 的 JSONL/JSON/CSV/文本）；
 4. **事件调查与跨源溯源（Case 2）**：输入 **`/incident-investigation <只读日志库或线索>`**（支持离线 SQLite/MySQL 多表日志与在线 Wazuh/Elastic MCP）；
 5. **检测规则工程与误报调优（Case 3）**：输入 **`/detection-rule-engineering`**（把 CTI/攻击行为描述转化为合规 Sigma v2 规则，自动经 `pySigma` 编译与历史日志回放调优）。
