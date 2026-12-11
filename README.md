@@ -82,8 +82,8 @@ bash evals/cti_realm/setup_cti_realm_env.sh
 ```
 
 ### 3.2 场景 1｜AI 漏扫（[`evals/README.md`](evals/README.md)）
-对齐 Anthropic 官方 Agent / Skill / 安全评估方法论（双层 **Capability 120 题 + Regression 32 题**、**`With-Skill` vs. `Without-Skill` 成对盲测**、**沙箱确定性 PoC 验真**、**`pass@k` / `pass^k` 稳定性**与 **Transcript 轨迹归因**），覆盖 **Skills / MCP / 白盒代码审计 / 黑盒应用审计** 四大赛道，并强制按 **难度（简/中/复）× 仓库规模（小/中/大）× 新旧威胁（经典 vs 2025–2026 新洞）** 四维自动切片出分：
-- **统一评估体系文档**：[`evals/README.md`](evals/README.md)（含方法论、120 题四赛道配比、切片口径、迭代闭环与 `security-review` 首轮 `Bare vs. Skill` 实测归因）；
+对齐 Anthropic 官方 Agent / Skill / 安全评估方法论（双层 **Capability 300 题 + Regression 40 题**、**`With-Skill` vs. `Without-Skill` 成对盲测**、**沙箱确定性 PoC 验真**、**`pass@k` / `pass^k` 稳定性**与 **Transcript 轨迹归因**），覆盖 **Skills（50）/ MCP（50）/ 白盒代码审计（140）/ 黑盒应用审计（60）** 四大赛道，并按 **9 大漏洞类型 × 难度（简/中/复）× 仓库规模（小/中/大）× 新旧威胁 × 语言** 五维精确配额与自动切片出分：
+- **统一评估体系与全量配额文档**：[`evals/README.md`](evals/README.md)（含上游供给上限、300 题各维度精确配额矩阵、迭代闭环与 `security-review` 首轮 `Bare vs. Skill` 实测归因）；
 - **现有真实上游题库与打分器**：
   - 阶段 3 白盒（[`evals/stage3_whitebox_60.json`](evals/stage3_whitebox_60.json)）：60 例真实上游 CVE；
   - 阶段 4 黑盒（[`evals/stage4_blackbox_24.json`](evals/stage4_blackbox_24.json)）：24 例真实漏洞靶场（含 20 例 2026 小众新洞）；
