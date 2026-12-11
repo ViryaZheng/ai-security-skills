@@ -78,7 +78,7 @@ class StandaloneSkillsTests(unittest.TestCase):
 
     def test_02_whitebox_minimal_3_items_and_standalone(self) -> None:
         sdir = self._copy_isolated("whitebox-deep-audit")
-        self.assertEqual(sorted(p.name for p in sdir.iterdir() if p.name != "__pycache__"), ["SKILL.md", "run.py", "strix"])
+        self.assertEqual(sorted(p.name for p in sdir.iterdir() if p.name != "__pycache__"), ["SKILL.md", "STRIX-GUIDE.md", "run.py", "strix"])
         self.assertTrue((sdir / "strix" / "pyproject.toml").is_file())
         self.assertTrue((sdir / "strix" / "LICENSE").is_file())
 

@@ -5,7 +5,7 @@ description: 阶段 3｜白盒深度审计（主分支定期 / 发版前 / PR �
 
 # 白盒深度审计（`whitebox-deep-audit`｜阶段 3）
 
-> 记本文件所在目录为 `<SKILL_DIR>`。目录内已自带 `strix/` 完整源码，**无需用户手动去 GitHub 下载 Strix**；运行 `run.py` 会自动检查环境，未安装时自动用自带 `./strix` 源码创建 `.venv` 装依赖（内网可传 `--pip-index-url <企业PyPI源>`），并自动关闭遥测、设置 GLM 专属缓存块（`STRIX_CACHE_BLOCK_TOKENS=64`）。
+> 记本文件所在目录为 `<SKILL_DIR>`。目录内已自带 `strix/` 完整源码与 `STRIX-GUIDE.md` 白盒使用说明书，**无需用户手动去 GitHub 下载 Strix**；运行 `run.py` 会自动检查环境，未安装时自动用自带 `./strix` 源码创建 `.venv` 装依赖（内网可传 `--pip-index-url <企业PyPI源>`），并自动关闭遥测、设置 GLM 专属缓存块（`STRIX_CACHE_BLOCK_TOKENS=64`）。
 
 ## 两条硬性铁律
 1. **必须沙盒实证（零猜测噪声）**：仅呈现经过隔离沙盒实证的漏洞，未验证猜测一律丢弃。
