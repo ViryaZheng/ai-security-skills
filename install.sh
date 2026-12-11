@@ -206,7 +206,7 @@ if [ "$HAS_DEEP" -eq 1 ]; then
   echo "• 白盒/黑盒深度审计底座体检："
   echo "    - Docker : $DOCKER_OK"
   echo "    - Strix  : $STRIX_OK（Skill 目录已自带 strix/ 源码，首次运行 run.py 自动安装依赖）"
-  echo "    - 说明书 : ${SRC_ROOT}/docs/STRIX-GUIDE.md"
+  echo "    - 说明书 : 各 Skill 目录内自带 STRIX-GUIDE.md（whitebox-deep-audit / blackbox-deep-audit）"
 fi
 if [ "$HAS_SOC_RULE" -eq 1 ]; then
   echo "• 检测规则工程（detection-rule-engineering）：如尚未安装 pySigma，请执行 pip install pysigma pysigma-backend-sqlite"
