@@ -412,6 +412,102 @@ class DeepAuditSuiteTests(unittest.TestCase):
         self.assertIn("因触达预算上限提前中止", report_text)
         self.assertNotIn("未发现通过沙盒实证的高置信度漏洞 ✅", report_text)
 
+    def test_07_blackbox_auth_hardening_and_resume_guardrails(self) -> None:
+        # 1) --resume without --scope-file / --authorized must be rejected
+        wd = self.root / "fake_wd"
+        (wd / "strix_runs" / "run1").mkdir(parents=True)
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            ["--resume", "run1", "--resume-work-dir", str(wd), "--dry-run"],
+        )
+        self.assertEqual(res.returncode, 2)
+
+        # 2) Backslash URL spoofing must be rejected
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            [
+                "--target", "https://evil.com\\@staging.corp.internal",
+                "--scope-file", str(self.scope_file),
+                "--authorized", "--dry-run",
+            ],
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("[AUTH_SCOPE_BLOCKED]", res.stderr)
+
+        # 3) non_destructive_only missing or string "false" must be rejected
+        bad_scope = self.root / "bad_scope.json"
+        bad_scope.write_text(json.dumps({"allowed_hosts": ["staging.corp.internal"], "non_destructive_only": "false"}), encoding="utf-8")
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            ["--target", "https://staging.corp.internal", "--scope-file", str(bad_scope), "--authorized", "--dry-run"],
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("[AUTH_SCOPE_BLOCKED]", res.stderr)
+
+        # 4) allowed_hosts as plain string must be rejected
+        str_scope = self.root / "str_scope.json"
+        str_scope.write_text(json.dumps({"allowed_hosts": "staging.corp.internal", "non_destructive_only": True}), encoding="utf-8")
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            ["--target", "https://s", "--scope-file", str(str_scope), "--authorized", "--dry-run"],
+        )
+        self.assertEqual(res.returncode, 2)
+
+        # 5) External --api-spec URL outside allowed_hosts must be rejected
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            [
+                "--target", "https://staging.corp.internal",
+                "--api-spec", "https://evil.com/openapi.json",
+                "--scope-file", str(self.scope_file),
+                "--authorized", "--dry-run",
+            ],
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("[AUTH_SCOPE_BLOCKED]", res.stderr)
+
+    def test_08_missing_or_corrupt_status_never_shows_green_pass(self) -> None:
+        # Empty run.json {} -> must flag incomplete ⚠️, never green ✅
+        raw_empty = self.root / "raw_bb_empty"
+        raw_empty.mkdir()
+        (raw_empty / "run.json").write_text("{}", encoding="utf-8")
+        (raw_empty / "vulnerabilities.json").write_text("[]", encoding="utf-8")
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            [
+                "--target", "https://staging.corp.internal",
+                "--scope-file", str(self.scope_file),
+                "--authorized", "--max-budget", "5",
+                "--ingest-raw-dir", str(raw_empty),
+                "--output-root", str(self.root / "out_empty"),
+            ],
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        summary = json.loads(res.stdout)
+        report_text = Path(summary["report_path"]).read_text(encoding="utf-8")
+        self.assertIn("提前中止", report_text)
+        self.assertNotIn("✅", report_text)
+
+        # Corrupt JSON -> no traceback, flags incomplete ⚠️
+        raw_bad = self.root / "raw_bb_corrupt"
+        raw_bad.mkdir()
+        (raw_bad / "run.json").write_text("{bad json", encoding="utf-8")
+        res = self._run(
+            BLACKBOX_SCRIPT,
+            [
+                "--target", "https://staging.corp.internal",
+                "--scope-file", str(self.scope_file),
+                "--authorized", "--max-budget", "5",
+                "--ingest-raw-dir", str(raw_bad),
+                "--output-root", str(self.root / "out_corrupt"),
+            ],
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        summary = json.loads(res.stdout)
+        report_text = Path(summary["report_path"]).read_text(encoding="utf-8")
+        self.assertIn("artifact_parse_error", report_text)
+        self.assertNotIn("✅", report_text)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -74,7 +74,7 @@ python3 run.py \
 ```
 
 ### 2. 双测试账号认证态越权 + 高危动作审批护栏
-用两个专用普通测试账号验证水平越权（IDOR）、垂直提权与业务逻辑漏洞，并开启 `--action-approvals` 防破坏：
+用两个专用普通测试账号验证水平越权（IDOR）、垂直提权与业务逻辑漏洞（账号密码请写入本地文件并通过 `--instructions-file` 传入，避免进入命令行进程列表），并开启 `--action-approvals` 增加额外防破坏保护：
 ```bash
 python3 run.py \
   --target "https://staging.corp.internal" \
@@ -82,7 +82,7 @@ python3 run.py \
   --authorized \
   --scan-mode standard \
   --skills "authentication_jwt,idor,broken_function_level_authorization,business_logic,csrf" \
-  --instruction "使用专用测试账号 userA:TestPass1 与 userB:TestPass2 测试跨账号数据越权与角色提权；禁止调用 /api/reset 或批量删除接口" \
+  --instructions-file "./accounts_and_rules.md" \
   --action-approvals \
   --max-budget 8
 ```
@@ -111,9 +111,12 @@ python3 run.py \
   --max-budget 8
 ```
 
-### 5. 预算触顶 / 中断 → 断点续扫
+### 5. 预算触顶 / 中断 → 断点续扫（仍必须携带原授权参数）
 ```bash
 python3 run.py \
+  --target "https://staging.corp.internal" \
+  --scope-file "./authorized_scope.json" \
+  --authorized \
   --resume "<上次输出的run_name>" \
   --resume-work-dir "<上次输出的_engine_work目录>" \
   --max-budget 10
@@ -121,7 +124,7 @@ python3 run.py \
 
 ### 6. 预演校验 & 本地离线看板
 ```bash
-# 仅校验授权白名单、预算、模型配置和参数（不发任何网络请求）
+# 仅校验授权白名单、预算、模型配置和参数（不发任何网络请求；Docker 是否就绪请读输出 JSON 的 prereqs.docker_ready）
 python3 run.py --target "https://staging.corp.internal" --scope-file ./authorized_scope.json --authorized --dry-run
 
 # 打开 Strix 本地可视化看板查看多 Agent 协作图与验证过程
@@ -142,9 +145,9 @@ python3 run.py --view
 
 ---
 
-## 五、直接裸用 Strix CLI 速查（不用 `run.py` 时）
+## 五、直接裸用 Strix CLI 速查（仅限人工排障，Agent 禁用）
 
-> 注意：直接裸跑 `strix` 不会经过 `run.py` 的授权白名单硬拦截，请务必自行确认目标已获授权！
+> ⚠️ 警告：直接裸跑 `strix` **不会经过 `run.py` 的授权白名单硬拦截**，仅限安全工程师人工排障使用，**Agent 严禁绕过 `run.py` 调用**！
 
 ```bash
 export STRIX_LLM="openai/glm-5.3"
@@ -176,8 +179,8 @@ export STRIX_ACTION_APPROVAL_MODE="auto"
 
 | 现象 / 报错 | 原因与解决方法 |
 |---|---|
-| `目标主机 '...' 不在授权白名单中` | 授权护栏生效：确认目标已授权后，将准确主机名写入 `authorized_scope.json` 的 `allowed_hosts` 并传入 `--authorized`。 |
-| `本地 Docker 未启动或未安装` | 启动 Docker Desktop / `dockerd`，确认 `docker info` 正常。 |
-| `自动安装自带 ./strix 失败` | 纯内网请传 `--pip-index-url <企业PyPI源>`，确认 Python `>= 3.12`。 |
-| 报告显示“因触达预算上限提前中止” | **不可视为安全通过**，用终端输出的 `--resume` 命令追加预算续扫。 |
-| 黑盒扫不到需要登录的业务接口 | 用打法 1（提供 `openapi.yaml`）或打法 2（通过 `--instruction` 提供专用测试账号）。 |
+| `[AUTH_SCOPE_BLOCKED]` | 授权护栏生效：核对目标主机名、`--api-spec` 外链是否准确写入 `allowed_hosts`、`non_destructive_only` 为布尔 `true` 并传入 `--authorized`；白名单只能由用户修改。 |
+| `[ENV_NO_DOCKER]`（或 dry-run 中 `prereqs.docker_ready: false`） | 启动 Docker Desktop / `dockerd`，确认 `docker info` 正常。 |
+| `[ENV_STRIX_INSTALL_FAILED]` | 纯内网请传 `--pip-index-url <企业PyPI源>`，确认 Python `>= 3.12`。 |
+| `[INCOMPLETE_RUN]`（预算/轮次触顶或引擎未正常完成） | **不可视为安全通过**，用终端输出的带授权参数的 `--resume` 命令续扫。 |
+| 黑盒扫不到需要登录的业务接口 | 用打法 1（提供 `openapi.yaml`）或打法 2（通过 `--instructions-file` 提供专用测试账号）。 |
