@@ -360,17 +360,108 @@ def parse_engine_findings(run_dir: Path) -> tuple[list[dict[str, Any]], dict[str
     return raw_findings, run_meta
 
 
-def write_unified_artifacts(*, output_dir: Path, target: str, run_id: str, root_causes: list[dict[str, Any]], dropped_items: list[dict[str, Any]], run_meta: dict[str, Any], budget_usd: float) -> dict[str, Path]:
-    output_dir.mkdir(parents=True, exist_ok=True)
-    findings_path = output_dir / "findings.json"
-    findings_path.write_text(json.dumps({"schema_version": "1.0", "mode": "blackbox-deep-audit", "run_id": run_id, "target": target, "verified_root_causes": root_causes, "dropped_unverified": dropped_items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    manifest_path = output_dir / "scan-manifest.json"
-    manifest_path.write_text(json.dumps({"schema_version": "1.0", "mode": "blackbox-deep-audit", "run_id": run_id, "target": target, "generated_at": datetime.now(timezone.utc).isoformat(), "budget_usd_limit": budget_usd, "verified_root_cause_count": len(root_causes), "dropped_unverified_count": len(dropped_items), "engine_telemetry_disabled": True}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
+def extract_strix_usage(run_meta: dict[str, Any]) -> dict[str, Any]:
     usage = run_meta.get("llm_usage") if isinstance(run_meta.get("llm_usage"), dict) else {}
-    cost_usd, in_tok, out_tok = usage.get("cost"), usage.get("input_tokens"), usage.get("output_tokens")
-    actual_cost = float(cost_usd) if isinstance(cost_usd, (int, float)) and cost_usd > 0 else (((in_tok or 0) * 1.0 + (out_tok or 0) * 3.2) / 1_000_000 if isinstance(in_tok, int) and in_tok > 0 else None)
-    budget_exhausted = actual_cost is not None and actual_cost >= budget_usd * 0.90
+    in_tok = int(usage.get("input_tokens") or 0)
+    out_tok = int(usage.get("output_tokens") or 0)
+    cached_tok = int(usage.get("cached_tokens") or usage.get("cached_input_tokens") or 0)
+    if cached_tok == 0:
+        details = usage.get("input_tokens_details")
+        if isinstance(details, dict):
+            cached_tok = int(details.get("cached_tokens") or 0)
+        elif isinstance(details, list):
+            cached_tok = sum(int(d.get("cached_tokens") or 0) for d in details if isinstance(d, dict))
+    reqs = int(usage.get("requests") or usage.get("total_requests") or 0)
+    if cached_tok == 0 and isinstance(run_meta.get("llm_requests"), list):
+        cached_tok = sum(
+            int(r.get("cached_tokens") or r.get("cached_input_tokens") or 0)
+            for r in run_meta["llm_requests"] if isinstance(r, dict)
+        )
+    if reqs == 0 and isinstance(run_meta.get("llm_requests"), list):
+        reqs = len(run_meta["llm_requests"])
+    raw_cost = usage.get("cost")
+    if isinstance(raw_cost, (int, float)) and raw_cost > 0:
+        actual_cost: float | None = float(raw_cost)
+    elif in_tok > 0 or out_tok > 0:
+        billable_in = max(0, in_tok - cached_tok)
+        actual_cost = (billable_in * 1.0 + cached_tok * 0.2 + out_tok * 3.2) / 1_000_000
+    else:
+        actual_cost = None
+    return {
+        "input_tokens": in_tok,
+        "output_tokens": out_tok,
+        "cached_tokens": cached_tok,
+        "requests": reqs,
+        "cost_usd": round(actual_cost, 6) if actual_cost is not None else None,
+    }
+
+
+def detect_truncation(run_meta: dict[str, Any], actual_cost: float | None, budget_usd: float, engine_log: Path | None = None) -> tuple[bool, list[str]]:
+    reasons: list[str] = []
+    if actual_cost is not None and actual_cost >= budget_usd * 0.90:
+        reasons.append(f"因触达预算上限提前中止（实耗 ${actual_cost:.2f} / 上限 ${budget_usd:.2f}）")
+    status = str(run_meta.get("status") or "").strip().lower()
+    if status and status != "completed":
+        reasons.append(f"审计引擎未正常完成（status={status}）")
+    if engine_log and engine_log.is_file():
+        tail = engine_log.read_text(encoding="utf-8", errors="replace")[-12000:].lower()
+        if any(k in tail for k in ("max_turns", "max turns", "turn limit", "maximum turns reached")):
+            reasons.append("触达轮次上限（max_turns）提前截断")
+        if any(k in tail for k in ("budget limit", "budget exceeded", "max_budget")) and not any("预算" in r for r in reasons):
+            reasons.append("因触达预算上限提前中止")
+    return bool(reasons), reasons
+
+
+def write_unified_artifacts(
+    *,
+    output_dir: Path,
+    target: str,
+    run_id: str,
+    root_causes: list[dict[str, Any]],
+    dropped_items: list[dict[str, Any]],
+    run_meta: dict[str, Any],
+    budget_usd: float,
+    engine_log: Path | None = None,
+    resume_run_name: str = "",
+    resume_work_dir: Path | None = None,
+) -> dict[str, Any]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    usage_summary = extract_strix_usage(run_meta)
+    actual_cost = usage_summary["cost_usd"]
+    truncated, truncation_reasons = detect_truncation(run_meta, actual_cost, budget_usd, engine_log)
+    resume_hint = (
+        f'python3 "{Path(__file__).resolve()}" --resume "{resume_run_name}" --resume-work-dir "{resume_work_dir}" --max-budget {max(budget_usd * 2, budget_usd + 5):.0f}'
+        if (resume_run_name and resume_work_dir) else ""
+    )
+
+    findings_path = output_dir / "findings.json"
+    findings_path.write_text(json.dumps({
+        "schema_version": "1.1", "mode": "blackbox-deep-audit", "run_id": run_id, "target": target,
+        "truncated": truncated, "truncation_reasons": truncation_reasons,
+        "llm_usage": usage_summary,
+        "verified_root_causes": root_causes, "dropped_unverified": dropped_items,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    manifest_path = output_dir / "scan-manifest.json"
+    manifest_path.write_text(json.dumps({
+        "schema_version": "1.1", "mode": "blackbox-deep-audit", "run_id": run_id, "target": target,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "budget_usd_limit": budget_usd,
+        "strix_status": str(run_meta.get("status") or ""),
+        "truncated": truncated,
+        "truncation_reasons": truncation_reasons,
+        "resume_hint": resume_hint,
+        "llm_usage": usage_summary,
+        "verified_root_cause_count": len(root_causes),
+        "dropped_unverified_count": len(dropped_items),
+        "engine_telemetry_disabled": True,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    trunc_tag = (" ⚠️ 提前中止：" + "；".join(truncation_reasons)) if truncated else ""
+    cost_str = (
+        f"上限 \\${budget_usd:.2f}（实耗约 \\${actual_cost:.2f}，in={usage_summary['input_tokens']} / cache={usage_summary['cached_tokens']} / out={usage_summary['output_tokens']}{trunc_tag}）"
+        if actual_cost is not None else f"上限 \\${budget_usd:.2f}{trunc_tag}"
+    )
 
     lines = [
         "# 授权黑盒深度审计（阶段 4）报告（仅保留沙盒实证 · 按 CWE 根因归并）", "",
@@ -378,11 +469,22 @@ def write_unified_artifacts(*, output_dir: Path, target: str, run_id: str, root_
         f"- **审计目标**：`{target}`",
         f"- **验证通过的根因暴露面**：**{len(root_causes)} 个**（由 {sum(rc['symptom_count'] for rc in root_causes)} 条表象归并）",
         f"- **已拦截的未验证噪声**：{len(dropped_items)} 条",
-        f"- **预算护栏**：上限 \\${budget_usd:.2f}" + (f"（实耗约 \\${actual_cost:.2f}" + (" ⚠️ 已触达预算上限并提前中止" if budget_exhausted else "") + "）" if actual_cost is not None else ""),
+        f"- **预算与用量**：{cost_str}",
         "", "---", "",
     ]
+    if truncated:
+        lines.extend([
+            f"> ⚠️ **未完整完成**：{'；'.join(truncation_reasons)}。请逐条核对接口覆盖清单，**严禁宣布安全通过**。"
+            + (f" 续扫命令：`{resume_hint}`" if resume_hint else ""),
+            "",
+        ])
     if not root_causes:
-        lines.append("## 审计结论：⚠️ 因触达预算上限提前中止（未完成全量验证，切勿视为安全通过）" if budget_exhausted else "## 审计结论：未发现通过沙盒实证的高置信度暴露面 ✅")
+        if truncated and any("预算" in r for r in truncation_reasons):
+            lines.append("## 审计结论：⚠️ 因触达预算上限提前中止（未完成全量验证，切勿视为安全通过）")
+        elif truncated:
+            lines.append("## 审计结论：⚠️ 提前中止（未完成全量验证，切勿视为安全通过）")
+        else:
+            lines.append("## 审计结论：未发现通过沙盒实证的高置信度暴露面 ✅")
     else:
         lines.extend(["## 已实证 CWE 根因暴露面与修复建议", ""])
         for idx, rc in enumerate(root_causes, 1):
@@ -394,12 +496,16 @@ def write_unified_artifacts(*, output_dir: Path, target: str, run_id: str, root_
                 f"- **最小根因修复建议**：{rc['remediation']}", "",
             ])
     if dropped_items:
-        lines.extend(["---", "", "## 已过滤的未验证噪声", ""])
+        lines.extend(["---", "", "## 已过滤的未验证噪声（外层 Loop 可按需核查）", ""])
         for d in dropped_items:
             lines.append(f"- `{d['cwe']}` {d['title']} — {d['drop_reason']}")
     report_path = output_dir / "audit_report.md"
     report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"manifest": manifest_path, "findings": findings_path, "report": report_path}
+    return {
+        "manifest": manifest_path, "findings": findings_path, "report": report_path,
+        "truncated": truncated, "truncation_reasons": truncation_reasons,
+        "llm_usage": usage_summary, "resume_hint": resume_hint,
+    }
 
 
 def find_latest_engine_run(work_dir: Path, before_dirs: set[str]) -> Path | None:
@@ -439,7 +545,7 @@ def main() -> int:
     parser.add_argument("--resume-work-dir", type=Path, default=None, help="断点续扫时上次的 _engine_work 目录")
     parser.add_argument("--view", nargs="?", const="__LATEST__", default=None, help="启动 Strix 本地离线 Web 看板查看结果")
     parser.add_argument("--max-budget", type=float, default=DEFAULT_MAX_BUDGET_USD)
-    parser.add_argument("--max-turns", type=int, default=120)
+    parser.add_argument("--max-turns", type=int, default=None, help="可选：显式限制 Strix 轮次上限（默认不写死，由预算与 Strix 自主收敛控制）")
     parser.add_argument("--output-root", type=Path, default=Path.cwd() / "audit_runs")
     parser.add_argument("--env-file", type=Path, default=None)
     parser.add_argument("--ingest-raw-dir", type=Path, default=None)
@@ -485,8 +591,8 @@ def main() -> int:
     cfg = load_unified_env(args.env_file)
     missing = validate_unified_env(cfg)
     if missing:
-        print("❌ 尚未配置智谱模型环境，缺失：" + "、".join(missing), file=sys.stderr)
-        print(f"👉 直接运行：export INPUT_GLM_KEY='你的Key' && python3 \"{Path(__file__).resolve()}\" --setup（或调用 glm-env-setup）", file=sys.stderr)
+        print("❌ [ENV_NO_GLM_CONFIG] 尚未配置智谱模型环境，缺失：" + "、".join(missing), file=sys.stderr)
+        print(f"👉 下一步：引导用户运行 export INPUT_GLM_KEY='你的Key' && python3 \"{Path(__file__).resolve()}\" --setup --test-connection（或调 glm-env-setup）。", file=sys.stderr)
         return 2
 
     docker_ok, docker_ver = check_docker()
@@ -499,7 +605,9 @@ def main() -> int:
     )
 
     def _build_strix_args(directive_file: Path | None) -> list[str]:
-        strix_args = ["-n", "--scan-mode", args.scan_mode, "--max-budget", f"{args.max_budget:.2f}", "--max-turns", str(args.max_turns)]
+        strix_args = ["-n", "--scan-mode", args.scan_mode, "--max-budget", f"{args.max_budget:.2f}"]
+        if args.max_turns is not None:
+            strix_args.extend(["--max-turns", str(args.max_turns)])
         if args.resume:
             strix_args.extend(["--resume", args.resume])
         else:
@@ -542,16 +650,19 @@ def main() -> int:
         return 0
 
     if not docker_ok:
-        print("❌ 本地 Docker 未启动或未安装，请先启动 Docker。", file=sys.stderr)
+        print("❌ [ENV_NO_DOCKER] 未检测到运行中的 Docker 守护进程，无法启动 Strix 隔离沙盒。", file=sys.stderr)
+        print("👉 下一步：授权黑盒审计所有流量必须经本脚本白名单护栏与隔离沙盒发送；请立即停止并提示用户启动 Docker，严禁绕过本脚本直接向目标发包。", file=sys.stderr)
         return 2
 
     try:
         engine_cmd, _, extra_env = ensure_strix_installed(engine_bin, args.pip_index_url)
     except Exception as exc:
-        print(f"❌ 自动安装自带 ./strix 失败：{exc}", file=sys.stderr)
+        print(f"❌ [ENV_STRIX_INSTALL_FAILED] 自动安装自带 ./strix 失败：{exc}", file=sys.stderr)
+        print("👉 下一步：内网请附加 --pip-index-url <企业源> 重试，或告知用户先完成环境准备；严禁绕过本脚本直接发包。", file=sys.stderr)
         return 2
     if not engine_cmd:
-        print(f"❌ 未找到 Strix 引擎且缺少内置源码：{BUNDLED_STRIX_DIR}", file=sys.stderr)
+        print(f"❌ [ENV_NO_STRIX] 未找到 Strix 引擎且缺少内置源码：{BUNDLED_STRIX_DIR}", file=sys.stderr)
+        print("👉 下一步：停止执行并告知用户补齐 Strix 源码，严禁绕过本脚本直接向目标发包。", file=sys.stderr)
         return 2
 
     engine_env.update(extra_env)
@@ -579,17 +690,30 @@ def main() -> int:
     with engine_log.open("w", encoding="utf-8") as log_fp:
         proc = subprocess.run(cmd, cwd=work_dir, env=engine_env, stdout=log_fp, stderr=subprocess.STDOUT)
     if proc.returncode not in (0, 2):
-        print(f"❌ 审计引擎异常退出（exit={proc.returncode}），日志见：{engine_log}", file=sys.stderr)
+        tail_lines = engine_log.read_text(encoding="utf-8", errors="replace").splitlines()[-25:] if engine_log.is_file() else []
+        print(f"❌ [ENGINE_EXIT_ERROR] Strix 异常退出（exit={proc.returncode}），完整日志：{engine_log}", file=sys.stderr)
+        if tail_lines:
+            print("── engine.log 末尾 ──\n" + "\n".join(tail_lines), file=sys.stderr)
+        print("👉 下一步：根据上述日志定位环境/网络/鉴权问题后向用户说明；严禁绕过本脚本直接发包。", file=sys.stderr)
         return proc.returncode
 
     latest_run = find_latest_engine_run(work_dir, before)
     raw_findings, run_meta = parse_engine_findings(latest_run) if latest_run else ([], {})
     root_causes, dropped = collapse_by_cwe_root_cause(raw_findings)
-    artifacts = write_unified_artifacts(output_dir=out_dir, target=args.target or args.resume, run_id=run_id, root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=args.max_budget)
+    artifacts = write_unified_artifacts(
+        output_dir=out_dir, target=args.target or args.resume, run_id=run_id,
+        root_causes=root_causes, dropped_items=dropped, run_meta=run_meta, budget_usd=args.max_budget,
+        engine_log=engine_log, resume_run_name=latest_run.name if latest_run else "", resume_work_dir=work_dir,
+    )
+    u = artifacts["llm_usage"]
     print(f"✅ 授权黑盒深度审计完成！实证 CWE 根因：{len(root_causes)} 个（已过滤未验证噪声 {len(dropped)} 条）")
+    print(f"📊 Strix 用量：in={u['input_tokens']} | cache={u['cached_tokens']} | out={u['output_tokens']} | reqs={u['requests']} | cost=${u['cost_usd'] if u['cost_usd'] is not None else 0:.4f}")
+    if artifacts["truncated"]:
+        print(f"⚠️ [INCOMPLETE_RUN] 提前中止：{'；'.join(artifacts['truncation_reasons'])} — 严禁宣布安全通过！请逐条核对接口覆盖清单，或续扫：{artifacts['resume_hint']}")
     if latest_run:
         print(f"📁 Strix 原始运行目录：{latest_run}（断点续扫可用 --resume {latest_run.name} --resume-work-dir {work_dir}）")
     print(f"📄 中文根因报告：{artifacts['report']}")
+    print(f"📦 结构化产物：{artifacts['findings']} | {artifacts['manifest']}")
     return 0
 
 
