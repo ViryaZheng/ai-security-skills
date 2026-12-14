@@ -89,7 +89,7 @@ class StandaloneSkillsTests(unittest.TestCase):
 
     def test_02_whitebox_minimal_3_items_and_standalone(self) -> None:
         sdir = self._copy_isolated("whitebox-deep-audit")
-        self.assertEqual(sorted(p.name for p in sdir.iterdir() if p.name != "__pycache__"), ["SKILL.md", "STRIX-GUIDE.md", "run.py", "strix"])
+        self.assertEqual(sorted(p.name for p in sdir.iterdir() if p.name != "__pycache__"), ["README.md", "SKILL.md", "STRIX-GUIDE.md", "run.py", "strix"])
         self.assertTrue((sdir / "strix" / "pyproject.toml").is_file())
         self.assertTrue((sdir / "strix" / "LICENSE").is_file())
 
@@ -125,8 +125,11 @@ class StandaloneSkillsTests(unittest.TestCase):
         plan = json.loads(dry.stdout)
         self.assertEqual(plan["status"], "dry-run-ok")
         self.assertTrue(plan["telemetry_disabled"])
+        self.assertTrue(plan["update_check_disabled"])
+        self.assertTrue(plan["local_cost_map_only"])
+        self.assertEqual(plan["run_mode"], "full")
         self.assertEqual(plan["cache_block_tokens"], "64")
-        self.assertIn("openai/glm-5.3-flash", plan["effort_models"])
+        self.assertIn("zai/glm-5.3-flash", plan["effort_models"])
         self.assertIn("--skills", plan["strix_args_preview"])
         self.assertIn("--diff-base", plan["strix_args_preview"])
         self.assertTrue(plan["prereqs"]["bundled_strix_source"].endswith("strix"))

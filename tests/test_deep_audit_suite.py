@@ -146,7 +146,10 @@ class DeepAuditSuiteTests(unittest.TestCase):
         plan = json.loads(res_dry.stdout)
         self.assertEqual(plan["status"], "dry-run-ok")
         self.assertTrue(plan["telemetry_disabled"])
-        self.assertEqual(plan["model"], "openai/glm-5.3")
+        self.assertTrue(plan["update_check_disabled"])
+        self.assertTrue(plan["local_cost_map_only"])
+        self.assertEqual(plan["run_mode"], "full")
+        self.assertEqual(plan["model"], "zai/glm-5.3")
         self.assertEqual(plan["max_budget_usd"], 3.0)
 
     def test_03_whitebox_end_to_end_sandbox_filter_and_cwe_collapse(self) -> None:
