@@ -22,14 +22,15 @@ effort: high
 ## 2. 主程序逻辑（伪代码 Loop）
 
 ```text
-INIT（起手定界与环境探测）：
-  IF 未传目录或路径参数：
-      IF 存在环境变量 CI_MERGE_REQUEST_DIFF_BASE_SHA（GitLab MR CI 环境）：
-          待审范围 = git diff "$CI_MERGE_REQUEST_DIFF_BASE_SHA...HEAD"          # GitLab MR 精确增量模式
-      ELSE：
-          待审范围 = git diff（优先相对 origin/HEAD，失败退回 HEAD）+ 未跟踪源码  # 默认 MR/PR Diff 模式
+INIT（起手定界与环境探测 — 自动识别 GitLab MR / GitHub PR / 本地目录）：
+  IF 用户传入了具体目录、文件或指定 MR/PR：
+      按指定目标定界（GitLab MR 优先用 glab/git diff 目标基准；GitHub PR 优先用 gh/git diff 目标基准；本地路径直接审）
+  ELIF 存在 GitLab CI 变量 CI_MERGE_REQUEST_DIFF_BASE_SHA（或 CI_MERGE_REQUEST_TARGET_BRANCH_NAME）：
+      待审范围 = git diff "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME}...HEAD"
+  ELIF 存在 GitHub Actions 变量 BASE_SHA（或 GITHUB_BASE_REF）：
+      待审范围 = git diff "${BASE_SHA:-origin/$GITHUB_BASE_REF}...HEAD"
   ELSE：
-      待审范围 = 用户指定的路径 / 模块 / 仓库
+      待审范围 = git diff（优先相对 origin/HEAD 或 origin/main，失败退回 HEAD）+ 未跟踪源码  # 本地通用 MR/PR Diff 模式
 
   过滤掉 lock 文件、样式图片、纯测试与夹具（保留 SKILL.md / MCP 配置 / policy.md / SECURITY.md）
   IF 无待审业务源码：
