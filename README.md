@@ -47,16 +47,20 @@
 | 阶段 / 场景 | 独立 Skill & 使用文档 | 什么时候用 | 核心形态与主力模型 | 运行依赖 |
 |---|---|---|---|---|
 | **阶段 0 · 扩展准入** | [`skills/skill-mcp-audit/`](skills/skill-mcp-audit/SKILL.md) | 安装第三方 Skill / MCP / 插件之前 | 只读三证据契约门禁（0 幻觉）；`GLM-5.3` | **零依赖**（单文件即用） |
-| **日常轻量白盒（高频门禁）** | [`skills/security-review/`](skills/security-review/SKILL.md) · [**使用指南**](skills/security-review/README.md) | **PR Diff 增量审查**、单模块/中小仓、Vibe Coding 上线前一键扫修、MA 云端轻量版 | 伪代码 Loop + **GitHub Actions PR 门禁绑定**；主力 **`GLM-5.3-Flash`**（量：极快、极省） | **零依赖**（免 Docker，MA 共用同一份 `SKILL.md`） |
+| **日常轻量白盒（高频门禁）** | [`skills/security-review/`](skills/security-review/SKILL.md) · [**使用指南**](skills/security-review/README.md) | **MR / PR Diff 增量审查**、单模块/中小仓、Vibe Coding 上线前一键扫修、MA 云端轻量版 | 伪代码 Loop + **GitLab CI（MR）/ GitHub Actions（PR）门禁绑定**；主力 **`GLM-5.3-Flash`**（量：极快、极省） | **零依赖**（免 Docker，MA 共用同一份 `SKILL.md`） |
 | **定期 / 发版深度白盒 & 灰盒** | [`skills/whitebox-deep-audit/`](skills/whitebox-deep-audit/SKILL.md) · [**使用指南**](skills/whitebox-deep-audit/README.md) | **定期全仓体检**、大版本发版前专项审计、核心后端**灰盒攻防验收**（源码 + 预发 URL / OpenAPI） | “带源码视野的黑盒攻防”：瘦身伪代码 Loop 驱动容器内 Root 规划 + 并行 Subagents 真起服打穿 + `--mode verify-only` 修复复测；**`GLM-5.3`（广）+ `GLM-5.4 Max`（深）** | Python 3.12 + **Docker（强要求容器真打穿）**，自带 `./strix` |
 | **纯黑盒授权渗透** | [`skills/blackbox-deep-audit/`](skills/blackbox-deep-audit/SKILL.md) · [黑盒说明书](skills/blackbox-deep-audit/STRIX-GUIDE.md) | 无源码在线测试/预发 URL、API 网关授权暴露面实证 | 强制授权白名单 + 契约驱动 + 双账号越权 + 动作审批；`GLM-5.3` + `GLM-5.4 Max` | Python 3.12 + Docker，自带 `./strix` |
 
 ```bash
-# 只装零依赖双门禁（阶段 0 + 阶段 1/2，30 秒秒用）
+# 公网 GitHub：只装零依赖双门禁（阶段 0 + 阶段 1/2，30 秒秒用）
 curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --pack lite
 
-# 安装场景 1 漏扫全套（或 --only whitebox-deep-audit 单装任意 1 个）
+# 公网 GitHub：安装场景 1 漏扫全套（或 --only security-review,whitebox-deep-audit,blackbox-deep-audit）
 curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --pack audit
+
+# 企业内网 GitLab / 私有仓（免配额外 Token，零外网依赖）：clone 后加 --offline 安装
+git clone <YOUR_GITLAB_REPO_URL> && cd ai-security-skills
+bash ./install.sh --offline --only security-review,whitebox-deep-audit,blackbox-deep-audit
 ```
 
 ### 场景 2｜AI 安全运营全链路（3 个核心 Skill）

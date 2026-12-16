@@ -22,24 +22,24 @@ usage() {
 全生命周期中文 AI 安全 Skills 安装器（每个 Skill 均完全独立成军，支持单装/分包/全装/离线装）
 
 用法:
-  # 1) 一行安装全套 8 个独立 Skill
+  # 1) 公网 GitHub 一行安装（全套 8 个独立 Skill）
   curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash
 
   # 2) 按需只装任意 1 个或多个独立 Skill（单独可用，不依赖其他 Skill）
-  curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only whitebox-deep-audit
-  curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only skill-mcp-audit,security-review
+  curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --only security-review,whitebox-deep-audit,blackbox-deep-audit
 
   # 3) 按场景分包安装：lite(零依赖双门禁) | audit(漏扫5件套) | soc(蓝队运营4件套) | all
   curl -fsSL https://raw.githubusercontent.com/ViryaZheng/ai-security-skills/main/install.sh | bash -s -- --pack lite
 
-  # 4) 离线安装（解压仓库包后在纯内网执行）
-  bash ./install.sh --offline --only whitebox-deep-audit
+  # 4) 企业内网 GitLab / 私有仓 / 离线安装（克隆或解压后本地执行，零外网依赖）
+  git clone <YOUR_GITLAB_OR_INTERNAL_REPO_URL> && cd ai-security-skills
+  bash ./install.sh --offline --only security-review,whitebox-deep-audit,blackbox-deep-audit
 
 选项:
   --only <s1,s2>      仅安装指定的一个或多个 Skill（逗号分隔）
   --pack <name>       按预设包安装：lite / audit / soc / all
   --copy              以独立副本拷贝安装（而非软链），拷贝后可删除仓库目录
-  --offline [dir]     纯内网离线模式：从当前/指定本地目录安装，不联网访问 GitHub
+  --offline [dir]     纯内网离线模式：从当前/指定本地目录安装，不联网访问远端仓库
   --setup-strix       若安装了白盒/黑盒深度审计，自动检测并安装 Strix CLI 与沙盒镜像
   --dry-run           仅预演安装计划，不修改任何本地文件
   -h, --help          显示本帮助
@@ -204,8 +204,8 @@ if [ "$HAS_DEEP" -eq 1 ]; then
     STRIX_OK="就绪 ($(command -v strix))"
   fi
   echo "• 白盒/黑盒深度审计底座体检："
-  echo "    - Docker : $DOCKER_OK"
-  echo "    - Strix  : $STRIX_OK（Skill 目录已自带 strix/ 源码，首次运行 run.py 自动安装依赖）"
+  echo "    - Docker : ${DOCKER_OK}"
+  echo "    - Strix  : ${STRIX_OK}（Skill 目录已自带 strix/ 源码，首次运行 run.py 自动安装依赖）"
   echo "    - 说明书 : 各 Skill 目录内自带 STRIX-GUIDE.md（whitebox-deep-audit / blackbox-deep-audit）"
 fi
 if [ "$HAS_SOC_RULE" -eq 1 ]; then

@@ -7,12 +7,12 @@
 ## 一、什么时候用它？（以及什么时候别用它）
 
 ### ✅ 推荐用 `whitebox-deep-audit`
-- **定期全仓安全体检（最推荐）**：例如每周/双周夜间定时 Cron 或 CI 流水线全自动跑一遍主分支，兜底日常 PR 审查可能遗漏的跨模块复杂链。
+- **定期全仓安全体检（最推荐）**：例如每周/双周夜间定时 Cron 或 GitLab CI / GitHub Actions 流水线全自动跑一遍主分支，兜底日常 MR/PR 审查可能遗漏的跨模块复杂链。
 - **大版本发版前专项审计**：核心后端、多服务/复杂鉴权链上线前，要求在隔离容器里把真实应用跑起来发真实载荷打穿，出零嘴炮实证报告。
 - **灰盒攻防验收（效果最好）**：同时提供本地源码 + 已部署的预发/测试环境 URL（或 `openapi.yaml`），省去复杂中间件起服摩擦，兼顾源码精准导航与真实运行时流量打穿。
 
 ### ❌ 不适用场景（请换对应 Skill）
-- **日常 PR Diff 快审 / Vibe Coding 一键扫修 / 无 Docker 环境（含 MA 云端）** → 用 [`security-review`](../security-review/README.md)（零依赖、分钟级、走 `GLM-5.3-Flash`）。
+- **日常 MR/PR Diff 快审 / Vibe Coding 一键扫修 / 无 Docker 环境（含 MA 云端）** → 用 [`security-review`](../security-review/README.md)（零依赖、分钟级、走 `GLM-5.3-Flash`）。
 - **无源码在线 URL / API 网关纯黑盒测试** → 用 [`blackbox-deep-audit`](../blackbox-deep-audit/SKILL.md)。
 - **安装第三方 Skill / MCP 插件前准入检查** → 用 [`skill-mcp-audit`](../skill-mcp-audit/SKILL.md)。
 

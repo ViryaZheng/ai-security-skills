@@ -1,6 +1,6 @@
 ---
 name: whitebox-deep-audit
-description: 发版前/定期白盒深度安全审计与灰盒容器攻防验收（GLM-5.3 广度规划与常规实证 + GLM-5.4 Max 高危漏洞容器真打穿）。必须配置 Docker 容器或预发测试环境，采用“带源码视野的黑盒攻防”逻辑伪代码 Loop：外层不重复全仓扫描，由 run.py 瘦身内核驱动 Strix Root（GLM-5.3）研究架构与入口并派生并行 Subagents（GLM-5.3 / GLM-5.4 Max）在共享热容器与 Caido 代理中真起服打穿 PoC，外层负责源码复核、全仓同族通杀与确认后打补丁及 --mode verify-only 秒级复测。适用于定期全仓体检、大版本发版前专项审计与核心后端灰盒验收；不用于日常 PR Diff 快审（用 security-review）或无源码纯黑盒测试（用 blackbox-deep-audit）。
+description: 发版前/定期白盒深度安全审计与灰盒容器攻防验收（GLM-5.3 广度规划与常规实证 + GLM-5.4 Max 高危漏洞容器真打穿）。必须配置 Docker 容器或预发测试环境，采用“带源码视野的黑盒攻防”逻辑伪代码 Loop：外层不重复全仓扫描，由 run.py 瘦身内核驱动 Strix Root（GLM-5.3）研究架构与入口并派生并行 Subagents（GLM-5.3 / GLM-5.4 Max）在共享热容器与 Caido 代理中真起服打穿 PoC，外层负责源码复核、全仓同族通杀与确认后打补丁及 --mode verify-only 秒级复测。适用于定期全仓体检、大版本发版前专项审计与核心后端灰盒验收；不用于日常 MR/PR Diff 快审（用 security-review）或无源码纯黑盒测试（用 blackbox-deep-audit）。
 license: Apache-2.0
 compatibility: Requires Python 3.12+ and running Docker daemon (bundled ./strix v1.8.0 runtime).
 effort: high
